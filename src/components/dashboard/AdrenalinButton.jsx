@@ -51,8 +51,9 @@ export default function AdrenalinButton() {
     prevAdrRef.current = state.adrSeconds;
   }, [state.adrSeconds, state.isMuted]);
 
+  // FIX: Klick-Sperre (if (isActive) return;) wurde entfernt!
+  // Der Button kann jetzt jederzeit gedrückt werden, loggt die Gabe und startet den Timer neu.
   const handleClick = () => {
-    if (isActive) return; 
     logEvent(CPR_CONFIG.EVENTS.DRUG, `Adrenalin ${dose} gegeben`);
     dispatch({ type: 'GIVE_ADRENALIN' });
   };
