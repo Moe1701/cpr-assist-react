@@ -11,6 +11,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icon-192.png', 'icon-512.png'],
       manifest: {
+        id: '/',
+        start_url: '/',
+        scope: '/',
         name: 'CPR Assist by Moe', // Aus manifest.json 
         short_name: 'CPR Assist',
         description: 'Professioneller Reanimations-Assistent und Protokoll-Tool', // Aus manifest.json 
