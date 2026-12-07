@@ -1,0 +1,32 @@
+
+{
+  "output": {
+    "filePath": "repomix-output.xml",
+    "style": "xml",
+    "removeComments": false,
+    "removeEmptyLines": false,
+    "showLineNumbers": false
+  },
+  "include": [
+    "src/**/*",
+    "index.html",
+    "package.json",
+    "vite.config.js",
+    "TAGEBUCH.md"
+  ],
+  "ignore": {
+    "useGitignore": true,
+    "useDefaultPatterns": true,
+    "customPatterns": [
+      "**/*.svg",
+      "**/*.png",
+      "**/*.jpg",
+      "**/*.jpeg",
+      "**/*.webp",
+      "export.mjs",
+      "projekt_teil_*.txt",
+      "public/**",
+      "package-lock.json"
+    ]
+  }
+}
