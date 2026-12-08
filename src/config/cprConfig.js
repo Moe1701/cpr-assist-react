@@ -22,6 +22,10 @@ export const CPR_CONFIG = {
     SHOCK: 'Schock',
     AIRWAY: 'Atemweg',
     ACCESS: 'Zugang',
+    ZUGANG: 'Zugang',
+    PAUSE: 'Pause',
+    RESUME: 'Fortsetzen',
+    PHASE_CHANGE: 'Phase',
     INFO: 'Info',
     HITS: 'HITS'
   }

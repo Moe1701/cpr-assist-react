@@ -14,18 +14,22 @@ export function usePatientLogic() {
   }, [dispatch, logEvent]);
 
   const setChild = useCallback((weight) => {
+    const isInitialSetup = state.appPhase === CPR_CONFIG.PHASES.ONBOARDING;
     dispatch({ type: 'SET_PEDIATRIC_DATA', payload: { isPediatric: true, patientWeight: weight } });
     dispatch({ type: 'TOGGLE_PATIENT_MODAL', payload: false });
-    dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.OB_INITIAL_BREATHS });
     
     const weightInfo = weight ? `${weight}kg` : 'Gewicht später ermitteln';
-    logEvent(CPR_CONFIG.EVENTS.PHASE_CHANGE, `Einsatz Start: Kind (${weightInfo}) | Modus: KONT`);
-  }, [dispatch, logEvent]);
+    if (isInitialSetup) {
+      dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.OB_INITIAL_BREATHS });
+      logEvent(CPR_CONFIG.EVENTS.PHASE_CHANGE, `Einsatz Start: Kind (${weightInfo}) | Modus: KONT`);
+    } else if (weight) {
+      logEvent(CPR_CONFIG.EVENTS.INFO, `Patientengewicht nachgetragen: ${weight} kg`);
+    }
+  }, [state.appPhase, dispatch, logEvent]);
 
   const calculateVitals = useCallback((source, value) => {
     let age, kg, cm;
     const numVal = parseFloat(value);
-    
     if (source === 'age') {
         age = numVal;
         kg = age === 0 ? 6 : 2 * (age + 4);

@@ -76,7 +76,8 @@ export function cprReducer(state, action) {
     case 'SET_PEDIATRIC_DATA': return { 
         ...state, 
         isPediatric: action.payload.isPediatric, patientWeight: action.payload.patientWeight,
-        cprMode: 'continuous', startTime: state.startTime || new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }),
+        cprMode: state.startTime ? state.cprMode : 'continuous',
+        startTime: state.startTime || new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }),
         anamneseData: { ...state.anamneseData, gewicht: action.payload.patientWeight || '' }
       };
     case 'SET_CPR_MODE': return { ...state, cprMode: action.payload };
@@ -89,7 +90,6 @@ export function cprReducer(state, action) {
     case 'TOGGLE_GRID': return { ...state, isGridVisible: !state.isGridVisible };
     case 'LOG_EVENT': return { ...state, events: [...state.events, action.payload] };
     
-    // --- SMART UNDO FÜR ALLGEMEINES LOGBUCH ---
     case 'UNDO_LAST_EVENT': {
       if (state.events.length === 0) return state;
       const lastEvent = state.events[state.events.length - 1];
@@ -103,7 +103,7 @@ export function cprReducer(state, action) {
       const txt = lastEvent.fullEntry.toLowerCase();
       if (txt.includes('adrenalin')) {
         newAdr = Math.max(0, newAdr - 1);
-        newAdrSecs = 0; // Timer sofort killen
+        newAdrSecs = 0;
       }
       if (txt.includes('amiodaron') || txt.includes('amio')) newAmio = Math.max(0, newAmio - 1);
       if (txt.includes('schock abgegeben')) newShock = Math.max(0, newShock - 1);
@@ -111,7 +111,6 @@ export function cprReducer(state, action) {
       return { ...state, events: newEvents, adrCount: newAdr, amioCount: newAmio, shockCount: newShock, adrSeconds: newAdrSecs };
     }
 
-    // --- SMART UNDO SPEZIELL FÜR AMIODARON ---
     case 'UNDO_AMIODARON': {
       const reversedIndex = [...state.events].reverse().findIndex(e => e.fullEntry.toLowerCase().includes('amio'));
       if (reversedIndex === -1) return state;
@@ -126,7 +125,7 @@ export function cprReducer(state, action) {
       return { 
         ...state, 
         roscSeconds: 0, 
-        cycleSeconds: 0, // <--- KRITISCHER FIX: 120s Loop beginnt von vorn!
+        cycleSeconds: 0,
         roscChecklist: {}, 
         isCompressing: false, 
         appPhase: CPR_CONFIG.PHASES.RUNNING 
@@ -142,7 +141,11 @@ export function cprReducer(state, action) {
     case 'GIVE_ADRENALIN': return { ...state, adrCount: state.adrCount + 1, adrSeconds: 1 };
     case 'GIVE_AMIODARON': return { ...state, amioCount: state.amioCount + 1 };
     case 'TOGGLE_HITS_ITEM': return { ...state, hitsStatus: { ...state.hitsStatus, [action.payload.id]: action.payload.value } };
-    case 'SAVE_ANAMNESE': return { ...state, anamneseData: action.payload };
+    case 'SAVE_ANAMNESE': {
+      const parsedWeight = parseFloat(action.payload.gewicht);
+      const nextWeight = (state.isPediatric && !isNaN(parsedWeight) && parsedWeight > 0) ? parsedWeight : state.patientWeight;
+      return { ...state, anamneseData: action.payload, patientWeight: nextWeight };
+    }
     case 'TOGGLE_ROSC_ITEM': return { ...state, roscChecklist: { ...state.roscChecklist, [action.payload]: !state.roscChecklist[action.payload] } };
     case 'TICK_ROSC': return { ...state, roscSeconds: state.roscSeconds + 1 };
     case 'RESET_ROSC_TIMER': return { ...state, roscSeconds: 0 };
@@ -157,12 +160,20 @@ export function cprReducer(state, action) {
     case 'TICK_MISSION': return { ...state, missionSeconds: state.missionSeconds + 1 };
     case 'TICK_CYCLE': return { ...state, cycleSeconds: state.cycleSeconds + 1 };
     case 'RESET_CYCLE': return { ...state, cycleSeconds: 0 };
-    case 'TICK_PAUSE': return { ...state, pauseSeconds: state.pauseSeconds + 1 };
-    case 'TICK_CCF_ARREST': {
+    case 'TICK_CCF': {
       const newArrest = state.arrestSeconds + 1;
-      return { ...state, arrestSeconds: newArrest, currentCcfPercent: Math.min(100, Math.round((state.compressingSeconds / newArrest) * 100)) };
+      const newComp = action.payload.isCompressing ? state.compressingSeconds + 1 : state.compressingSeconds;
+      const newCpr = action.payload.isCompressing ? state.cprSeconds + 1 : state.cprSeconds;
+      const newPause = (!action.payload.isCompressing && !action.payload.isVentilationPhase) ? state.pauseSeconds + 1 : state.pauseSeconds;
+      return {
+        ...state,
+        arrestSeconds: newArrest,
+        compressingSeconds: newComp,
+        cprSeconds: newCpr,
+        pauseSeconds: newPause,
+        currentCcfPercent: Math.min(100, Math.round((newComp / newArrest) * 100))
+      };
     }
-    case 'TICK_CCF_COMPRESSING': return { ...state, compressingSeconds: state.compressingSeconds + 1, cprSeconds: state.cprSeconds + 1 };
     case 'RESET_ALL': return initialState;
     default: return state;
   }

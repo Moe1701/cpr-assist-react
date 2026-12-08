@@ -8,6 +8,13 @@ export function useMasterLoop() {
   
   const stateRef = useRef(state);
   stateRef.current = state; 
+  const ventTimersRef = useRef([]);
+  const noteTimersRef = useRef([]);
+
+  const clearVentTimers = useCallback(() => {
+    ventTimersRef.current.forEach(id => clearTimeout(id));
+    ventTimersRef.current = [];
+  }, []);
 
   const toggleCpr = useCallback(() => {
     if (!window.CPR_AudioCtx) {
@@ -15,11 +22,20 @@ export function useMasterLoop() {
     }
     if (window.CPR_AudioCtx.state === 'suspended') window.CPR_AudioCtx.resume();
 
+    if (stateRef.current.isVentilationPhase) {
+      clearVentTimers();
+      dispatch({ type: 'SET_VENTILATION_PHASE', payload: false });
+      dispatch({ type: 'TOGGLE_COMPRESSION', payload: true });
+      dispatch({ type: 'SET_COMPRESSION_COUNT', payload: 0 });
+      logEvent(CPR_CONFIG.EVENTS.RESUME, "Beatmungsphase manuell beendet, Kompression FORTGESETZT");
+      return;
+    }
+
     const isComp = !stateRef.current.isCompressing;
     dispatch({ type: 'TOGGLE_COMPRESSION', payload: isComp });
     dispatch({ type: 'SET_COMPRESSION_COUNT', payload: 0 }); 
-    logEvent(CPR_CONFIG.EVENTS.PAUSE, isComp ? "Kompression FORTGESETZT" : "Kompression PAUSE");
-  }, [dispatch, logEvent]);
+    logEvent(isComp ? CPR_CONFIG.EVENTS.RESUME : CPR_CONFIG.EVENTS.PAUSE, isComp ? "Kompression FORTGESETZT" : "Kompression PAUSE");
+  }, [dispatch, logEvent, clearVentTimers]);
 
   const setAirway = useCallback((airwayType) => {
     dispatch({ type: 'SET_AIRWAY', payload: !!airwayType });
@@ -66,20 +82,16 @@ export function useMasterLoop() {
   }, []);
 
   const triggerVentilationPhase = useCallback(() => {
+    clearVentTimers();
     dispatch({ type: 'SET_VENTILATION_PHASE', payload: true });
     dispatch({ type: 'TOGGLE_COMPRESSION', payload: false });
     dispatch({ type: 'SET_COMPRESSION_COUNT', payload: 0 });
 
     playVentSound();
-    setTimeout(() => {
+    const t1 = setTimeout(() => {
       playVentSound();
-      setTimeout(() => {
-        // FIX 1: IMMER die Beatmungsphase (blaues UI) beenden, egal wo der User ist!
+      const t2 = setTimeout(() => {
         dispatch({ type: 'SET_VENTILATION_PHASE', payload: false });
-
-        // FIX 2: Das Metronom NUR DANN automatisch fortsetzen, wenn wir im echten 
-        // CPR-Betrieb sind (Dashboard oder Dokumentations-Overlays).
-        // Während Analyse (DECISION) oder Schockabgabe (JOULE) darf es NICHT starten!
         const activePhases = [
           CPR_CONFIG.PHASES.RUNNING, 
           CPR_CONFIG.PHASES.ZUGANG, 
@@ -87,17 +99,37 @@ export function useMasterLoop() {
           CPR_CONFIG.PHASES.AIRWAY_DOC, 
           CPR_CONFIG.PHASES.MEDS_MENU
         ];
-        
         if (activePhases.includes(stateRef.current.appPhase)) {
            dispatch({ type: 'TOGGLE_COMPRESSION', payload: true });
         }
+        ventTimersRef.current = [];
       }, 1500);
+      ventTimersRef.current.push(t2);
     }, 1500);
-  }, [dispatch, playVentSound]);
+    ventTimersRef.current.push(t1);
+  }, [dispatch, playVentSound, clearVentTimers]);
 
-  // ==============================================
-  // DER MASTER-TIMER
-  // ==============================================
+  // Screen Wake Lock während aktiver Reanimation/ROSC
+  useEffect(() => {
+    let wakeLock = null;
+    const isActive = ![CPR_CONFIG.PHASES.ONBOARDING, CPR_CONFIG.PHASES.DEBRIEFING].includes(state.appPhase);
+    const requestLock = async () => {
+      if (!isActive || !('wakeLock' in navigator)) return;
+      try { wakeLock = await navigator.wakeLock.request('screen'); } catch (_) {}
+    };
+    const handleVis = () => { if (document.visibilityState === 'visible') requestLock(); };
+    requestLock();
+    document.addEventListener('visibilitychange', handleVis);
+    return () => {
+      document.removeEventListener('visibilitychange', handleVis);
+      if (wakeLock) wakeLock.release().catch(() => {});
+    };
+  }, [state.appPhase]);
+
+  // Cleanup offener Beatmungs-Timeouts bei Unmount
+  useEffect(() => () => clearVentTimers(), [clearVentTimers]);
+
+  // MASTER-TIMER
   useEffect(() => {
     let lastTick = Date.now();
     const masterTimer = setInterval(() => {
@@ -108,51 +140,41 @@ export function useMasterLoop() {
       
       const now = Date.now();
       if (now - lastTick >= 1000) {
-        lastTick += 1000;
-        
+        lastTick = now;
         const phase = stateRef.current.appPhase;
         
         const isEnded = [CPR_CONFIG.PHASES.TERMINATION, CPR_CONFIG.PHASES.DEBRIEFING].includes(phase);
-        if (!isEnded) {
-          dispatch({ type: 'TICK_MISSION' });
-        }
+        if (!isEnded) dispatch({ type: 'TICK_MISSION' });
 
-        if (stateRef.current.adrSeconds > 0) {
-          dispatch({ type: 'TICK_ADR' });
-        }
-
-        if (phase === CPR_CONFIG.PHASES.ROSC) {
-          dispatch({ type: 'TICK_ROSC' });
-        }
+        if (stateRef.current.adrSeconds > 0) dispatch({ type: 'TICK_ADR' });
+        if (phase === CPR_CONFIG.PHASES.ROSC) dispatch({ type: 'TICK_ROSC' });
 
         const isResuscitating = ![
           CPR_CONFIG.PHASES.ONBOARDING, 
           CPR_CONFIG.PHASES.OB_INITIAL_BREATHS, 
+          CPR_CONFIG.PHASES.OB_COMPRESSIONS,
           CPR_CONFIG.PHASES.ROSC, 
           CPR_CONFIG.PHASES.TERMINATION, 
           CPR_CONFIG.PHASES.DEBRIEFING
         ].includes(phase);
 
         if (isResuscitating) {
-          dispatch({ type: 'TICK_CCF_ARREST' });
-          if (stateRef.current.isCompressing) {
-             dispatch({ type: 'TICK_CCF_COMPRESSING' });
-          } else if (!stateRef.current.isVentilationPhase) {
-             dispatch({ type: 'TICK_PAUSE' });
-          }
+          dispatch({
+            type: 'TICK_CCF',
+            payload: {
+              isCompressing: stateRef.current.isCompressing,
+              isVentilationPhase: stateRef.current.isVentilationPhase
+            }
+          });
         }
 
-        if (phase === CPR_CONFIG.PHASES.RUNNING) {
-          dispatch({ type: 'TICK_CYCLE' });
-        }
+        if (phase === CPR_CONFIG.PHASES.RUNNING) dispatch({ type: 'TICK_CYCLE' });
       }
     }, 100);
     return () => clearInterval(masterTimer);
   }, [dispatch]);
 
-  // ==============================================
   // METRONOM SCHEDULER
-  // ==============================================
   useEffect(() => {
     if (!state.isCompressing) return;
 
@@ -167,7 +189,6 @@ export function useMasterLoop() {
 
     const scheduler = () => {
         while (nextNoteTime < ctx.currentTime + 0.1) {
-            
             if (!stateRef.current.isMuted) {
                 const osc = ctx.createOscillator();
                 const gain = ctx.createGain();
@@ -183,7 +204,8 @@ export function useMasterLoop() {
             }
 
             const timeUntilNote = Math.max(0, (nextNoteTime - ctx.currentTime) * 1000);
-            setTimeout(() => {
+            const noteId = setTimeout(() => {
+                if (!stateRef.current.isCompressing) return;
                 const currentCount = stateRef.current.compressionCount;
                 if (stateRef.current.cprMode === 'continuous') {
                     dispatch({ type: 'SET_COMPRESSION_COUNT', payload: currentCount === 99 ? 1 : currentCount + 1 });
@@ -191,23 +213,26 @@ export function useMasterLoop() {
                     const limit = stateRef.current.isPediatric ? 15 : 30;
                     const nextCount = currentCount + 1;
                     dispatch({ type: 'SET_COMPRESSION_COUNT', payload: nextCount });
-
                     if (nextCount >= limit) {
-                        setTimeout(() => triggerVentilationPhase(), 200);
+                        const ventTrigger = setTimeout(() => triggerVentilationPhase(), 200);
+                        noteTimersRef.current.push(ventTrigger);
                     }
                 }
             }, timeUntilNote);
+            noteTimersRef.current.push(noteId);
 
             const secondsPerBeat = 60.0 / (stateRef.current.bpm || 110);
             nextNoteTime += secondsPerBeat;
         }
-        
         timerID = setTimeout(scheduler, 25);
     };
 
     scheduler();
-    return () => clearTimeout(timerID);
-    
+    return () => {
+      clearTimeout(timerID);
+      noteTimersRef.current.forEach(id => clearTimeout(id));
+      noteTimersRef.current = [];
+    };
   }, [state.isCompressing, triggerVentilationPhase, dispatch]);
 
   return { toggleCpr, setAirway };

@@ -6,7 +6,7 @@ import { getBroselowZone } from '../../config/broselowData.js';
 
 export default function ViewAirwayDoc() {
   const { state, dispatch, logEvent } = useContext(CprContext);
-  const activeZone = state.isPediatric ? getBroselowZone(state.patientWeight || 10) : null;
+  const activeZone = (state.isPediatric && state.patientWeight) ? getBroselowZone(state.patientWeight) : null;
   
   const [size, setSize] = useState('');
   const [depth, setDepth] = useState('');
@@ -33,10 +33,9 @@ export default function ViewAirwayDoc() {
 
   return (
     <div className="flex flex-col items-center justify-center w-full h-full p-6 animate-in slide-in-from-right-8 duration-200">
-      
       <button 
         onClick={() => dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.AIRWAY_MENU })} 
-        className="absolute top-4 left-4 w-8 h-8 bg-slate-50 rounded-full text-slate-400 flex items-center justify-center active:scale-95 transition-transform z-10 hover:bg-slate-100"
+        className="absolute top-4 left-4 w-8 h-8 bg-slate-50 rounded-full text-slate-400 flex items-center justify-center active:scale-95 transition-transform z-10 hover:bg-slate-100 cursor-pointer"
       >
         <i className="fa-solid fa-arrow-left pointer-events-none"></i>
       </button>
@@ -45,7 +44,6 @@ export default function ViewAirwayDoc() {
         Doku: {state.airwayType || 'Invasiv'}
       </h2>
 
-      {/* Subtiler, unaufdringlicher Hinweis statt blinkender Warnung */}
       <div className="flex items-center gap-1.5 text-slate-400 mb-5">
         <i className="fa-solid fa-circle-info text-[10px]"></i>
         <span className="text-[8px] font-bold uppercase tracking-widest">etCO2 & Cuffdruck prüfen</span>
@@ -60,7 +58,7 @@ export default function ViewAirwayDoc() {
             type="text" 
             value={size} 
             onChange={(e) => setSize(e.target.value)} 
-            placeholder={activeZone?.airway?.tubus || "z.B. 7.5"} 
+            placeholder={activeZone?.airway?.tubus || (state.isPediatric ? "Gewicht fehlt" : "z.B. 7.5")} 
             className="w-full bg-slate-50 border border-slate-200 rounded-[14px] p-2.5 text-center font-black text-slate-600 text-sm placeholder:text-slate-300 placeholder:font-bold focus:outline-none focus:border-cyan-300 focus:bg-cyan-50 transition-colors" 
           />
         </div>
@@ -72,7 +70,7 @@ export default function ViewAirwayDoc() {
             type="text" 
             value={depth} 
             onChange={(e) => setDepth(e.target.value)} 
-            placeholder={activeZone?.airway?.tiefe || "z.B. 21"} 
+            placeholder={activeZone?.airway?.tiefe || (state.isPediatric ? "Gewicht fehlt" : "z.B. 21")} 
             className="w-full bg-slate-50 border border-slate-200 rounded-[14px] p-2.5 text-center font-black text-slate-600 text-sm placeholder:text-slate-300 placeholder:font-bold focus:outline-none focus:border-cyan-300 focus:bg-cyan-50 transition-colors" 
           />
         </div>
@@ -80,7 +78,7 @@ export default function ViewAirwayDoc() {
 
       <button 
         onClick={handleSave} 
-        className="w-[85%] max-w-[220px] py-3 rounded-full font-black uppercase tracking-widest text-[11px] bg-emerald-500 text-white shadow-sm hover:bg-emerald-400 active:scale-95 transition-all flex items-center justify-center gap-2"
+        className="w-[85%] max-w-[220px] py-3 rounded-full font-black uppercase tracking-widest text-[11px] bg-emerald-500 text-white shadow-sm hover:bg-emerald-400 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
       >
         <i className="fa-solid fa-check pointer-events-none"></i> 
         <span className="pointer-events-none">Speichern</span>

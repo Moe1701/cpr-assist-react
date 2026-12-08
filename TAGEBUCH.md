@@ -23,3 +23,10 @@
 - [ ] GitHub-Branches abgleichen & Ziel-Branch festlegen
 - [ ] Altlasten & kleine Bugs (Liste oben) bereinigen
 - [ ] Entscheidung: Weiter mit UI-Polishing oder neue Features (z. B. Medikamente, Offline-Icons)?
+
+---
+
+## 2026-12-08 – Paket 1: Safety & Core-Engine abgeschlossen
+- **Event-Typen (`cprConfig.js`):** `ZUGANG`, `PAUSE`, `RESUME` und `PHASE_CHANGE` ergänzt (behebt `undefined:` im Logbuch und PDF).
+- **Pädiatrie-Guardrails:** Stille Fallbacks auf 4 kg (`ViewJoule`), 10 kg (`ViewAirwayMenu`/`ViewAirwayDoc`) und 150 J (`useCenterEngine`) entfernt. Gewicht lässt sich jetzt jederzeit aus `ViewJoule`, `ViewAirwayMenu` oder über `SAMPLER` nachtragen, ohne die aktuelle Phase zu verlieren.
+- **CCF & Master-Loop (`cprReducer.js`, `useMasterLoop.js`):** CCF startet erst nach bestätigter Kompression (`OB_COMPRESSIONS` ausgeschlossen), Off-by-One-Bug durch atomaren `TICK_CCF` behoben, Beatmungs- & Metronom-Timeouts sauber gecleart und Screen Wake Lock ergänzt.

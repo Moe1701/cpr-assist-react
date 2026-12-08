@@ -3,7 +3,6 @@ import { useContext, useEffect } from 'react';
 import { CprContext } from '../context/CprContext.jsx';
 import { CPR_CONFIG } from '../config/cprConfig.js';
 
-// NEU: Audio-Generator für den Eskalations-Alarm
 const playAlarmSound = (isMuted) => {
   if (isMuted || !window.CPR_AudioCtx) return;
   try {
@@ -13,7 +12,6 @@ const playAlarmSound = (isMuted) => {
     const gain = ctx.createGain();
     
     osc.type = 'sawtooth';
-    // Durchdringender Doppelton (A5 zu C#6)
     osc.frequency.setValueAtTime(880, ctx.currentTime); 
     osc.frequency.setValueAtTime(1108.73, ctx.currentTime + 0.1); 
     
@@ -53,7 +51,7 @@ export function useCenterEngine() {
   const remaining = Math.max(0, 120 - (state.cycleSeconds || 0));
   
   let ringColor = "text-cyan-500";
-  let warningText = "BEI ANALYSE DRÜCKEN"; // Umbenannt, da es jetzt unten steht
+  let warningText = "BEI ANALYSE DRÜCKEN";
   let textColor = "text-slate-400";
   let isPulsing = false;
   let isEscalated = false; 
@@ -74,17 +72,15 @@ export function useCenterEngine() {
     textColor = "text-emerald-600";
   }
 
-  // NEU: Der akustische Alarm-Loop
   useEffect(() => {
     let alarmInterval;
-    // Wenn 0 Sekunden erreicht sind und wir im aktiven Dashboard sind
     if (remaining === 0 && state.appPhase === CPR_CONFIG.PHASES.RUNNING && !state.isMuted) {
-      playAlarmSound(state.isMuted); // Sofort 1x piepen
+      playAlarmSound(state.isMuted);
       alarmInterval = setInterval(() => {
-        playAlarmSound(state.isMuted); // Dann jede Sekunde wiederholen
+        playAlarmSound(state.isMuted);
       }, 1000);
     }
-    return () => clearInterval(alarmInterval); // Stoppt, sobald Analyse gedrückt wird!
+    return () => clearInterval(alarmInterval);
   }, [remaining, state.appPhase, state.isMuted]);
 
   const strokeWidth = 4;
@@ -94,7 +90,9 @@ export function useCenterEngine() {
   const progress = elapsed / 120; 
   const strokeDasharray = `${circumference * progress} ${circumference}`;
 
-  const defaultJoule = state.isPediatric && state.patientWeight ? Math.round(state.patientWeight * 4) : 150;
+  const defaultJoule = state.isPediatric
+    ? (state.patientWeight ? Math.round(state.patientWeight * 4) : '??')
+    : 150;
   const displayJoule = state.lastJoule || defaultJoule;
 
   return {
