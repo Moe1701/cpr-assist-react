@@ -30,3 +30,4 @@
 - **Event-Typen (`cprConfig.js`):** `ZUGANG`, `PAUSE`, `RESUME` und `PHASE_CHANGE` ergänzt (behebt `undefined:` im Logbuch und PDF).
 - **Pädiatrie-Guardrails:** Stille Fallbacks auf 4 kg (`ViewJoule`), 10 kg (`ViewAirwayMenu`/`ViewAirwayDoc`) und 150 J (`useCenterEngine`) entfernt. Gewicht lässt sich jetzt jederzeit aus `ViewJoule`, `ViewAirwayMenu` oder über `SAMPLER` nachtragen, ohne die aktuelle Phase zu verlieren.
 - **CCF & Master-Loop (`cprReducer.js`, `useMasterLoop.js`):** CCF startet erst nach bestätigter Kompression (`OB_COMPRESSIONS` ausgeschlossen), Off-by-One-Bug durch atomaren `TICK_CCF` behoben, Beatmungs- & Metronom-Timeouts sauber gecleart und Screen Wake Lock ergänzt.
+- **Defibrillation (`ViewJoule.jsx`):** Manuelle Joule-Eingabe (1–400 J mit `inputMode="numeric"`) direkt unter den Schnellwahl-Buttons ergänzt; funktioniert auch im Pädiatrie-Modus bei noch fehlendem Gewicht.
