@@ -17,8 +17,13 @@ export default function ViewDebriefing() {
   };
 
   const handleUndo = () => {
-    logEvent("SYSTEM", "Einsatzende widerrufen. Rückkehr zum Dashboard.");
-    dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.RUNNING });
+    if (state.abbruchReason) {
+      logEvent("SYSTEM", "Debriefing verlassen. Rückkehr zum Abbruch-Screen.");
+      dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.TERMINATION });
+    } else {
+      logEvent("SYSTEM", "Debriefing verlassen. Rückkehr zu ROSC.");
+      dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.ROSC });
+    }
   };
 
   const handleReset = () => {
@@ -36,7 +41,7 @@ export default function ViewDebriefing() {
         <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest text-center mb-6">{state.abbruchReason ? `Grund: ${state.abbruchReason}` : 'Erfolgreicher ROSC'}</p>
         <div className="w-full grid grid-cols-2 gap-2 mb-8">
             <div className="bg-slate-50 border border-slate-100 p-3 rounded-2xl flex flex-col items-center"><span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Dauer</span><span className="text-xl font-black text-slate-700">{formatTime(state.missionSeconds)}</span></div>
-            <div className="bg-slate-50 border border-slate-100 p-3 rounded-2xl flex flex-col items-center"><span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">CCF Ratio</span><span className={`text-xl font-black ${state.currentCcfPercent >= 80 ? 'text-emerald-500' : 'text-red-500'}`}>{state.currentCcfPercent}%</span></div>
+            <div className="bg-slate-50 border border-slate-100 p-3 rounded-2xl flex flex-col items-center"><span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">CCF Ratio</span><span className={`text-xl font-black ${state.currentCcfPercent >= 80 ? 'text-emerald-500' : 'text-red-500'}`}>{state.currentCcfPercent ?? 100}%</span></div>
             <div className="bg-slate-50 border border-slate-100 p-3 rounded-2xl flex flex-col items-center"><span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Schocks</span><span className="text-xl font-black text-amber-500">{state.shockCount}</span></div>
             <div className="bg-slate-50 border border-slate-100 p-3 rounded-2xl flex flex-col items-center"><span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Adrenalin</span><span className="text-xl font-black text-[#E3000F]">{state.adrCount}</span></div>
         </div>

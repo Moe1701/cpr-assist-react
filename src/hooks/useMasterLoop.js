@@ -109,7 +109,14 @@ export function useMasterLoop() {
     ventTimersRef.current.push(t1);
   }, [dispatch, playVentSound, clearVentTimers]);
 
-  // Screen Wake Lock während aktiver Reanimation/ROSC
+  // Bei ROSC / Abbruch / Debriefing offene Beatmungs-Timeouts sofort abbrechen
+  useEffect(() => {
+    if ([CPR_CONFIG.PHASES.ROSC, CPR_CONFIG.PHASES.TERMINATION, CPR_CONFIG.PHASES.DEBRIEFING].includes(state.appPhase)) {
+      clearVentTimers();
+    }
+  }, [state.appPhase, clearVentTimers]);
+
+  // Screen Wake Lock
   useEffect(() => {
     let wakeLock = null;
     const isActive = ![CPR_CONFIG.PHASES.ONBOARDING, CPR_CONFIG.PHASES.DEBRIEFING].includes(state.appPhase);
@@ -126,10 +133,9 @@ export function useMasterLoop() {
     };
   }, [state.appPhase]);
 
-  // Cleanup offener Beatmungs-Timeouts bei Unmount
   useEffect(() => () => clearVentTimers(), [clearVentTimers]);
 
-  // MASTER-TIMER
+  // MASTER-TIMER (mit Delta-Sekunden gegen Standby-Drift)
   useEffect(() => {
     let lastTick = Date.now();
     const masterTimer = setInterval(() => {
@@ -139,15 +145,15 @@ export function useMasterLoop() {
       }
       
       const now = Date.now();
-      if (now - lastTick >= 1000) {
-        lastTick = now;
+      const delta = Math.floor((now - lastTick) / 1000);
+      if (delta >= 1) {
+        lastTick += delta * 1000;
         const phase = stateRef.current.appPhase;
         
         const isEnded = [CPR_CONFIG.PHASES.TERMINATION, CPR_CONFIG.PHASES.DEBRIEFING].includes(phase);
-        if (!isEnded) dispatch({ type: 'TICK_MISSION' });
+        if (!isEnded) dispatch({ type: 'TICK_MISSION', payload: delta });
 
-        if (stateRef.current.adrSeconds > 0) dispatch({ type: 'TICK_ADR' });
-        if (phase === CPR_CONFIG.PHASES.ROSC) dispatch({ type: 'TICK_ROSC' });
+        if (phase === CPR_CONFIG.PHASES.ROSC) dispatch({ type: 'TICK_ROSC', payload: delta });
 
         const isResuscitating = ![
           CPR_CONFIG.PHASES.ONBOARDING, 
@@ -159,16 +165,18 @@ export function useMasterLoop() {
         ].includes(phase);
 
         if (isResuscitating) {
+          if (stateRef.current.adrSeconds > 0) dispatch({ type: 'TICK_ADR', payload: delta });
           dispatch({
             type: 'TICK_CCF',
             payload: {
+              delta,
               isCompressing: stateRef.current.isCompressing,
               isVentilationPhase: stateRef.current.isVentilationPhase
             }
           });
         }
 
-        if (phase === CPR_CONFIG.PHASES.RUNNING) dispatch({ type: 'TICK_CYCLE' });
+        if (phase === CPR_CONFIG.PHASES.RUNNING) dispatch({ type: 'TICK_CYCLE', payload: delta });
       }
     }, 100);
     return () => clearInterval(masterTimer);

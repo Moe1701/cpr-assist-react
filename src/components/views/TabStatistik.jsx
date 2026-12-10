@@ -63,7 +63,7 @@ export default function TabStatistik() {
           <div className="flex items-center justify-between">
               <div className="flex flex-col">
                   <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wide">CCF (CPR-Anteil)</span>
-                  <span className={`text-4xl font-black tracking-tighter ${ccfColor}`}>{state.currentCcfPercent || 100}%</span>
+                  <span className={`text-4xl font-black tracking-tighter ${ccfColor}`}>{state.currentCcfPercent ?? 100}%</span>
               </div>
               <div className="w-px h-10 bg-slate-100 mx-2"></div>
               <div className="flex flex-col text-right">

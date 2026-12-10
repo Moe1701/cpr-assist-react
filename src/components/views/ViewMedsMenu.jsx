@@ -89,7 +89,7 @@ export default function ViewMedsMenu() {
                   className="w-full py-3 px-3 rounded-[14px] bg-white border border-slate-200 shadow-sm flex flex-col items-center justify-center gap-1 active:scale-95 transition-all hover:bg-slate-50 cursor-pointer"
                 >
                   <span className="text-[11px] font-black text-slate-700 uppercase tracking-wider pointer-events-none">{med.label}</span>
-                  <span className={`text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-md pointer-events-none ${displayDose === 'Fehlt!' ? 'bg-red-50 text-red-500' : 'bg-emerald-50 text-emerald-600'}`}>
+                  <span className={`text-[10px] font-bold tracking-widest px-2.5 py-0.5 rounded-md pointer-events-none ${displayDose === 'Fehlt!' ? 'bg-red-50 text-red-500' : 'bg-emerald-50 text-emerald-600'}`}>
                     {displayDose}
                   </span>
                 </button>

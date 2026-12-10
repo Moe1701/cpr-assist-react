@@ -83,7 +83,7 @@ export default function TabUebergabe() {
         <h4 className="text-[10px] font-black text-amber-500 uppercase tracking-widest mb-2">A - Assessment</h4>
         <div className="flex justify-between items-center mb-2 pb-2 border-b border-slate-100">
             <span className="text-[10px] font-bold text-slate-500">CPR Qualität (CCF)</span>
-            <span className={`text-sm font-black ${state.currentCcfPercent >= 80 ? 'text-emerald-500' : 'text-[#E3000F]'}`}>{state.currentCcfPercent || 100}%</span>
+            <span className={`text-sm font-black ${state.currentCcfPercent >= 80 ? 'text-emerald-500' : 'text-[#E3000F]'}`}>{state.currentCcfPercent ?? 100}%</span>
         </div>
         <div className="text-[10px] text-slate-600">
             <span className="font-bold text-slate-400 block mb-1">Erfasste Ursachen (HITS):</span>

@@ -10,6 +10,9 @@ export default function OutcomeModal() {
 
   const handleSelect = (outcome) => {
     dispatch({ type: 'TOGGLE_OUTCOME_MODAL', payload: false });
+    dispatch({ type: 'TOGGLE_COMPRESSION', payload: false });
+    dispatch({ type: 'SET_VENTILATION_PHASE', payload: false });
+    dispatch({ type: 'SET_COMPRESSION_COUNT', payload: 0 });
 
     if (outcome.id === 'rosc') {
       dispatch({ type: 'SET_ABBRUCH_REASON', payload: null });
@@ -26,7 +29,6 @@ export default function OutcomeModal() {
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200 px-4">
       <div className="bg-white w-full max-w-[340px] rounded-3xl p-6 shadow-2xl flex flex-col animate-in zoom-in-95 duration-200">
-        
         <div className="text-center mb-5">
             <h2 className="text-lg font-black text-slate-800 tracking-wider">ROSC ODER ABBRUCH</h2>
             <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Wie wurde der Einsatz beendet?</p>
@@ -53,7 +55,6 @@ export default function OutcomeModal() {
         >
             Zurück zur CPR
         </button>
-
       </div>
     </div>
   );

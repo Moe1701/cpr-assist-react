@@ -56,7 +56,7 @@ export default function TabZeitlinie() {
             if (currentPauseStart === null) currentPauseStart = sec;
         } 
         // Wenn es weitergeht oder ROSC eintritt -> Ende der roten Linie
-        else if (t.includes('fortgesetzt') || t.includes('gestartet') || t.includes('rosc')) {
+        else if (t.includes('fortgesetzt') || t.includes('gestartet') || t.includes('rosc') || t.includes('abbruch') || t.includes('beendet')) {
             if (currentPauseStart !== null) {
                 pausesArr.push({ start: currentPauseStart, end: sec, duration: sec - currentPauseStart });
                 currentPauseStart = null;

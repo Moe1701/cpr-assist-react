@@ -13,15 +13,13 @@ export default function ViewDecision() {
 
   const handleNonShockable = () => {
     logEvent(CPR_CONFIG.EVENTS.PHASE_CHANGE, "Analyse: Nicht Schockbar gewählt");
-    // Bei Nicht-Schockbar überspringen wir das Joule-Menü!
     dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.WAITING_CPR_RESUME });
   };
 
-  // BUGFIX: Zurück-Button setzt CPR fort und geht zurück ins Dashboard
   const handleBack = () => {
-    logEvent(CPR_CONFIG.EVENTS.PAUSE, "Analyse abgebrochen");
-    dispatch({ type: 'TOGGLE_COMPRESSION', payload: true }); // Metronom wieder an
-    dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.RUNNING }); // Zurück zum Ring
+    logEvent(CPR_CONFIG.EVENTS.RESUME, "Analyse abgebrochen – Kompression fortgesetzt");
+    dispatch({ type: 'TOGGLE_COMPRESSION', payload: true });
+    dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.RUNNING });
   };
 
   return (
@@ -35,7 +33,7 @@ export default function ViewDecision() {
       <div className="absolute top-[100px] w-full flex flex-col items-center gap-3">
         <button 
           onClick={handleShockable} 
-          className="w-[85%] max-w-[240px] py-4 bg-[#E3000F] text-white rounded-2xl font-black uppercase tracking-widest text-[14px] shadow-[0_5px_15px_rgba(227,0,15,0.3)] active:scale-95 transition-all flex items-center justify-center gap-3"
+          className="w-[85%] max-w-[240px] py-4 bg-[#E3000F] text-white rounded-2xl font-black uppercase tracking-widest text-[14px] shadow-[0_5px_15px_rgba(227,0,15,0.3)] active:scale-95 transition-all flex items-center justify-center gap-3 cursor-pointer"
         >
           <i className="fa-solid fa-bolt text-lg"></i>
           <span>Schockbar</span>
@@ -43,7 +41,7 @@ export default function ViewDecision() {
         
         <button 
           onClick={handleNonShockable} 
-          className="w-[85%] max-w-[240px] py-4 bg-emerald-500 text-white rounded-2xl font-black uppercase tracking-widest text-[14px] shadow-[0_5px_15px_rgba(16,185,129,0.3)] active:scale-95 transition-all flex items-center justify-center gap-3"
+          className="w-[85%] max-w-[240px] py-4 bg-emerald-500 text-white rounded-2xl font-black uppercase tracking-widest text-[14px] shadow-[0_5px_15px_rgba(16,185,129,0.3)] active:scale-95 transition-all flex items-center justify-center gap-3 cursor-pointer"
         >
           <i className="fa-solid fa-heart-pulse text-lg"></i>
           <span>Nicht Schockbar</span>
@@ -53,7 +51,7 @@ export default function ViewDecision() {
       <div className="absolute bottom-[30px] w-full flex justify-center">
         <button 
           onClick={handleBack} 
-          className="px-8 py-2.5 bg-white text-slate-500 rounded-full font-bold uppercase tracking-widest text-[10px] shadow-sm border border-slate-200 active:scale-95 transition-all"
+          className="px-8 py-2.5 bg-white text-slate-500 rounded-full font-bold uppercase tracking-widest text-[10px] shadow-sm border border-slate-200 active:scale-95 transition-all cursor-pointer"
         >
           Zurück
         </button>

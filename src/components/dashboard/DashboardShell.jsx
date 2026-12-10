@@ -78,7 +78,7 @@ export default function DashboardShell() {
 
           <div className="flex flex-col items-end justify-center h-full pl-3 border-l border-slate-100">
             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">CCF Ratio</span>
-            <div className={`text-[26px] font-black leading-none tracking-tighter mt-0.5 ${state.currentCcfPercent < 80 ? 'text-red-500' : 'text-emerald-500'}`}>{state.currentCcfPercent || 100}<span className="text-sm ml-0.5">%</span></div>
+            <div className={`text-[26px] font-black leading-none tracking-tighter mt-0.5 ${state.currentCcfPercent < 80 ? 'text-red-500' : 'text-emerald-500'}`}>{state.currentCcfPercent ?? 100}<span className="text-sm ml-0.5">%</span></div>
           </div>
         </div>
       </div>

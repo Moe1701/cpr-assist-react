@@ -14,9 +14,7 @@ export const initialState = {
   lastJoule: null,  
   
   startTime: null,         
-  isGridVisible: false,    
   isPatientModalOpen: false, 
-  isAirwayModalOpen: false, 
   isHitsModalOpen: false, 
   isLogModalOpen: false,
   isOutcomeModalOpen: false, 
@@ -46,7 +44,6 @@ export const initialState = {
   arrestSeconds: 0,      
   currentCcfPercent: 100,
   events: [],      
-  reminders: [],
   
   hitsStatus: {}, 
   roscChecklist: {},
@@ -82,12 +79,10 @@ export function cprReducer(state, action) {
       };
     case 'SET_CPR_MODE': return { ...state, cprMode: action.payload };
     case 'TOGGLE_PATIENT_MODAL': return { ...state, isPatientModalOpen: action.payload };
-    case 'TOGGLE_AIRWAY_MODAL': return { ...state, isAirwayModalOpen: action.payload }; 
     case 'TOGGLE_HITS_MODAL': return { ...state, isHitsModalOpen: action.payload }; 
     case 'TOGGLE_LOG_MODAL': return { ...state, isLogModalOpen: action.payload };
     case 'TOGGLE_OUTCOME_MODAL': return { ...state, isOutcomeModalOpen: action.payload };
     case 'SET_ABBRUCH_REASON': return { ...state, abbruchReason: action.payload };
-    case 'TOGGLE_GRID': return { ...state, isGridVisible: !state.isGridVisible };
     case 'LOG_EVENT': return { ...state, events: [...state.events, action.payload] };
     
     case 'UNDO_LAST_EVENT': {
@@ -147,24 +142,26 @@ export function cprReducer(state, action) {
       return { ...state, anamneseData: action.payload, patientWeight: nextWeight };
     }
     case 'TOGGLE_ROSC_ITEM': return { ...state, roscChecklist: { ...state.roscChecklist, [action.payload]: !state.roscChecklist[action.payload] } };
-    case 'TICK_ROSC': return { ...state, roscSeconds: state.roscSeconds + 1 };
+    case 'TICK_ROSC': return { ...state, roscSeconds: state.roscSeconds + (action.payload || 1) };
     case 'RESET_ROSC_TIMER': return { ...state, roscSeconds: 0 };
     case 'TICK_ADR': {
+      const step = action.payload || 1;
       if (state.adrSeconds > 0) {
-        const nextAdr = state.adrSeconds + 1;
+        const nextAdr = state.adrSeconds + step;
         if (nextAdr >= 240) return { ...state, adrSeconds: 0 };
         return { ...state, adrSeconds: nextAdr };
       }
       return state;
     }
-    case 'TICK_MISSION': return { ...state, missionSeconds: state.missionSeconds + 1 };
-    case 'TICK_CYCLE': return { ...state, cycleSeconds: state.cycleSeconds + 1 };
+    case 'TICK_MISSION': return { ...state, missionSeconds: state.missionSeconds + (action.payload || 1) };
+    case 'TICK_CYCLE': return { ...state, cycleSeconds: state.cycleSeconds + (action.payload || 1) };
     case 'RESET_CYCLE': return { ...state, cycleSeconds: 0 };
     case 'TICK_CCF': {
-      const newArrest = state.arrestSeconds + 1;
-      const newComp = action.payload.isCompressing ? state.compressingSeconds + 1 : state.compressingSeconds;
-      const newCpr = action.payload.isCompressing ? state.cprSeconds + 1 : state.cprSeconds;
-      const newPause = (!action.payload.isCompressing && !action.payload.isVentilationPhase) ? state.pauseSeconds + 1 : state.pauseSeconds;
+      const step = action.payload.delta || 1;
+      const newArrest = state.arrestSeconds + step;
+      const newComp = action.payload.isCompressing ? state.compressingSeconds + step : state.compressingSeconds;
+      const newCpr = action.payload.isCompressing ? state.cprSeconds + step : state.cprSeconds;
+      const newPause = (!action.payload.isCompressing && !action.payload.isVentilationPhase) ? state.pauseSeconds + step : state.pauseSeconds;
       return {
         ...state,
         arrestSeconds: newArrest,

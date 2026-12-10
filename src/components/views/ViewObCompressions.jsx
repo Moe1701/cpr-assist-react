@@ -6,7 +6,12 @@ export default function ViewObCompressions() {
   const { dispatch, logEvent } = useContext(CprContext);
 
   const handleConfirmCompressions = () => {
-    // STARTET DAS METRONOM & DEN ZÄHLER DES CPR-BUTTONS
+    if (!window.CPR_AudioCtx) {
+      window.CPR_AudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (window.CPR_AudioCtx.state === 'suspended') {
+      window.CPR_AudioCtx.resume();
+    }
     dispatch({ type: 'TOGGLE_COMPRESSION', payload: true }); 
     logEvent(CPR_CONFIG.EVENTS.PHASE_CHANGE, "Reanimation offiziell gestartet");
     dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.OB_ANALYZE });
@@ -27,7 +32,7 @@ export default function ViewObCompressions() {
       <div className="absolute top-[215px] w-full flex justify-center">
         <button 
           onClick={handleConfirmCompressions} 
-          className="w-[85%] max-w-[260px] h-[60px] bg-red-50 text-[#E3000F] rounded-full font-black uppercase tracking-[0.15em] text-[15px] shadow-[0_8px_25px_rgba(227,0,15,0.05)] border border-red-200 active:scale-95 transition-all flex items-center justify-center gap-3 animate-pulse"
+          className="w-[85%] max-w-[260px] h-[60px] bg-red-50 text-[#E3000F] rounded-full font-black uppercase tracking-[0.15em] text-[15px] shadow-[0_8px_25px_rgba(227,0,15,0.05)] border border-red-200 active:scale-95 transition-all flex items-center justify-center gap-3 animate-pulse cursor-pointer"
         >
           <i className="fa-solid fa-check-double text-2xl text-red-400"></i>
           <span>Bestätigen</span>

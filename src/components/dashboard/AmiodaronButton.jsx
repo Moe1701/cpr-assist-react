@@ -54,7 +54,7 @@ export default function AmiodaronButton() {
         className={`w-full h-full rounded-full shadow-sm border-[3px] flex flex-col items-center justify-center gap-1 active:scale-95 transition-all cursor-pointer hover:bg-slate-50 ${hasWeightWarning ? 'bg-red-50 border-red-400 text-red-500' : 'bg-white border-purple-400 text-purple-600'}`}
       >
         <i className="fa-solid fa-syringe text-[22px] mb-0.5 pointer-events-none"></i>
-        <span className="text-[8px] font-black uppercase tracking-wider leading-none text-center px-1 pointer-events-none">
+        <span className="text-[8px] font-black tracking-wider leading-none text-center px-1 pointer-events-none">
           Amio. {hasWeightWarning ? '?? mg' : dose}
         </span>
       </button>

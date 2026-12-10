@@ -64,7 +64,7 @@ export const renderSbarPage = (doc, state, parsed, isSummary) => {
     } else {
       doc.text("Keine Ursachen (HITS) erfasst.", 15, y); y += 5;
     }
-    doc.setFontSize(22); doc.setFont("helvetica", "bold"); doc.setTextColor(state.currentCcfPercent >= 80 ? 16 : 227, state.currentCcfPercent >= 80 ? 185 : 0, state.currentCcfPercent >= 80 ? 129 : 15); doc.text(`${state.currentCcfPercent || 100}%`, 135, ccfY + 2);
+    doc.setFontSize(22); doc.setFont("helvetica", "bold"); doc.setTextColor(state.currentCcfPercent >= 80 ? 16 : 227, state.currentCcfPercent >= 80 ? 185 : 0, state.currentCcfPercent >= 80 ? 129 : 15); doc.text(`${state.currentCcfPercent ?? 100}%`, 135, ccfY + 2);
     doc.setFontSize(9); doc.setTextColor(100, 116, 139); doc.setFont("helvetica", "normal"); doc.text("Zielwert: > 80%", 135, ccfY + 7);
     y = Math.max(y, ccfY + 14);
   
@@ -86,7 +86,7 @@ export const renderKpiPage = (doc, state, parsed) => {
     const kv = (x, l, v, sub) => { doc.setFontSize(8); doc.setTextColor(100, 116, 139); doc.setFont("helvetica", "bold"); doc.text(l, x, y); doc.setFontSize(14); doc.setTextColor(15, 23, 42); doc.text(v, x, y+6); if(sub) { doc.setFontSize(8); doc.setFont("helvetica", "normal"); doc.text(sub, x, y+10); } };
     
     h3("1. CPR QUALITÄT & PAUSEN");
-    kv(15, "CCF (CPR-ANTEIL)", `${state.currentCcfPercent || 100}%`); kv(75, "HANDS-OFF GESAMT", `${formatTime(parsed.totalHandsOff)} Min`); kv(135, "LÄNGSTE PAUSE", `${parsed.maxPause} s`); y+=20;
+    kv(15, "CCF (CPR-ANTEIL)", `${state.currentCcfPercent ?? 100}%`); kv(75, "HANDS-OFF GESAMT", `${formatTime(parsed.totalHandsOff)} Min`); kv(135, "LÄNGSTE PAUSE", `${parsed.maxPause} s`); y+=20;
     
     h3("2. SCHOCK-THERAPIE & RHYTHMUS");
     kv(15, "DEFIBRILLATIONEN", `${state.shockCount}x (${parsed.totalJoule} J)`); kv(75, "PRE-SHOCK PAUSE", `${parsed.maxPreShock > 0 ? parsed.maxPreShock + ' s' : '-- s'}`, `Min: ${parsed.minPreShock} Max: ${parsed.maxPreShock}`); y+=20;

@@ -91,7 +91,7 @@ export default function AdrenalinButton() {
 
         <div className={`absolute inset-0 flex flex-col items-center justify-center w-full h-full transition-opacity duration-200 pointer-events-none ${isActive ? 'opacity-0' : 'opacity-100'}`}>
           <i className={`fa-solid fa-syringe text-[22px] mb-0.5 ${hasWeightWarning ? 'text-red-500' : 'text-emerald-600'}`}></i>
-          <span className={`text-[8px] font-black uppercase tracking-wider leading-none text-center px-1 ${hasWeightWarning ? 'text-red-500' : 'text-emerald-600'}`}>
+          <span className={`text-[9px] font-black tracking-wider leading-none text-center px-1 ${hasWeightWarning ? 'text-red-500' : 'text-emerald-600'}`}>
             {hasWeightWarning ? '?? µg' : dose}
           </span>
         </div>
