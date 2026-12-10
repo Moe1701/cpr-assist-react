@@ -1,12 +1,23 @@
-// --- Datei: src/components/MedicalDisclaimer.jsx ---
+// --- Datei: src/MedicalDisclaimer.jsx ---
 import React, { useState } from 'react';
 
-export default function MedicalDisclaimer() {
-  // Lokaler State: Wurde der Disclaimer in dieser Sitzung schon bestätigt?
-  const [isAccepted, setIsAccepted] = useState(false);
+const getInitialAccepted = () => {
+  try {
+    return sessionStorage.getItem('cprAssist_disclaimer_ok') === '1';
+  } catch (_) {
+    return false;
+  }
+};
 
-  // Wenn er bestätigt wurde, verschwindet die Komponente komplett aus dem DOM
+export default function MedicalDisclaimer() {
+  const [isAccepted, setIsAccepted] = useState(getInitialAccepted);
+
   if (isAccepted) return null;
+
+  const handleAccept = () => {
+    try { sessionStorage.setItem('cprAssist_disclaimer_ok', '1'); } catch (_) {}
+    setIsAccepted(true);
+  };
 
   return (
     <div className="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
@@ -27,8 +38,9 @@ export default function MedicalDisclaimer() {
         </p>
         
         <button 
-          onClick={() => setIsAccepted(true)}
-          className="w-full bg-[#E3000F] text-white py-4 rounded-xl font-black uppercase tracking-widest text-sm active:scale-95 shadow-md transition-transform"
+          type="button"
+          onClick={handleAccept}
+          className="w-full bg-[#E3000F] text-white py-4 rounded-xl font-black uppercase tracking-widest text-sm active:scale-95 shadow-md transition-transform cursor-pointer"
         >
           Ich verstehe
         </button>

@@ -171,6 +171,17 @@ export function cprReducer(state, action) {
         currentCcfPercent: Math.min(100, Math.round((newComp / newArrest) * 100))
       };
     }
+    case 'LOAD_DEMO_STATE':
+      return {
+        ...initialState,
+        ...action.payload,
+        isPatientModalOpen: false,
+        isHitsModalOpen: false,
+        isLogModalOpen: false,
+        isOutcomeModalOpen: false
+      };
+    case 'PATCH_DEV_STATE':
+      return { ...state, ...action.payload };
     case 'RESET_ALL': return initialState;
     default: return state;
   }

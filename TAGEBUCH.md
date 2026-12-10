@@ -28,3 +28,10 @@
 - **Hygiene & Bundle:** Amiodaron-Gesamtdosis ab 3 Gaben korrigiert, Clipboard-Fallback + Pädiatrie-Dosen im Text-Export (`ExportModal.jsx`), `ViewLogbook`-Tab-Leiste auf schmalen Screens gesichert, `.custom-scrollbar` ergänzt, tote Context-Keys entfernt und FontAwesome auf `solid` + `regular` verschlankt.
 - **UI-Feinschliff (`BottomStatusDock.jsx`, `ViewLogbook.jsx`):** Hinweise unten nebeneinander als kompakte Pills angeordnet; Kinder-Gewichts-Pill zeigt jetzt auch das geschätzte Alter (`ca. X J.` / `Säugling`) aus `broselowData.js`. Logbuch-Tab-Leiste für schmale Screens sauber umgesetzt.
 - **Timer-Fix (`CenterDisplay.jsx`):** Zentrale Zyklus-Anzeige von `72px` auf `54px` (`tabular-nums`) und Eskalations-Badge angepasst, damit die Zeit auf Android sauber im 224px-Ring sitzt.
+
+---
+
+## 2026-12-10 – Versteckter Test- & Demo-Modus eingebaut
+- **8 Demo-Szenarien (`src/config/demoScenarios.js`):** 1-Klick-Presets für Erwachsene (VF, PEA/30:2, Weitere Meds), Kinder (ohne Gewicht, Säugling 6 kg/15:2, 14 kg intubiert), Langzeit-PDF-Stresstest (24:30 Min ROSC mit allen HITS/SAMPLER) und Abbruch (DNR) – alle mit `[DEMO]`-Marker im Protokoll.
+- **Entwickler-Panel (`DevToolsPanel.jsx`, `SettingsModal.jsx`, `cprReducer.js`):** Versteckt hinter 2s Long-Press auf `CPR ASSIST V2.0` oder URL-Parameter `?dev=1` (`sessionStorage`); inkl. Live-Triggern (Zyklus 00:18 / 00:05, Adrenalin 00:05, 3 Kompressionen vor Beatmung, 0 % CCF / 11 s Pause, Atemweg >60 s) und Phasen-Direktsprüngen.
+- **Session-Disclaimer (`MedicalDisclaimer.jsx`):** Bestätigung wird pro Browser-Session in `sessionStorage` gemerkt.
