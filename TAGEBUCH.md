@@ -31,3 +31,11 @@
 - **Pädiatrie-Guardrails:** Stille Fallbacks auf 4 kg (`ViewJoule`), 10 kg (`ViewAirwayMenu`/`ViewAirwayDoc`) und 150 J (`useCenterEngine`) entfernt. Gewicht lässt sich jetzt jederzeit aus `ViewJoule`, `ViewAirwayMenu` oder über `SAMPLER` nachtragen, ohne die aktuelle Phase zu verlieren.
 - **CCF & Master-Loop (`cprReducer.js`, `useMasterLoop.js`):** CCF startet erst nach bestätigter Kompression (`OB_COMPRESSIONS` ausgeschlossen), Off-by-One-Bug durch atomaren `TICK_CCF` behoben, Beatmungs- & Metronom-Timeouts sauber gecleart und Screen Wake Lock ergänzt.
 - **Defibrillation (`ViewJoule.jsx`):** Manuelle Joule-Eingabe (1–400 J mit `inputMode="numeric"`) direkt unter den Schnellwahl-Buttons ergänzt; funktioniert auch im Pädiatrie-Modus bei noch fehlendem Gewicht.
+
+---
+
+## 2026-12-10 – Paket 2: Protokoll, KPIs, Persistenz & Pädiatrie-Banner abgeschlossen
+- **Pädiatrie-Warnbanner (`DashboardShell.jsx`):** Dauerhaft sichtbares, antippbares rotes Banner „Kind – Gewicht fehlt!“ unter den Top-Stats ergänzt (öffnet direkt das Gewichts-Modal); toten `handleRoscTrigger` entfernt.
+- **Persistenz (`CprContext.jsx`):** `roscSeconds`, `abbruchReason` und `previousAppPhase` werden jetzt gespeichert, `isOutcomeModalOpen`-Typo behoben, `generateId()`-Fallback für HTTP-Betrieb ergänzt und `localStorage`-Writes um 400 ms entprellt.
+- **Statistik & Übergabe (`TabStatistik.jsx`, `TabUebergabe.jsx`):** `1. Schock` matcht nur noch echte Schockabgaben, Falsy-Bug bei `00:00` behoben, `Letzter Rhythmus` wird dynamisch aus den Events ermittelt.
+- **PDF-Export (`pdfDataParser.js`, `pdfRenderers.js`):** Erkennung von `1. Kompression` korrigiert, `!== null`-Prüfungen ergänzt und automatischen Seitenumbruch auf der SBAR-Seite eingebaut.

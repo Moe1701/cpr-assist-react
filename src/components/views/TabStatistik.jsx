@@ -12,7 +12,6 @@ export default function TabStatistik() {
     return `${m}:${s}`;
   };
 
-  // --- KPI ENGINE (Rendert nur neu, wenn Events sich ändern) ---
   const stats = useMemo(() => {
     const data = state.events || [];
     let firstCPR = null, firstShock = null, firstAdr = null, firstAccess = null;
@@ -23,22 +22,18 @@ export default function TabStatistik() {
       const t = d.fullEntry.toLowerCase();
       const sec = d.missionTime;
 
-      // Reaktionszeiten
-      if (!firstCPR && (t.includes('cpr') || t.includes('kompression'))) firstCPR = sec;
-      if (!firstShock && t.includes('schock')) firstShock = sec;
-      if (!firstAdr && t.includes('adrenalin')) firstAdr = sec;
-      if (!firstAccess && t.includes('zugang')) firstAccess = sec;
+      if (firstCPR === null && (t.includes('reanimation offiziell gestartet') || t.includes('kompression fortgesetzt') || t.includes('reanimation gestartet'))) firstCPR = sec;
+      if (firstShock === null && t.includes('schock abgegeben')) firstShock = sec;
+      if (firstAdr === null && t.includes('adrenalin')) firstAdr = sec;
+      if (firstAccess === null && t.includes('zugang')) firstAccess = sec;
       
-      // ROSC & Atemweg
-      if (t.includes('rosc') && timeToRosc === null) timeToRosc = sec;
-      if (t.includes('atemweg') && !firstAirway) firstAirway = { time: sec, type: d.detail || 'Erfasst' };
+      if (timeToRosc === null && t.includes('rosc')) timeToRosc = sec;
+      if (firstAirway === null && t.includes('atemweg')) firstAirway = { time: sec, type: d.detail || 'Erfasst' };
 
-      // Intervalle sammeln
       if (t.includes('adrenalin')) adrTimes.push(sec);
-      if (t.includes('amiodaron')) amioTimes.push(sec);
+      if (t.includes('amiodaron') || t.includes('amio')) amioTimes.push(sec);
     });
 
-    // Mathematik für Intervalle
     let adrInt = []; for (let i = 1; i < adrTimes.length; i++) adrInt.push(adrTimes[i] - adrTimes[i-1]);
     const avgAdr = adrInt.length > 0 ? Math.round(adrInt.reduce((a, b) => a + b, 0) / adrInt.length) : null;
 
@@ -63,8 +58,6 @@ export default function TabStatistik() {
 
   return (
     <div className="p-4 flex flex-col gap-4 pb-12 animate-in fade-in slide-in-from-bottom-2 duration-300">
-      
-      {/* 1. CPR PERFORMANCE */}
       <div className="bg-white rounded-2xl p-4 border border-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
           <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 text-center border-b border-slate-50 pb-2">CPR Performance</h3>
           <div className="flex items-center justify-between">
@@ -80,27 +73,24 @@ export default function TabStatistik() {
           </div>
       </div>
 
-      {/* 2. SCHOCK & MEDIKAMENTE */}
       <div>
         <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest pl-1 mb-2">Therapie & Intervalle</h3>
         <div className="flex flex-col gap-1.5">
           <Row label="Defibrillationen" val={`${state.shockCount}x`} icon="fa-bolt" colorClass="text-amber-500" />
-          <Row label="Ø Adrenalin-Intervall" val={stats.avgAdr ? format(stats.avgAdr) : '--:--'} icon="fa-syringe" colorClass="text-[#E3000F]" />
-          <Row label="Ø Amiodaron-Intervall" val={stats.avgAmio ? format(stats.avgAmio) : '--:--'} icon="fa-pills" colorClass="text-purple-500" />
+          <Row label="Ø Adrenalin-Intervall" val={stats.avgAdr !== null ? format(stats.avgAdr) : '--:--'} icon="fa-syringe" colorClass="text-[#E3000F]" />
+          <Row label="Ø Amiodaron-Intervall" val={stats.avgAmio !== null ? format(stats.avgAmio) : '--:--'} icon="fa-pills" colorClass="text-purple-500" />
           <Row label="Zeit bis ROSC" val={stats.timeToRosc !== null ? format(stats.timeToRosc) : '--:--'} icon="fa-heart" colorClass="text-emerald-500" />
         </div>
       </div>
 
-      {/* 3. ATEMWEG */}
       <div>
         <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest pl-1 mb-2">Atemwegs-Management</h3>
         <div className="flex flex-col gap-1.5">
-          <Row label={`1. Maßnahme (${stats.firstAirway ? stats.firstAirway.type : '-'})`} val={stats.firstAirway ? format(stats.firstAirway.time) : '--:--'} icon="fa-lungs" colorClass="text-cyan-500" />
+          <Row label={`1. Maßnahme (${stats.firstAirway ? stats.firstAirway.type : '-'})`} val={stats.firstAirway !== null ? format(stats.firstAirway.time) : '--:--'} icon="fa-lungs" colorClass="text-cyan-500" />
           <Row label={`Sicherung (${state.airwayType || '-'})`} val={state.airwayType ? 'Erfolgt' : '--:--'} icon="fa-check-double" colorClass="text-emerald-500" />
         </div>
       </div>
 
-      {/* 4. REAKTIONSZEITEN */}
       <div>
         <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest pl-1 mb-2">Reaktionszeiten (ab Start)</h3>
         <div className="grid grid-cols-2 gap-1.5">
@@ -110,7 +100,6 @@ export default function TabStatistik() {
           <Row label="1. Zugang" val={stats.firstAccess !== null ? format(stats.firstAccess) : '--:--'} icon="fa-droplet" colorClass="text-indigo-500" />
         </div>
       </div>
-
     </div>
   );
 }

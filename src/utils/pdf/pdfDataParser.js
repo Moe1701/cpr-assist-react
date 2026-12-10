@@ -16,24 +16,22 @@ export const parseMissionData = (state) => {
     data.forEach(d => {
       const t = d.fullEntry.toLowerCase(); const sec = d.missionTime;
       
-      // Pausen Logik
       if (((t.includes('kompression') || t.includes('cpr')) && (t.includes('paus') || t.includes('stop') || t.includes('unterbroch'))) || t.includes('analyse') || t.includes('schockbar')) {
           if (currentStart === null) currentStart = sec;
-      } else if ((t.includes('kompression') || t.includes('cpr')) && (t.includes('fortgesetzt') || t.includes('start') || t.includes('weiter'))) {
+      } else if ((t.includes('kompression') || t.includes('cpr') || t.includes('reanimation')) && (t.includes('fortgesetzt') || t.includes('start') || t.includes('weiter'))) {
           if (currentStart !== null) { pausesObj.push({ start: currentStart, end: sec, duration: sec - currentStart }); currentStart = null; }
       }
 
-      if (t.includes('rosc') && timeToRosc === null) timeToRosc = sec;
-      if (!firstCPR && (t.includes('start rea') || t.includes('kompression gestartet'))) firstCPR = sec;
-      if (!firstShock && t.includes('schock abgegeben')) firstShock = sec;
-      if (!firstAdr && t.includes('adrenalin')) firstAdr = sec;
-      if (!firstAccess && t.includes('zugang')) firstAccess = sec;
-      if (t.includes('atemweg') && !firstAirway) firstAirway = { time: sec, type: d.detail || 'Erfasst' };
+      if (timeToRosc === null && t.includes('rosc')) timeToRosc = sec;
+      if (firstCPR === null && (t.includes('reanimation offiziell gestartet') || t.includes('start rea') || t.includes('kompression gestartet') || t.includes('kompression fortgesetzt'))) firstCPR = sec;
+      if (firstShock === null && t.includes('schock abgegeben')) firstShock = sec;
+      if (firstAdr === null && t.includes('adrenalin')) firstAdr = sec;
+      if (firstAccess === null && t.includes('zugang')) firstAccess = sec;
+      if (firstAirway === null && t.includes('atemweg')) firstAirway = { time: sec, type: d.detail || 'Erfasst' };
       
       if (t.includes('adrenalin')) adrTimes.push(sec); 
       if (t.includes('amiodaron') || t.includes('amio')) amioTimes.push(sec);
       
-      // Pre-Shock Logik
       if (t.includes('analyse') || t.includes('schockbar') || t.includes('nicht schockbar')) lastAnalysisTime = sec; 
       if (t.includes('schock abgegeben')) {
           const match = t.match(/(\d+)\s*j/i); if (match) totalJoule += parseInt(match[1], 10);

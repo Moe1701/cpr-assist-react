@@ -34,7 +34,7 @@ const OrbitPosition = ({ x, y, children, zIndex = 20 }) => (
 );
 
 export default function DashboardShell() {
-  const { state, dispatch, logEvent } = useContext(CprContext);
+  const { state, dispatch } = useContext(CprContext);
   const { toggleCprMode } = usePatientLogic();
   const { toggleCpr } = useMasterLoop(); 
 
@@ -51,14 +51,7 @@ export default function DashboardShell() {
   const showTopStats = !isSetup;
   const showSatellites = isRunning;
   const showBottomButtons = !isSetup; 
-
-  const handleRoscTrigger = () => {
-    dispatch({ type: 'RESET_ROSC_TIMER' });
-    dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.ROSC });
-    const m = Math.floor(state.missionSeconds / 60);
-    const s = state.missionSeconds % 60;
-    if (logEvent) logEvent('ROSC', `ROSC eingetreten nach ${m} Min ${s} Sek`);
-  };
+  const showWeightBanner = state.isPediatric && !state.patientWeight && state.appPhase !== CPR_CONFIG.PHASES.ONBOARDING;
 
   return (
     <div className="absolute inset-0 w-full h-full flex flex-col bg-slate-50 animate-in fade-in duration-500 overflow-hidden">
@@ -90,7 +83,25 @@ export default function DashboardShell() {
         </div>
       </div>
 
-      <div className="flex-1 relative w-full flex items-center justify-center z-30 overflow-visible ">
+      {showWeightBanner && (
+        <div className="px-3 pb-1 shrink-0 z-40 relative">
+          <button
+            type="button"
+            onClick={() => dispatch({ type: 'TOGGLE_PATIENT_MODAL', payload: true })}
+            className="w-full bg-red-50 border border-red-300 text-[#E3000F] rounded-xl px-3 py-2 flex items-center justify-between shadow-sm active:scale-[0.98] transition-transform cursor-pointer"
+          >
+            <div className="flex items-center gap-2 pointer-events-none">
+              <i className="fa-solid fa-triangle-exclamation text-sm animate-pulse"></i>
+              <span className="text-[10px] font-black uppercase tracking-wider">Kind – Gewicht fehlt!</span>
+            </div>
+            <span className="bg-[#E3000F] text-white text-[9px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg pointer-events-none">
+              Nachtragen
+            </span>
+          </button>
+        </div>
+      )}
+
+      <div className="flex-1 relative w-full flex items-center justify-center z-30 overflow-visible">
         <OrbitPosition x={0} y={0} zIndex={10}>
           <CenterDisplay />
         </OrbitPosition>

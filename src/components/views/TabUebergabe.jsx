@@ -14,15 +14,26 @@ export default function TabUebergabe() {
 
   const aData = state.anamneseData;
   
-  let ageStr = state.isPediatric ? (state.patientWeight ? `Kind (${state.patientWeight} kg)` : 'Kind') : 'Erwachsener';
+  let ageStr = state.isPediatric ? (state.patientWeight ? `Kind (${state.patientWeight} kg)` : 'Kind (Gewicht fehlt)') : 'Erwachsener';
   if (aData.alter || aData.gewicht) {
       let zusatz = [];
       if (aData.alter) zusatz.push(`${aData.alter} J.`);
-      if (aData.gewicht) zusatz.push(`${aData.gewicht} kg`);
-      ageStr += ` (${zusatz.join(' | ')})`;
+      if (aData.gewicht && !state.isPediatric) zusatz.push(`${aData.gewicht} kg`);
+      if (zusatz.length > 0) ageStr += ` (${zusatz.join(' | ')})`;
   }
 
-  // KRITISCHER FIX: Sichere Berechnung für SBAR Text
+  let lastRhythm = 'Unbekannt / Ausstehend';
+  const reversedEvents = [...(state.events || [])].reverse();
+  const rhythmEvent = reversedEvents.find(e => {
+    const t = e.fullEntry.toLowerCase();
+    return t.includes('nicht schockbar') || t.includes('schockbar');
+  });
+  if (rhythmEvent) {
+    lastRhythm = rhythmEvent.fullEntry.toLowerCase().includes('nicht schockbar')
+      ? `Nicht schockbar (${formatTime(rhythmEvent.missionTime)})`
+      : `Schockbar (${formatTime(rhythmEvent.missionTime)})`;
+  }
+
   let adrTotal = "0 mg";
   if (state.adrCount > 0) {
       adrTotal = state.isPediatric 
@@ -51,7 +62,7 @@ export default function TabUebergabe() {
         <div className="grid grid-cols-2 gap-2">
             <div><span className="block text-[9px] font-bold text-slate-400 uppercase">Patient</span><span className="text-xs font-black text-slate-700">{ageStr}</span></div>
             <div><span className="block text-[9px] font-bold text-slate-400 uppercase">Dauer</span><span className="text-xs font-black text-slate-700">{formatTime(state.missionSeconds)} Min</span></div>
-            <div className="col-span-2"><span className="block text-[9px] font-bold text-slate-400 uppercase">Letzter Rhythmus</span><span className="text-xs font-black text-slate-700">Unbekannt / Ausstehend</span></div>
+            <div className="col-span-2"><span className="block text-[9px] font-bold text-slate-400 uppercase">Letzter Rhythmus</span><span className="text-xs font-black text-slate-700">{lastRhythm}</span></div>
         </div>
       </div>
 
