@@ -28,12 +28,16 @@ export function usePatientLogic() {
   }, [state.appPhase, dispatch, logEvent]);
 
   const toggleCprMode = useCallback(() => {
-    const newMode = state.cprMode === 'continuous' 
-        ? (state.isPediatric ? '15:2' : '30:2') 
-        : 'continuous';
+    if (state.cprMode === 'continuous' && !state.airwayEstablished) {
+      dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.AIRWAY_MENU });
+      return;
+    }
+    const newMode = state.cprMode === 'continuous'
+      ? (state.isPediatric ? '15:2' : '30:2')
+      : 'continuous';
     dispatch({ type: 'SET_CPR_MODE', payload: newMode });
     logEvent(CPR_CONFIG.EVENTS.PHASE_CHANGE, `Modus gewechselt auf: ${newMode}`);
-  }, [state.cprMode, state.isPediatric, dispatch, logEvent]);
+  }, [state.cprMode, state.isPediatric, state.airwayEstablished, dispatch, logEvent]);
 
   return { setAdult, setChild, calculateVitals: calculatePediatricVitals, getBroselowZone, toggleCprMode };
 }

@@ -19,9 +19,7 @@ const loadState = () => {
        return {
          ...initialState,
          ...parsed,
-         isGridVisible: false,
          isPatientModalOpen: false,
-         isAirwayModalOpen: false,
          isHitsModalOpen: false,
          isLogModalOpen: false,
          isOutcomeModalOpen: false,
@@ -71,7 +69,6 @@ export function CprProvider({ children }) {
         anamneseData: state.anamneseData, 
         roscChecklist: state.roscChecklist,
         events: state.events,
-        reminders: state.reminders,
         currentCcfPercent: state.currentCcfPercent,
         compressingSeconds: state.compressingSeconds,
         arrestSeconds: state.arrestSeconds

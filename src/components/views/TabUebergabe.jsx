@@ -45,7 +45,7 @@ export default function TabUebergabe() {
   if (state.amioCount > 0) {
       amioTotal = state.isPediatric 
         ? (state.patientWeight ? `${state.amioCount * Math.round(state.patientWeight * 5)} mg` : `${state.amioCount}x (Gewicht fehlt)`) 
-        : (state.amioCount === 1 ? '300 mg' : '450 mg');
+        : (`${300 + (state.amioCount - 1) * 150} mg`);
   }
 
   const activeHits = Object.entries(state.hitsStatus).filter(([_, isActive]) => isActive).map(([key]) => {

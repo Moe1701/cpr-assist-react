@@ -18,3 +18,11 @@
 - [ ] **Atemweg & CPR-Zusammenspiel (unten) intuitiv machen:** Klare Rollenverteilung links (Beatmung/Atemweg) vs. rechts (Kompression), sinnvoller Startmodus & verständliche Beschriftung statt „Doku fehlt“.
 - [ ] **UI- & Bundle-Hygiene:** `useAirwayEngine.js` flackerfrei + unter 200 Zeilen, `tw-animate-css` / `.custom-scrollbar`, Amiodaron-Summe bei ≥ 3 Gaben, `ExportModal`-Clipboard-Fallback, `ViewLogbook`-Header auf schmalen Screens, FontAwesome auf Solid+Regular schlank ziehen.
 - [ ] **Später:** `medsConfig.js` um Katecholamine (Perfusor) und Narkotika/Sedativa erweitern.
+
+---
+
+## 2026-12-10 – Paket 6: Bottom-Hinweis-Dock, flackerfreie Airway-Engine & Hygiene abgeschlossen
+- **Neuer Hinweis-Slot unten (`BottomStatusDock.jsx`, `DashboardShell.jsx`):** Platz zwischen Atemwegs- und CPR-Button zeigt jetzt klar und antippbar „Gewicht fehlt“ und/oder „← Beatmung dok.“ (ab 60 s „Beatmung fehlt!“) bzw. eine dezente „Kind · XX kg“-Pill. Das störende Banner über dem Orbit wurde entfernt; der Header bleibt sauber.
+- **Intuitive Beatmungs-Doku (`usePatientLogic.js`):** Startmodus bleibt bewusst `KONT` (reale Doku der Zeit bis Beatmung). Ein Tipp auf `30:2`/`15:2` ohne etablierten Atemweg öffnet automatisch das Atemwegs-Menü.
+- **Airway-Engine (`useAirwayEngine.js`, `AirwayButton.jsx`):** DOM-/React-Konflikt behoben (kein Icon-Flackern/Schrumpfen mehr) und Hook unter 200 Zeilen verschlankt; Ping-Pong-Verhalten des CPR-Buttons unverändert.
+- **Hygiene & Bundle:** Amiodaron-Gesamtdosis ab 3 Gaben korrigiert, Clipboard-Fallback + Pädiatrie-Dosen im Text-Export (`ExportModal.jsx`), `ViewLogbook`-Tab-Leiste auf schmalen Screens gesichert, `.custom-scrollbar` ergänzt, tote Context-Keys entfernt und FontAwesome auf `solid` + `regular` verschlankt.

@@ -8,7 +8,7 @@ export const renderSbarPage = (doc, state, parsed, isSummary) => {
     if (state.adrCount > 0) adrTotal = state.isPediatric ? (state.patientWeight ? `${state.adrCount * Math.round(state.patientWeight * 10)} µg` : `${state.adrCount}x (Gewicht fehlt)`) : `${state.adrCount} mg`;
     
     let amioTotal = "0 mg";
-    if (state.amioCount > 0) amioTotal = state.isPediatric ? (state.patientWeight ? `${state.amioCount * Math.round(state.patientWeight * 5)} mg` : `${state.amioCount}x (Gewicht fehlt)`) : (state.amioCount === 1 ? '300 mg' : '450 mg');
+    if (state.amioCount > 0) amioTotal = state.isPediatric ? (state.patientWeight ? `${state.amioCount * Math.round(state.patientWeight * 5)} mg` : `${state.amioCount}x (Gewicht fehlt)`) : (`${300 + (state.amioCount - 1) * 150} mg`);
     
     const aData = state.anamneseData;
     const activeHits = Object.entries(state.hitsStatus).filter(([_, isActive]) => isActive).map(([key]) => key);

@@ -17,6 +17,7 @@ import CprButton from './CprButton.jsx';
 import AirwayButton from './AirwayButton.jsx';
 import AdrenalinButton from './AdrenalinButton.jsx';
 import AmiodaronButton from './AmiodaronButton.jsx'; 
+import BottomStatusDock from './BottomStatusDock.jsx';
 import { usePatientLogic } from '../../hooks/usePatientLogic.js';
 import { useMasterLoop } from '../../hooks/useMasterLoop.js'; 
 
@@ -50,8 +51,7 @@ export default function DashboardShell() {
   
   const showTopStats = !isSetup;
   const showSatellites = isRunning;
-  const showBottomButtons = !isSetup; 
-  const showWeightBanner = state.isPediatric && !state.patientWeight && isRunning;
+  const showBottomButtons = !isSetup;
 
   return (
     <div className="absolute inset-0 w-full h-full flex flex-col bg-slate-50 animate-in fade-in duration-500 overflow-hidden">
@@ -82,24 +82,6 @@ export default function DashboardShell() {
           </div>
         </div>
       </div>
-
-      {showWeightBanner && (
-        <div className="absolute top-[94px] left-3 right-3 z-40">
-          <button
-            type="button"
-            onClick={() => dispatch({ type: 'TOGGLE_PATIENT_MODAL', payload: true })}
-            className="w-full bg-red-50 border border-red-300 text-[#E3000F] rounded-xl px-3 py-2 flex items-center justify-between shadow-sm active:scale-[0.98] transition-transform cursor-pointer"
-          >
-            <div className="flex items-center gap-2 pointer-events-none">
-              <i className="fa-solid fa-triangle-exclamation text-sm animate-pulse"></i>
-              <span className="text-[10px] font-black uppercase tracking-wider">Kind – Gewicht fehlt!</span>
-            </div>
-            <span className="bg-[#E3000F] text-white text-[9px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg pointer-events-none">
-              Nachtragen
-            </span>
-          </button>
-        </div>
-      )}
 
       <div className="flex-1 relative w-full flex items-center justify-center z-30 overflow-visible scale-[0.92] min-[390px]:scale-100 transition-transform">
         <OrbitPosition x={0} y={0} zIndex={10}>
@@ -157,8 +139,9 @@ export default function DashboardShell() {
 
       <div className="absolute bottom-0 w-full h-40 bg-gradient-to-t from-slate-200/90 to-transparent z-10 pointer-events-none"></div>
 
-      <div className={`shrink-0 w-full flex justify-between items-end px-5 pb-8 pt-2 z-50 transition-opacity duration-300 pointer-events-none ${!showBottomButtons ? 'opacity-0' : 'opacity-100'}`}>
+      <div className={`shrink-0 w-full flex justify-between items-center px-4 pb-7 pt-2 z-50 transition-opacity duration-300 pointer-events-none ${!showBottomButtons ? 'opacity-0' : 'opacity-100'}`}>
         <AirwayButton />
+        <BottomStatusDock />
         <CprButton toggleCpr={toggleCpr} />
       </div>
 
