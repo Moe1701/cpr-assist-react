@@ -139,6 +139,7 @@ export function useAirwayEngine() {
     let hasBreathed = false;
 
     const loop = () => {
+      if (!glowRef.current || !iconRef.current || !textRef.current) return;
       const now = Date.now();
       const elapsed = now - cycleStart;
       if (elapsed >= intervalMs) { cycleStart = now; hasBreathed = false; }

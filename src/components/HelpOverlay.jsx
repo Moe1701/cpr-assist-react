@@ -1,6 +1,7 @@
 // --- Datei: src/components/HelpOverlay.jsx ---
 import React, { useContext } from 'react';
 import { CprContext } from '../context/CprContext.jsx';
+import { CPR_CONFIG } from '../config/cprConfig.js';
 
 export default function HelpOverlay({ isActive }) {
   const { state } = useContext(CprContext);
@@ -9,7 +10,7 @@ export default function HelpOverlay({ isActive }) {
 
   // Hier können wir später je nach Phase (z.B. ONBOARDING vs. RUNNING) 
   // andere Hilfetexte anzeigen.
-  const isDashboard = state.appPhase === 'RUNNING';
+  const isDashboard = state.appPhase === CPR_CONFIG.PHASES.RUNNING;
 
   // Kleine Hilfs-Komponente für die dunklen Info-Boxen
   const InfoBox = ({ children, className = "" }) => (

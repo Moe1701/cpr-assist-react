@@ -137,7 +137,7 @@ export default function PatientSetupModal() {
             <VitalSliderBlock 
               label="Größe (Berechnet)" 
               value={vitals.cm} 
-              min="50" max="140" 
+              min="50" max="155" 
               readOnly 
               valueText={`${vitals.cm} cm`} 
             />
@@ -148,7 +148,7 @@ export default function PatientSetupModal() {
             {activeZone && (
               <div id="summary-badge" className="bg-slate-100 text-slate-600 border border-slate-200 text-[10px] font-black uppercase tracking-widest px-5 py-2 rounded-full shadow-sm flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full" style={{ backgroundColor: broselowStyles[activeZone.color]?.bg }}></span>
-                {activeZone.color} • {activeZone.avgKg} kg • {vitals.age === 0 ? 'Säugling' : `${vitals.age} J.`}
+                {activeZone.color} • {vitals.kg} kg • {vitals.age === 0 ? 'Säugling' : `${vitals.age} J.`}
               </div>
             )}
           </div>

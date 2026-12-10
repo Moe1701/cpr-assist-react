@@ -47,3 +47,12 @@
 - **Altlasten entfernt:** Tote Dateien (`AirwayModal.jsx`, `useAirwayTimer.js`, `useGlobalTimer.js`, `App.css`, `export.mjs`) gelöscht.
 - **Single Source of Truth:** Duplikate in `PediSafeLimits.jsx` und `usePatientLogic.js` auf `src/config/broselowData.js` umgestellt.
 - **Layout-Fix:** Pädiatrie-Warnbanner wird nur noch im Live-Dashboard (`RUNNING`) schwebend eingeblendet, damit es keine 330px-Kreise mehr verschiebt oder überlappt.
+
+---
+
+## 2026-12-10 – Paket 4: UI-Fixes & Polishing abgeschlossen
+- **Hilfe-Overlay (`App.jsx`, `HelpOverlay.jsx`):** `?`-Button per Gedrückthalten verkabelt und Phasen-Check auf `CPR_CONFIG.PHASES.RUNNING` korrigiert.
+- **Mobile Viewport (`HitsModal.jsx`):** Auf `h-[85dvh] max-h-[85%]` begrenzt.
+- **Pädiatrie-Setup (`PatientSetupModal.jsx`):** Summary-Badge zeigt jetzt das echte Slider-Gewicht (`vitals.kg`), Größen-Slider bis `155 cm`.
+- **Einstellungen (`SettingsModal.jsx`):** Tote Diagnose-Buttons entfernt.
+- **Stabilität & Orbit (`useAirwayEngine.js`, `DashboardShell.jsx`):** Null-Checks im RAF-Loop ergänzt und Satelliten-Orbit für kompakte Screens skaliert.

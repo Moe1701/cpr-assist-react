@@ -2,21 +2,16 @@
 import React, { useContext, useState } from 'react';
 import { CprProvider, CprContext } from './context/CprContext.jsx';
 
-
 import MedicalDisclaimer from './MedicalDisclaimer.jsx';
 import DashboardShell from './components/dashboard/DashboardShell.jsx';
 import SettingsModal from './components/SettingsModal.jsx';
 import HelpOverlay from './components/HelpOverlay.jsx';
 
 function MainApp() {
-  // WICHTIG: Hier wurde 'dispatch' hinzugefügt, damit der Button funktioniert!
   const { state, dispatch } = useContext(CprContext);
-  
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  
-  
+  const [isHelpActive, setIsHelpActive] = useState(false);
 
-  // Die "Brechstange" (Triple-Click Hard Reset)
   const handleTripleClick = (e) => {
     if (e.detail === 3) {
       localStorage.clear();
@@ -42,11 +37,18 @@ function MainApp() {
           </div>
 
           <div className="flex items-center gap-2">
-            <button className="text-slate-400 text-xl p-2 active:scale-90 transition-transform cursor-pointer">
+            <button
+              type="button"
+              onPointerDown={() => setIsHelpActive(true)}
+              onPointerUp={() => setIsHelpActive(false)}
+              onPointerLeave={() => setIsHelpActive(false)}
+              onPointerCancel={() => setIsHelpActive(false)}
+              className="text-slate-400 hover:text-slate-600 text-xl p-2 active:scale-90 transition-transform cursor-pointer touch-none"
+              title="Gedrückt halten für Hilfe"
+            >
               <i className="fa-solid fa-circle-question pointer-events-none"></i>
             </button>
             
-            {/* DER SAUBERE MUTE-BUTTON */}
             <button 
               type="button"
               onClick={() => dispatch({ type: 'TOGGLE_MUTE' })}
@@ -56,6 +58,7 @@ function MainApp() {
             </button>
             
             <button 
+              type="button"
               onClick={() => setIsSettingsOpen(true)} 
               className="text-slate-600 text-xl p-2 active:scale-90 transition-transform ml-1 cursor-pointer"
             >
@@ -73,7 +76,7 @@ function MainApp() {
         
         <SettingsModal isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />
         
-        <HelpOverlay />
+        <HelpOverlay isActive={isHelpActive} />
 
       </div>
     </div>

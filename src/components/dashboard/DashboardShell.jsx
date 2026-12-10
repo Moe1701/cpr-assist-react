@@ -101,7 +101,7 @@ export default function DashboardShell() {
         </div>
       )}
 
-      <div className="flex-1 relative w-full flex items-center justify-center z-30 overflow-visible">
+      <div className="flex-1 relative w-full flex items-center justify-center z-30 overflow-visible scale-[0.92] min-[390px]:scale-100 transition-transform">
         <OrbitPosition x={0} y={0} zIndex={10}>
           <CenterDisplay />
         </OrbitPosition>

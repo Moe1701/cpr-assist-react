@@ -14,7 +14,7 @@ export default function HitsModal() {
     <div className="fixed inset-0 z-[90] flex flex-col justify-end pointer-events-none bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-200">
       
       {/* Modal Container, fährt von unten ein */}
-      <div className="w-full h-[85vh] bg-slate-100 shadow-[0_-15px_50px_rgba(0,0,0,0.3)] flex flex-col rounded-t-3xl overflow-hidden pointer-events-auto animate-in slide-in-from-bottom-full duration-300">
+      <div className="w-full h-[85dvh] max-h-[85%] bg-slate-100 shadow-[0_-15px_50px_rgba(0,0,0,0.3)] flex flex-col rounded-t-3xl overflow-hidden pointer-events-auto animate-in slide-in-from-bottom-full duration-300">
         
         {/* HEADER & TAB SWITCHER */}
         <div className="flex flex-col px-5 py-4 border-b border-slate-200 bg-slate-50 shrink-0 gap-3 z-20">
