@@ -20,7 +20,6 @@ export default function CenterDisplay() {
     radius, strokeDasharray, strokeWidth, displayJoule 
   } = useCenterEngine();
 
-  // WICHTIG: Die Layout-Werte für Vanilla-Proportionen
   const isSmallCircle = state.appPhase === CPR_CONFIG.PHASES.RUNNING;
   const circleSize = isSmallCircle ? '224px' : '330px';
 
@@ -31,7 +30,7 @@ export default function CenterDisplay() {
         return (
           <button 
             onClick={handleManualAnalyze}
-            className={`w-full h-full flex flex-col items-center justify-center p-6 rounded-full transition-all relative overflow-hidden cursor-pointer ${isEscalated ? 'bg-red-50 shadow-[inset_0_0_40px_rgba(227,0,15,0.15)]' : 'bg-white shadow-[inset_0_0_20px_rgba(0,0,0,0.02)] hover:bg-slate-50 active:scale-95'}`}
+            className={`w-full h-full flex flex-col items-center justify-center p-5 rounded-full transition-all relative overflow-hidden cursor-pointer ${isEscalated ? 'bg-red-50 shadow-[inset_0_0_40px_rgba(227,0,15,0.15)]' : 'bg-white shadow-[inset_0_0_20px_rgba(0,0,0,0.02)] hover:bg-slate-50 active:scale-95'}`}
           >
             <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100">
               <circle cx="50" cy="50" r={radius} fill="none" stroke={isEscalated ? "#fee2e2" : "#f8fafc"} strokeWidth={strokeWidth} transform="rotate(-90 50 50)" className="transition-colors duration-500" />
@@ -47,23 +46,23 @@ export default function CenterDisplay() {
               />
             </svg>
             
-            <div className={`text-[72px] font-black tracking-tighter leading-none font-mono z-10 transition-colors duration-500 ${isEscalated ? 'text-[#E3000F]' : 'text-[#1e293b]'}`}>
+            <div className={`text-[54px] font-black tracking-tighter leading-none font-mono tabular-nums z-10 transition-colors duration-500 ${isEscalated ? 'text-[#E3000F]' : 'text-[#1e293b]'}`}>
                {formatCprTime(remaining)}
             </div>
 
-            <div className="h-[28px] mt-2 mb-1 flex items-center justify-center z-10 w-full">
+            <div className="h-[26px] mt-2 mb-1 flex items-center justify-center z-10 w-full px-2">
               {isEscalated ? (
-                <div className="bg-[#E3000F] text-white px-4 py-1.5 rounded-full text-[12px] font-black tracking-widest animate-pulse shadow-lg scale-110">
+                <div className="bg-[#E3000F] text-white px-3 py-1 rounded-full text-[10px] font-black tracking-widest animate-pulse shadow-lg whitespace-nowrap">
                   {warningText}
                 </div>
               ) : (
-                <div className={`text-[11px] font-black uppercase tracking-widest transition-all duration-300 ${textColor} ${isPulsing ? 'animate-pulse scale-105' : ''} text-center leading-tight`}>
+                <div className={`text-[10px] font-black uppercase tracking-wider transition-all duration-300 ${textColor} ${isPulsing ? 'animate-pulse scale-105' : ''} text-center leading-tight`}>
                   {warningText}
                 </div>
               )}
             </div>
             
-            <div className={`flex items-center justify-center gap-3 text-[15px] font-black tracking-widest z-10 w-full mt-1 ${isEscalated ? 'opacity-50' : 'opacity-100'} transition-opacity`}>
+            <div className={`flex items-center justify-center gap-3 text-[14px] font-black tracking-widest z-10 w-full mt-1 ${isEscalated ? 'opacity-50' : 'opacity-100'} transition-opacity`}>
               <span className="text-amber-500 flex items-center gap-1.5">
                 <i className="fa-solid fa-bolt"></i> {state.shockCount || 0}
               </span>
