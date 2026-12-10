@@ -139,7 +139,7 @@ export default function DashboardShell() {
 
       <div className="absolute bottom-0 w-full h-40 bg-gradient-to-t from-slate-200/90 to-transparent z-10 pointer-events-none"></div>
 
-      <div className={`shrink-0 w-full flex justify-between items-center px-4 pb-7 pt-2 z-50 transition-opacity duration-300 pointer-events-none ${!showBottomButtons ? 'opacity-0' : 'opacity-100'}`}>
+      <div className={`shrink-0 w-full flex justify-between items-center px-3 pb-7 pt-2 z-50 transition-opacity duration-300 pointer-events-none ${!showBottomButtons ? 'opacity-0' : 'opacity-100'}`}>
         <AirwayButton />
         <BottomStatusDock />
         <CprButton toggleCpr={toggleCpr} />
