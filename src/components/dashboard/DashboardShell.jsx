@@ -51,7 +51,7 @@ export default function DashboardShell() {
   const showTopStats = !isSetup;
   const showSatellites = isRunning;
   const showBottomButtons = !isSetup; 
-  const showWeightBanner = state.isPediatric && !state.patientWeight && state.appPhase !== CPR_CONFIG.PHASES.ONBOARDING;
+  const showWeightBanner = state.isPediatric && !state.patientWeight && isRunning;
 
   return (
     <div className="absolute inset-0 w-full h-full flex flex-col bg-slate-50 animate-in fade-in duration-500 overflow-hidden">
@@ -84,7 +84,7 @@ export default function DashboardShell() {
       </div>
 
       {showWeightBanner && (
-        <div className="px-3 pb-1 shrink-0 z-40 relative">
+        <div className="absolute top-[94px] left-3 right-3 z-40">
           <button
             type="button"
             onClick={() => dispatch({ type: 'TOGGLE_PATIENT_MODAL', payload: true })}

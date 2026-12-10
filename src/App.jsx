@@ -8,8 +8,6 @@ import DashboardShell from './components/dashboard/DashboardShell.jsx';
 import SettingsModal from './components/SettingsModal.jsx';
 import HelpOverlay from './components/HelpOverlay.jsx';
 
-import './App.css';
-
 function MainApp() {
   // WICHTIG: Hier wurde 'dispatch' hinzugefügt, damit der Button funktioniert!
   const { state, dispatch } = useContext(CprContext);

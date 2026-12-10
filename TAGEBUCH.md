@@ -39,3 +39,11 @@
 - **Persistenz (`CprContext.jsx`):** `roscSeconds`, `abbruchReason` und `previousAppPhase` werden jetzt gespeichert, `isOutcomeModalOpen`-Typo behoben, `generateId()`-Fallback für HTTP-Betrieb ergänzt und `localStorage`-Writes um 400 ms entprellt.
 - **Statistik & Übergabe (`TabStatistik.jsx`, `TabUebergabe.jsx`):** `1. Schock` matcht nur noch echte Schockabgaben, Falsy-Bug bei `00:00` behoben, `Letzter Rhythmus` wird dynamisch aus den Events ermittelt.
 - **PDF-Export (`pdfDataParser.js`, `pdfRenderers.js`):** Erkennung von `1. Kompression` korrigiert, `!== null`-Prüfungen ergänzt und automatischen Seitenumbruch auf der SBAR-Seite eingebaut.
+
+---
+
+## 2026-12-10 – Paket 3: Offline-First, Aufräumen & Banner-Layout
+- **100 % Offline-First:** Tailwind-v3-CDN und FontAwesome-CDN aus `index.html` entfernt; `@fortawesome/fontawesome-free` lokal installiert und in `src/main.jsx` gebündelt.
+- **Altlasten entfernt:** Tote Dateien (`AirwayModal.jsx`, `useAirwayTimer.js`, `useGlobalTimer.js`, `App.css`, `export.mjs`) gelöscht.
+- **Single Source of Truth:** Duplikate in `PediSafeLimits.jsx` und `usePatientLogic.js` auf `src/config/broselowData.js` umgestellt.
+- **Layout-Fix:** Pädiatrie-Warnbanner wird nur noch im Live-Dashboard (`RUNNING`) schwebend eingeblendet, damit es keine 330px-Kreise mehr verschiebt oder überlappt.

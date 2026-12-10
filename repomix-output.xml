@@ -1,10 +1,10 @@
-This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+This file is a merged representation of a subset of the codebase, containing specifically included files and files not matching ignore patterns, combined into a single document by Repomix.
 
 <file_summary>
 This section contains a summary of this file.
 
 <purpose>
-This file contains a packed representation of the entire repository's contents.
+This file contains a packed representation of a subset of the repository's contents that is considered the most important context.
 It is designed to be easily consumable by AI systems for analysis, code review,
 or other automated processes.
 </purpose>
@@ -32,6 +32,8 @@ The content is organized as follows:
 <notes>
 - Some files may have been excluded based on .gitignore rules and Repomix's configuration
 - Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Only files matching these patterns are included: src/**/*, index.html, package.json, vite.config.js, TAGEBUCH.md
+- Files matching these patterns are excluded: **/*.svg, **/*.png, **/*.jpg, **/*.jpeg, **/*.webp, export.mjs, projekt_teil_*.txt, public/**, package-lock.json
 - Files matching patterns in .gitignore are excluded
 - Files matching default ignore patterns are excluded
 - Files are sorted by Git change count (files with more changes are at the bottom)
@@ -40,723 +42,81 @@ The content is organized as follows:
 </file_summary>
 
 <directory_structure>
-.gitignore
-eslint.config.js
-export.mjs
+src/
+  components/
+    dashboard/
+      AdrenalinButton.jsx
+      AirwayButton.jsx
+      AmiodaronButton.jsx
+      CprButton.jsx
+      DashboardShell.jsx
+      projekt_handbuch.md
+    views/
+      ExportModal.jsx
+      HitsModal.jsx
+      OutcomeModal.jsx
+      PediSafeLimits.jsx
+      TabHits.jsx
+      TabList.jsx
+      TabSampler.jsx
+      TabStatistik.jsx
+      TabUebergabe.jsx
+      TabZeitlinie.jsx
+      ViewAirwayDoc.jsx
+      ViewAirwayMenu.jsx
+      ViewCprResume.jsx
+      ViewDebriefing.jsx
+      ViewDecision.jsx
+      ViewJoule.jsx
+      ViewLogbook.jsx
+      ViewMedsMenu.jsx
+      ViewObAnalyze.jsx
+      ViewObCompressions.jsx
+      ViewObInitialBreaths.jsx
+      ViewObPatient.jsx
+      ViewRosc.jsx
+      ViewTermination.jsx
+      ViewZugang.jsx
+    AirwayModal.jsx
+    CenterDisplay.jsx
+    HelpOverlay.jsx
+    PatientSelection.jsx
+    PatientSetupModal.jsx
+    SettingsModal.jsx
+  config/
+    broselowData.js
+    cprConfig.js
+    medsConfig.js
+  context/
+    CprContext.jsx
+    cprReducer.js
+  hooks/
+    useAirwayEngine.js
+    useAirwayTimer.js
+    useCenterEngine.js
+    useGlobalTimer.js
+    useMasterLoop.js
+    usePatientLogic.js
+  utils/
+    pdf/
+      pdfCanvasTimeline.js
+      pdfDataParser.js
+      pdfHelpers.js
+      pdfRenderers.js
+    pdfExport.js
+  App.css
+  App.jsx
+  index.css
+  main.jsx
+  MedicalDisclaimer.jsx
 index.html
 package.json
-public/favicon.svg
-public/icon-192.png
-public/icon-512.png
-public/icon.jpg
-public/icons.svg
-README.md
-src/App.css
-src/App.jsx
-src/assets/hero.png
-src/assets/react.svg
-src/assets/vite.svg
-src/components/AirwayModal.jsx
-src/components/CenterDisplay.jsx
-src/components/dashboard/AdrenalinButton.jsx
-src/components/dashboard/AirwayButton.jsx
-src/components/dashboard/AmiodaronButton.jsx
-src/components/dashboard/CprButton.jsx
-src/components/dashboard/DashboardShell.jsx
-src/components/dashboard/projekt_handbuch.md
-src/components/HelpOverlay.jsx
-src/components/PatientSelection.jsx
-src/components/PatientSetupModal.jsx
-src/components/SettingsModal.jsx
-src/components/views/ExportModal.jsx
-src/components/views/HitsModal.jsx
-src/components/views/OutcomeModal.jsx
-src/components/views/PediSafeLimits.jsx
-src/components/views/TabHits.jsx
-src/components/views/TabList.jsx
-src/components/views/TabSampler.jsx
-src/components/views/TabStatistik.jsx
-src/components/views/TabUebergabe.jsx
-src/components/views/TabZeitlinie.jsx
-src/components/views/ViewAirwayDoc.jsx
-src/components/views/ViewAirwayMenu.jsx
-src/components/views/ViewCprResume.jsx
-src/components/views/ViewDebriefing.jsx
-src/components/views/ViewDecision.jsx
-src/components/views/ViewJoule.jsx
-src/components/views/ViewLogbook.jsx
-src/components/views/ViewMedsMenu.jsx
-src/components/views/ViewObAnalyze.jsx
-src/components/views/ViewObCompressions.jsx
-src/components/views/ViewObInitialBreaths.jsx
-src/components/views/ViewObPatient.jsx
-src/components/views/ViewRosc.jsx
-src/components/views/ViewTermination.jsx
-src/components/views/ViewZugang.jsx
-src/config/broselowData.js
-src/config/cprConfig.js
-src/config/medsConfig.js
-src/context/CprContext.jsx
-src/context/cprReducer.js
-src/hooks/useAirwayEngine.js
-src/hooks/useAirwayTimer.js
-src/hooks/useCenterEngine.js
-src/hooks/useGlobalTimer.js
-src/hooks/useMasterLoop.js
-src/hooks/usePatientLogic.js
-src/index.css
-src/main.jsx
-src/MedicalDisclaimer.jsx
-src/utils/pdf/pdfCanvasTimeline.js
-src/utils/pdf/pdfDataParser.js
-src/utils/pdf/pdfHelpers.js
-src/utils/pdf/pdfRenderers.js
-src/utils/pdfExport.js
+TAGEBUCH.md
 vite.config.js
 </directory_structure>
 
 <files>
 This section contains the contents of the repository's files.
-
-<file path=".gitignore">
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-</file>
-
-<file path="eslint.config.js">
-import js from '@eslint/js'
-import globals from 'globals'
-import reactHooks from 'eslint-plugin-react-hooks'
-import reactRefresh from 'eslint-plugin-react-refresh'
-import { defineConfig, globalIgnores } from 'eslint/config'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{js,jsx}'],
-    extends: [
-      js.configs.recommended,
-      reactHooks.configs.flat.recommended,
-      reactRefresh.configs.vite,
-    ],
-    languageOptions: {
-      globals: globals.browser,
-      parserOptions: { ecmaFeatures: { jsx: true } },
-    },
-  },
-])
-</file>
-
-<file path="export.mjs">
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
-
-// ES-Modul Workaround für __dirname
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const srcDir = path.join(__dirname, 'src');
-const outputDir = __dirname;
-// Wie viele Dateien sollen in eine Textdatei gepackt werden?
-const filesPerChunk = 7; 
-
-// Welche Dateitypen sollen ausgelesen werden? (Bilder etc. ignorieren wir)
-const allowedExtensions = ['.js', '.jsx', '.css'];
-
-function getFiles(dir, fileList = []) {
-    const files = fs.readdirSync(dir);
-    for (const file of files) {
-        const filePath = path.join(dir, file);
-        const stat = fs.statSync(filePath);
-        if (stat.isDirectory()) {
-            getFiles(filePath, fileList);
-        } else {
-            if (allowedExtensions.includes(path.extname(file))) {
-                fileList.push(filePath);
-            }
-        }
-    }
-    return fileList;
-}
-
-const allFiles = getFiles(srcDir);
-let chunkIndex = 1;
-
-for (let i = 0; i < allFiles.length; i += filesPerChunk) {
-    const chunk = allFiles.slice(i, i + filesPerChunk);
-    let outputContent = `--- CPR ASSIST - CODE TEIL ${chunkIndex} ---\n\n`;
-
-    for (const file of chunk) {
-        const relativePath = path.relative(__dirname, file);
-        const content = fs.readFileSync(file, 'utf-8');
-        outputContent += `\n// ==========================================\n`;
-        outputContent += `// DATEI: ${relativePath}\n`;
-        outputContent += `// ==========================================\n\n`;
-        outputContent += content;
-        outputContent += `\n\n`;
-    }
-
-    const outputFileName = `projekt_teil_${chunkIndex}.txt`;
-    fs.writeFileSync(path.join(outputDir, outputFileName), outputContent);
-    console.log(`✅ Erstellt: ${outputFileName} (${chunk.length} Dateien)`);
-    chunkIndex++;
-}
-
-console.log('\n🚀 Fertig! Dein Code wurde erfolgreich portioniert.');
-</file>
-
-<file path="index.html">
-<!DOCTYPE html>
-<html lang="de">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>CPR Assist React</title>
-    
-    <!-- PWA & Icons -->
-    <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#E3000F">
-    <link rel="apple-touch-icon" href="/icon-192.png">
-    <link rel="icon" type="image/png" href="/icon-192.png">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    
-    <!-- Tailwind via CDN (Fürs Testing, falls dein lokales Tailwind noch nicht läuft) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- FontAwesome (Nur CSS-Version, verhindert JS-Icon-Duplizierung) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body class="bg-slate-50 text-slate-900 font-sans h-[100dvh] flex flex-col m-0 overflow-hidden no-select relative">
-    
-    <!-- HIER BAUT REACT UNSERE APP.JSX EIN (Die Leinwand) -->
-    <div id="root" class="w-full h-full"></div>
-    
-    <!-- VITE ENTRY POINT -->
-    <script type="module" src="/src/main.jsx"></script>
-    
-</body>
-</html>
-</file>
-
-<file path="public/favicon.svg">
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="46" fill="none" viewBox="0 0 48 46"><path fill="#863bff" d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z" style="fill:#863bff;fill:color(display-p3 .5252 .23 1);fill-opacity:1"/><mask id="a" width="48" height="46" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M25.842 44.938c-.664.844-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.183c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.498 0-3.579-1.842-3.579H1.133c-.92 0-1.456-1.04-.92-1.787L9.91.473c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.578 1.842 3.578h11.377c.943 0 1.473 1.088.89 1.832L25.843 44.94z" style="fill:#000;fill-opacity:1"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#ede6ff" rx="5.508" ry="14.704" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -4.47 31.516)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#ede6ff" rx="10.399" ry="29.851" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -39.328 7.883)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#7e14ff" rx="5.508" ry="30.487" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -25.913 -14.639)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -32.644 -3.334)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -34.34 30.47)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#ede6ff" rx="14.072" ry="22.078" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="rotate(93.35 24.506 48.493)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx=".387" cy="8.972" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(39.51 .387 8.972)"/></g><g filter="url(#k)"><ellipse cx="47.523" cy="-6.092" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 47.523 -6.092)"/></g><g filter="url(#l)"><ellipse cx="41.412" cy="6.333" fill="#47bfff" rx="5.971" ry="9.665" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 41.412 6.333)"/></g><g filter="url(#m)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#n)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#o)"><ellipse cx="35.651" cy="29.907" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 35.651 29.907)"/></g><g filter="url(#p)"><ellipse cx="38.418" cy="32.4" fill="#47bfff" rx="5.971" ry="15.297" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 38.418 32.4)"/></g></g><defs><filter id="b" width="60.045" height="41.654" x="-19.77" y="16.149" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-54.613" y="-7.533" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-49.64" y="2.03" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-45.045" y="20.029" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-43.513" y="21.178" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="15.756" y="-17.901" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-27.636" y="-22.853" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="20.116" y="-38.415" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="24.641" y="-11.323" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="8.244" y="-2.416" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="18.713" y="10.588" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter></defs></svg>
-</file>
-
-<file path="public/icons.svg">
-<svg xmlns="http://www.w3.org/2000/svg">
-  <symbol id="bluesky-icon" viewBox="0 0 16 17">
-    <g clip-path="url(#bluesky-clip)"><path fill="#08060d" d="M7.75 7.735c-.693-1.348-2.58-3.86-4.334-5.097-1.68-1.187-2.32-.981-2.74-.79C.188 2.065.1 2.812.1 3.251s.241 3.602.398 4.13c.52 1.744 2.367 2.333 4.07 2.145-2.495.37-4.71 1.278-1.805 4.512 3.196 3.309 4.38-.71 4.987-2.746.608 2.036 1.307 5.91 4.93 2.746 2.72-2.746.747-4.143-1.747-4.512 1.702.189 3.55-.4 4.07-2.145.156-.528.397-3.691.397-4.13s-.088-1.186-.575-1.406c-.42-.19-1.06-.395-2.741.79-1.755 1.24-3.64 3.752-4.334 5.099"/></g>
-    <defs><clipPath id="bluesky-clip"><path fill="#fff" d="M.1.85h15.3v15.3H.1z"/></clipPath></defs>
-  </symbol>
-  <symbol id="discord-icon" viewBox="0 0 20 19">
-    <path fill="#08060d" d="M16.224 3.768a14.5 14.5 0 0 0-3.67-1.153c-.158.286-.343.67-.47.976a13.5 13.5 0 0 0-4.067 0c-.128-.306-.317-.69-.476-.976A14.4 14.4 0 0 0 3.868 3.77C1.546 7.28.916 10.703 1.231 14.077a14.7 14.7 0 0 0 4.5 2.306q.545-.748.965-1.587a9.5 9.5 0 0 1-1.518-.74q.191-.14.372-.293c2.927 1.369 6.107 1.369 8.999 0q.183.152.372.294-.723.437-1.52.74.418.838.963 1.588a14.6 14.6 0 0 0 4.504-2.308c.37-3.911-.63-7.302-2.644-10.309m-9.13 8.234c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.894 0 1.614.82 1.599 1.82.001 1-.705 1.82-1.6 1.82m5.91 0c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.893 0 1.614.82 1.599 1.82 0 1-.706 1.82-1.6 1.82"/>
-  </symbol>
-  <symbol id="documentation-icon" viewBox="0 0 21 20">
-    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="m15.5 13.333 1.533 1.322c.645.555.967.833.967 1.178s-.322.623-.967 1.179L15.5 18.333m-3.333-5-1.534 1.322c-.644.555-.966.833-.966 1.178s.322.623.966 1.179l1.534 1.321"/>
-    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M17.167 10.836v-4.32c0-1.41 0-2.117-.224-2.68-.359-.906-1.118-1.621-2.08-1.96-.599-.21-1.349-.21-2.848-.21-2.623 0-3.935 0-4.983.369-1.684.591-3.013 1.842-3.641 3.428C3 6.449 3 7.684 3 10.154v2.122c0 2.558 0 3.838.706 4.726q.306.383.713.671c.76.536 1.79.64 3.581.66"/>
-    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M3 10a2.78 2.78 0 0 1 2.778-2.778c.555 0 1.209.097 1.748-.047.48-.129.854-.503.982-.982.145-.54.048-1.194.048-1.749a2.78 2.78 0 0 1 2.777-2.777"/>
-  </symbol>
-  <symbol id="github-icon" viewBox="0 0 19 19">
-    <path fill="#08060d" fill-rule="evenodd" d="M9.356 1.85C5.05 1.85 1.57 5.356 1.57 9.694a7.84 7.84 0 0 0 5.324 7.44c.387.079.528-.168.528-.376 0-.182-.013-.805-.013-1.454-2.165.467-2.616-.935-2.616-.935-.349-.91-.864-1.143-.864-1.143-.71-.48.051-.48.051-.48.787.051 1.2.805 1.2.805.695 1.194 1.817.857 2.268.649.064-.507.27-.857.49-1.052-1.728-.182-3.545-.857-3.545-3.87 0-.857.31-1.558.8-2.104-.078-.195-.349-1 .077-2.078 0 0 .657-.208 2.14.805a7.5 7.5 0 0 1 1.946-.26c.657 0 1.328.092 1.946.26 1.483-1.013 2.14-.805 2.14-.805.426 1.078.155 1.883.078 2.078.502.546.799 1.247.799 2.104 0 3.013-1.818 3.675-3.558 3.87.284.247.528.714.528 1.454 0 1.052-.012 1.896-.012 2.156 0 .208.142.455.528.377a7.84 7.84 0 0 0 5.324-7.441c.013-4.338-3.48-7.844-7.773-7.844" clip-rule="evenodd"/>
-  </symbol>
-  <symbol id="social-icon" viewBox="0 0 20 20">
-    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M12.5 6.667a4.167 4.167 0 1 0-8.334 0 4.167 4.167 0 0 0 8.334 0"/>
-    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M2.5 16.667a5.833 5.833 0 0 1 8.75-5.053m3.837.474.513 1.035c.07.144.257.282.414.309l.93.155c.596.1.736.536.307.965l-.723.73a.64.64 0 0 0-.152.531l.207.903c.164.715-.213.991-.84.618l-.872-.52a.63.63 0 0 0-.577 0l-.872.52c-.624.373-1.003.094-.84-.618l.207-.903a.64.64 0 0 0-.152-.532l-.723-.729c-.426-.43-.289-.864.306-.964l.93-.156a.64.64 0 0 0 .412-.31l.513-1.034c.28-.562.735-.562 1.012 0"/>
-  </symbol>
-  <symbol id="x-icon" viewBox="0 0 19 19">
-    <path fill="#08060d" fill-rule="evenodd" d="M1.893 1.98c.052.072 1.245 1.769 2.653 3.77l2.892 4.114c.183.261.333.48.333.486s-.068.089-.152.183l-.522.593-.765.867-3.597 4.087c-.375.426-.734.834-.798.905a1 1 0 0 0-.118.148c0 .01.236.017.664.017h.663l.729-.83c.4-.457.796-.906.879-.999a692 692 0 0 0 1.794-2.038c.034-.037.301-.34.594-.675l.551-.624.345-.392a7 7 0 0 1 .34-.374c.006 0 .93 1.306 2.052 2.903l2.084 2.965.045.063h2.275c1.87 0 2.273-.003 2.266-.021-.008-.02-1.098-1.572-3.894-5.547-2.013-2.862-2.28-3.246-2.273-3.266.008-.019.282-.332 2.085-2.38l2-2.274 1.567-1.782c.022-.028-.016-.03-.65-.03h-.674l-.3.342a871 871 0 0 1-1.782 2.025c-.067.075-.405.458-.75.852a100 100 0 0 1-.803.91c-.148.172-.299.344-.99 1.127-.304.343-.32.358-.345.327-.015-.019-.904-1.282-1.976-2.808L6.365 1.85H1.8zm1.782.91 8.078 11.294c.772 1.08 1.413 1.973 1.425 1.984.016.017.241.02 1.05.017l1.03-.004-2.694-3.766L7.796 5.75 5.722 2.852l-1.039-.004-1.039-.004z" clip-rule="evenodd"/>
-  </symbol>
-</svg>
-</file>
-
-<file path="README.md">
-# React + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-</file>
-
-<file path="src/App.css">
-
-</file>
-
-<file path="src/assets/react.svg">
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="35.93" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 228"><path fill="#00D8FF" d="M210.483 73.824a171.49 171.49 0 0 0-8.24-2.597c.465-1.9.893-3.777 1.273-5.621c6.238-30.281 2.16-54.676-11.769-62.708c-13.355-7.7-35.196.329-57.254 19.526a171.23 171.23 0 0 0-6.375 5.848a155.866 155.866 0 0 0-4.241-3.917C100.759 3.829 77.587-4.822 63.673 3.233C50.33 10.957 46.379 33.89 51.995 62.588a170.974 170.974 0 0 0 1.892 8.48c-3.28.932-6.445 1.924-9.474 2.98C17.309 83.498 0 98.307 0 113.668c0 15.865 18.582 31.778 46.812 41.427a145.52 145.52 0 0 0 6.921 2.165a167.467 167.467 0 0 0-2.01 9.138c-5.354 28.2-1.173 50.591 12.134 58.266c13.744 7.926 36.812-.22 59.273-19.855a145.567 145.567 0 0 0 5.342-4.923a168.064 168.064 0 0 0 6.92 6.314c21.758 18.722 43.246 26.282 56.54 18.586c13.731-7.949 18.194-32.003 12.4-61.268a145.016 145.016 0 0 0-1.535-6.842c1.62-.48 3.21-.974 4.76-1.488c29.348-9.723 48.443-25.443 48.443-41.52c0-15.417-17.868-30.326-45.517-39.844Zm-6.365 70.984c-1.4.463-2.836.91-4.3 1.345c-3.24-10.257-7.612-21.163-12.963-32.432c5.106-11 9.31-21.767 12.459-31.957c2.619.758 5.16 1.557 7.61 2.4c23.69 8.156 38.14 20.213 38.14 29.504c0 9.896-15.606 22.743-40.946 31.14Zm-10.514 20.834c2.562 12.94 2.927 24.64 1.23 33.787c-1.524 8.219-4.59 13.698-8.382 15.893c-8.067 4.67-25.32-1.4-43.927-17.412a156.726 156.726 0 0 1-6.437-5.87c7.214-7.889 14.423-17.06 21.459-27.246c12.376-1.098 24.068-2.894 34.671-5.345a134.17 134.17 0 0 1 1.386 6.193ZM87.276 214.515c-7.882 2.783-14.16 2.863-17.955.675c-8.075-4.657-11.432-22.636-6.853-46.752a156.923 156.923 0 0 1 1.869-8.499c10.486 2.32 22.093 3.988 34.498 4.994c7.084 9.967 14.501 19.128 21.976 27.15a134.668 134.668 0 0 1-4.877 4.492c-9.933 8.682-19.886 14.842-28.658 17.94ZM50.35 144.747c-12.483-4.267-22.792-9.812-29.858-15.863c-6.35-5.437-9.555-10.836-9.555-15.216c0-9.322 13.897-21.212 37.076-29.293c2.813-.98 5.757-1.905 8.812-2.773c3.204 10.42 7.406 21.315 12.477 32.332c-5.137 11.18-9.399 22.249-12.634 32.792a134.718 134.718 0 0 1-6.318-1.979Zm12.378-84.26c-4.811-24.587-1.616-43.134 6.425-47.789c8.564-4.958 27.502 2.111 47.463 19.835a144.318 144.318 0 0 1 3.841 3.545c-7.438 7.987-14.787 17.08-21.808 26.988c-12.04 1.116-23.565 2.908-34.161 5.309a160.342 160.342 0 0 1-1.76-7.887Zm110.427 27.268a347.8 347.8 0 0 0-7.785-12.803c8.168 1.033 15.994 2.404 23.343 4.08c-2.206 7.072-4.956 14.465-8.193 22.045a381.151 381.151 0 0 0-7.365-13.322Zm-45.032-43.861c5.044 5.465 10.096 11.566 15.065 18.186a322.04 322.04 0 0 0-30.257-.006c4.974-6.559 10.069-12.652 15.192-18.18ZM82.802 87.83a323.167 323.167 0 0 0-7.227 13.238c-3.184-7.553-5.909-14.98-8.134-22.152c7.304-1.634 15.093-2.97 23.209-3.984a321.524 321.524 0 0 0-7.848 12.897Zm8.081 65.352c-8.385-.936-16.291-2.203-23.593-3.793c2.26-7.3 5.045-14.885 8.298-22.6a321.187 321.187 0 0 0 7.257 13.246c2.594 4.48 5.28 8.868 8.038 13.147Zm37.542 31.03c-5.184-5.592-10.354-11.779-15.403-18.433c4.902.192 9.899.29 14.978.29c5.218 0 10.376-.117 15.453-.343c-4.985 6.774-10.018 12.97-15.028 18.486Zm52.198-57.817c3.422 7.8 6.306 15.345 8.596 22.52c-7.422 1.694-15.436 3.058-23.88 4.071a382.417 382.417 0 0 0 7.859-13.026a347.403 347.403 0 0 0 7.425-13.565Zm-16.898 8.101a358.557 358.557 0 0 1-12.281 19.815a329.4 329.4 0 0 1-23.444.823c-7.967 0-15.716-.248-23.178-.732a310.202 310.202 0 0 1-12.513-19.846h.001a307.41 307.41 0 0 1-10.923-20.627a310.278 310.278 0 0 1 10.89-20.637l-.001.001a307.318 307.318 0 0 1 12.413-19.761c7.613-.576 15.42-.876 23.31-.876H128c7.926 0 15.743.303 23.354.883a329.357 329.357 0 0 1 12.335 19.695a358.489 358.489 0 0 1 11.036 20.54a329.472 329.472 0 0 1-11 20.722Zm22.56-122.124c8.572 4.944 11.906 24.881 6.52 51.026c-.344 1.668-.73 3.367-1.15 5.09c-10.622-2.452-22.155-4.275-34.23-5.408c-7.034-10.017-14.323-19.124-21.64-27.008a160.789 160.789 0 0 1 5.888-5.4c18.9-16.447 36.564-22.941 44.612-18.3ZM128 90.808c12.625 0 22.86 10.235 22.86 22.86s-10.235 22.86-22.86 22.86s-22.86-10.235-22.86-22.86s10.235-22.86 22.86-22.86Z"></path></svg>
-</file>
-
-<file path="src/assets/vite.svg">
-<svg xmlns="http://www.w3.org/2000/svg" width="77" height="47" fill="none" aria-labelledby="vite-logo-title" viewBox="0 0 77 47"><title id="vite-logo-title">Vite</title><style>.parenthesis{fill:#000}@media (prefers-color-scheme:dark){.parenthesis{fill:#fff}}</style><path fill="#9135ff" d="M40.151 45.71c-.663.844-2.02.374-2.02-.699V34.708a2.26 2.26 0 0 0-2.262-2.262H24.493c-.92 0-1.457-1.04-.92-1.788l7.479-10.471c1.07-1.498 0-3.578-1.842-3.578H15.443c-.92 0-1.456-1.04-.92-1.788l9.696-13.576c.213-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.472c-1.07 1.497 0 3.578 1.842 3.578h11.376c.944 0 1.474 1.087.89 1.83L40.153 45.712z"/><mask id="a" width="48" height="47" x="14" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M40.047 45.71c-.663.843-2.02.374-2.02-.699V34.708a2.26 2.26 0 0 0-2.262-2.262H24.389c-.92 0-1.457-1.04-.92-1.788l7.479-10.472c1.07-1.497 0-3.578-1.842-3.578H15.34c-.92 0-1.456-1.04-.92-1.788l9.696-13.575c.213-.297.556-.474.92-.474H53.93c.92 0 1.456 1.04.92 1.788L47.37 13.03c-1.07 1.498 0 3.578 1.842 3.578h11.376c.944 0 1.474 1.088.89 1.831L40.049 45.712z"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#eee6ff" rx="5.508" ry="14.704" transform="rotate(269.814 20.96 11.29)scale(-1 1)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#eee6ff" rx="10.399" ry="29.851" transform="rotate(89.814 -16.902 -8.275)scale(1 -1)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#8900ff" rx="5.508" ry="30.487" transform="rotate(89.814 -19.197 -7.127)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#8900ff" rx="5.508" ry="30.599" transform="rotate(89.814 -25.928 4.177)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#8900ff" rx="5.508" ry="30.599" transform="rotate(89.814 -25.738 5.52)scale(1 -1)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#eee6ff" rx="14.072" ry="22.078" transform="rotate(93.35 31.245 55.578)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#8900ff" rx="3.47" ry="21.501" transform="rotate(89.009 35.419 55.202)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#8900ff" rx="3.47" ry="21.501" transform="rotate(89.009 35.419 55.202)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx="14.592" cy="9.743" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(39.51 14.592 9.743)"/></g><g filter="url(#k)"><ellipse cx="61.728" cy="-5.321" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 61.728 -5.32)"/></g><g filter="url(#l)"><ellipse cx="55.618" cy="7.104" fill="#00c2ff" rx="5.971" ry="9.665" transform="rotate(37.892 55.618 7.104)"/></g><g filter="url(#m)"><ellipse cx="12.326" cy="39.103" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 12.326 39.103)"/></g><g filter="url(#n)"><ellipse cx="12.326" cy="39.103" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 12.326 39.103)"/></g><g filter="url(#o)"><ellipse cx="49.857" cy="30.678" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 49.857 30.678)"/></g><g filter="url(#p)"><ellipse cx="52.623" cy="33.171" fill="#00c2ff" rx="5.971" ry="15.297" transform="rotate(37.892 52.623 33.17)"/></g></g><path d="M6.919 0c-9.198 13.166-9.252 33.575 0 46.789h6.215c-9.25-13.214-9.196-33.623 0-46.789zm62.424 0h-6.215c9.198 13.166 9.252 33.575 0 46.789h6.215c9.25-13.214 9.196-33.623 0-46.789" class="parenthesis"/><defs><filter id="b" width="60.045" height="41.654" x="-5.564" y="16.92" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-40.407" y="-6.762" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-35.435" y="2.801" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-30.84" y="20.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-29.307" y="21.949" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="29.961" y="-17.13" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="37.754" y="3.055" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="37.754" y="3.055" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-13.43" y="-22.082" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="34.321" y="-37.644" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="38.847" y="-10.552" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-15.081" y="6.78" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-15.081" y="6.78" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="22.45" y="-1.645" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="32.919" y="11.36" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter></defs></svg>
-</file>
-
-<file path="src/components/AirwayModal.jsx">
-import React, { useContext } from 'react';
-import { CprContext } from '../context/CprContext.jsx';
-import { useMasterLoop } from '../hooks/useMasterLoop.js';
-import { getBroselowZone } from '../config/broselowData.js';
-
-export default function AirwayModal() {
-  const { state, dispatch } = useContext(CprContext);
-  const { setAirway } = useMasterLoop();
-
-  if (!state.isAirwayModalOpen) return null;
-
-  const handleSelect = (type) => {
-    setAirway(type);
-    dispatch({ type: 'TOGGLE_AIRWAY_MODAL', payload: false });
-  };
-
-  const handleRemove = () => {
-    setAirway(null);
-    dispatch({ type: 'TOGGLE_AIRWAY_MODAL', payload: false });
-  };
-
-  // Broselow-Daten laden, falls das Kind-Setup aktiv ist
-  const activeZone = state.isPediatric ? getBroselowZone(state.patientWeight || 10) : null;
-
-  return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/80 backdrop-blur-sm animate-in fade-in duration-200 p-4">
-      <div className="relative bg-white w-full max-w-[340px] rounded-[2rem] p-6 border border-slate-100 shadow-2xl flex flex-col animate-in zoom-in-95 duration-300">
-        
-        <button 
-          onClick={() => dispatch({ type: 'TOGGLE_AIRWAY_MODAL', payload: false })} 
-          className="absolute top-4 right-4 w-8 h-8 bg-slate-100 rounded-full text-slate-500 flex items-center justify-center active:scale-95 cursor-pointer"
-        >
-          <i className="fa-solid fa-xmark pointer-events-none"></i>
-        </button>
-
-        <h2 className="text-lg font-black text-slate-800 uppercase tracking-widest text-center mt-2 mb-6">
-          Atemweg sichern
-        </h2>
-
-        {/* BESI-ANZEIGE: Pädiatrie Tubus-Größen! */}
-        {state.isPediatric && activeZone && (
-          <div className="mb-6 p-4 bg-indigo-50 border border-indigo-100 rounded-2xl shadow-inner">
-            <div className="text-[10px] font-black text-indigo-400 uppercase tracking-widest mb-2 text-center">Broselow Info ({activeZone.color})</div>
-            <div className="flex justify-between items-center px-2">
-                <div className="flex flex-col items-center">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase">Tubus</span>
-                    <span className="font-black text-indigo-700 text-lg">{activeZone.airway.tubus}</span>
-                </div>
-                <div className="w-px h-8 bg-indigo-200"></div>
-                <div className="flex flex-col items-center">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase">Tiefe</span>
-                    <span className="font-black text-indigo-700 text-lg">{activeZone.airway.tiefe} cm</span>
-                </div>
-                <div className="w-px h-8 bg-indigo-200"></div>
-                <div className="flex flex-col items-center">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase">SGA</span>
-                    <span className="font-black text-indigo-700 text-lg">{activeZone.airway.sga}</span>
-                </div>
-            </div>
-          </div>
-        )}
-
-        <div className="flex flex-col gap-3 mb-6">
-          <button 
-            onClick={() => handleSelect('Beutel-Maske')}
-            className={`w-full h-[70px] rounded-2xl font-black uppercase tracking-widest flex items-center justify-center gap-3 active:scale-95 transition-all border-2 cursor-pointer ${state.airwayType === 'Beutel-Maske' ? 'bg-cyan-50 border-cyan-400 text-cyan-700' : 'bg-white border-slate-200 text-slate-600 shadow-sm'}`}
-          >
-            <i className="fa-solid fa-mask-ventilator text-2xl pointer-events-none"></i>
-            <span className="pointer-events-none">Beutel-Maske</span>
-          </button>
-          
-          <button 
-            onClick={() => handleSelect('Invasiv')}
-            className={`w-full h-[70px] rounded-2xl font-black uppercase tracking-widest flex items-center justify-center gap-3 active:scale-95 transition-all border-2 cursor-pointer ${state.airwayType === 'Invasiv' ? 'bg-cyan-50 border-cyan-400 text-cyan-700' : 'bg-white border-slate-200 text-slate-600 shadow-sm'}`}
-          >
-            <i className="fa-solid fa-virus-covid text-2xl pointer-events-none"></i>
-            <span className="pointer-events-none">Tubus / SGA</span>
-          </button>
-        </div>
-
-        {state.airwayEstablished && (
-          <button 
-            onClick={handleRemove}
-            className="w-full h-[50px] rounded-2xl font-bold uppercase tracking-widest text-[11px] bg-red-50 text-red-600 border border-red-200 active:scale-95 transition-all cursor-pointer"
-          >
-            Atemweg entfernen
-          </button>
-        )}
-      </div>
-    </div>
-  );
-}
-</file>
-
-<file path="src/components/dashboard/CprButton.jsx">
-import React, { useContext, useEffect, useState } from 'react';
-import { CprContext } from '../../context/CprContext.jsx';
-
-export default function CprButton({ toggleCpr }) {
-  const { state } = useContext(CprContext);
-  const [isFlashing, setIsFlashing] = useState(false);
-
-  // ==========================================
-  // DAS VISUELLE METRONOM (Der Flash-Effekt)
-  // ==========================================
-  useEffect(() => {
-    if (state?.isCompressing && state?.compressionCount > 0) {
-      setIsFlashing(true);
-      // Nach 150ms wird der Button automatisch wieder weiß (exakt wie im alten JS-Code)
-      const timer = setTimeout(() => setIsFlashing(false), 150); 
-      return () => clearTimeout(timer);
-    }
-  }, [state?.compressionCount, state?.isCompressing]);
-
-  if (!state) return null;
-  const pauseSecs = state.pauseSeconds || 0;
-
-  // ==========================================
-  // STATE 1: BEATMUNGSPHASE (Blau & Lunge)
-  // ==========================================
-  if (state.isVentilationPhase) {
-    return (
-      <div className="relative pointer-events-auto">
-        <button
-          onClick={toggleCpr} 
-          className="w-[100px] h-[100px] rounded-full border-2 flex flex-col items-center justify-center gap-1.5 transition-all bg-cyan-500 text-white border-cyan-400 shadow-[0_0_30px_rgba(6,182,212,0.6)] active:scale-95"
-        >
-          <i className="fa-solid fa-lungs text-[32px] animate-pulse"></i>
-          <span className="text-[10px] font-black uppercase tracking-widest leading-none text-center px-1">Beatmen</span>
-        </button>
-      </div>
-    );
-  }
-
-  // ==========================================
-  // STATE 2: PAUSIERT (Eskalations-Warnung)
-  // ==========================================
-  if (!state.isCompressing) {
-    const isWarning = pauseSecs >= 5 && pauseSecs < 10;
-    const isCritical = pauseSecs >= 10;
-
-    // ORIGINAL-LAYOUT FÜR DIE PAUSE: Weißer Button, grünes Icon
-    let btnClass = "bg-white border-slate-100 shadow-[0_10px_25px_rgba(0,0,0,0.05)] text-slate-600";
-    let iconClass = "text-emerald-500"; 
-    let badgeClass = "bg-slate-700 text-white border-slate-100";
-
-    if (isCritical) {
-      btnClass = "bg-red-50 border-red-600 text-red-600 shadow-[0_0_40px_rgba(227,0,15,0.8)] animate-pulse scale-105";
-      iconClass = "text-red-600 drop-shadow-[0_0_20px_rgba(227,0,15,1)]";
-      badgeClass = "bg-red-600 text-white border-white";
-    } else if (isWarning) {
-      btnClass = "bg-amber-50 border-amber-400 text-amber-600 shadow-[0_0_20px_rgba(245,158,11,0.5)]";
-      iconClass = "text-amber-500";
-      badgeClass = "bg-amber-500 text-white border-white";
-    }
-
-    return (
-      <div className="relative pointer-events-auto">
-        <button
-          onClick={toggleCpr}
-          className={`w-[100px] h-[100px] rounded-full border-2 flex flex-col items-center justify-center gap-1.5 transition-all active:scale-95 ${btnClass}`}
-        >
-          <i className={`fa-solid fa-play text-[32px] ${iconClass}`}></i>
-          <span className="text-[10px] font-black uppercase tracking-widest leading-none text-center px-1">CPR Fortsetzen</span>
-        </button>
-        
-        {pauseSecs > 0 && (
-          <div className={`absolute -top-2 -right-3 text-[11px] font-black px-2.5 h-7 rounded-full flex items-center justify-center shadow-md border-[3px] z-10 ${badgeClass}`}>
-            {pauseSecs}s
-          </div>
-        )}
-      </div>
-    );
-  }
-
-  // ==========================================
-  // STATE 3: LÄUFT (Der Metronom-Modus)
-  // ==========================================
-  
-  // Wenn das Metronom "tickt", legen wir blitzschnell den roten Flash über den Button
-  const flashClass = isFlashing 
-    ? "bg-red-50 border-red-500 shadow-[0_0_50px_rgba(227,0,15,0.85)]" 
-    : "bg-white border-slate-100 shadow-[0_10px_25px_rgba(0,0,0,0.05)]";
-
-  return (
-    <div className="relative pointer-events-auto">
-      <button
-        onClick={toggleCpr}
-        className={`w-[100px] h-[100px] rounded-full border-2 flex flex-col items-center justify-center gap-1.5 transition-all active:scale-95 text-slate-600 ${flashClass}`}
-      >
-        <i className="fa-solid fa-pause text-[32px] text-slate-400"></i>
-        <span className="text-[10px] font-black uppercase tracking-widest leading-none text-center px-1">CPR Pausieren</span>
-      </button>
-      
-      {/* Das sichtbare Zahl-Badge (erscheint nur im 15:2 oder 30:2 Modus) */}
-      {state.cprMode !== 'continuous' && state.compressionCount > 0 && (
-        <div className="absolute -top-1 -right-1 w-[28px] h-[28px] text-[12px] font-black bg-slate-700 text-white rounded-full flex items-center justify-center shadow-md border-[2px] border-white z-10">
-          {state.compressionCount}
-        </div>
-      )}
-    </div>
-  );
-}
-</file>
-
-<file path="src/components/HelpOverlay.jsx">
-// --- Datei: src/components/HelpOverlay.jsx ---
-import React, { useContext } from 'react';
-import { CprContext } from '../context/CprContext.jsx';
-
-export default function HelpOverlay({ isActive }) {
-  const { state } = useContext(CprContext);
-
-  if (!isActive) return null;
-
-  // Hier können wir später je nach Phase (z.B. ONBOARDING vs. RUNNING) 
-  // andere Hilfetexte anzeigen.
-  const isDashboard = state.appPhase === 'RUNNING';
-
-  // Kleine Hilfs-Komponente für die dunklen Info-Boxen
-  const InfoBox = ({ children, className = "" }) => (
-    <div className={`bg-slate-800 border border-slate-600 rounded-xl p-3 text-slate-100 text-[11px] font-bold text-center shadow-lg leading-tight flex items-center justify-center ${className}`}>
-      {children}
-    </div>
-  );
-
-  return (
-    <div className="fixed inset-0 z-[200] bg-slate-900/90 backdrop-blur-sm flex flex-col animate-in fade-in duration-150 pointer-events-none">
-      
-      {/* Hinweis zum Loslassen - Oben zentriert */}
-      <div className="pt-24 w-full text-center">
-        <span className="text-slate-400 font-bold tracking-widest text-xs uppercase">
-          Loslassen zum Schliessen
-        </span>
-      </div>
-
-      {/* Das Flowchart / Cheat-Sheet in der Mitte */}
-      {isDashboard ? (
-        <div className="flex-1 relative flex items-center justify-center w-full max-w-[400px] mx-auto">
-          
-          {/* Zentrum: Red Box & ROSC */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-3">
-            <i className="fa-solid fa-arrow-up text-slate-400 text-xl"></i>
-            <InfoBox>Adrenalin<br/>(3-5 Min)</InfoBox>
-            
-            <div className="bg-red-600 text-white font-black text-sm text-center p-4 rounded-2xl shadow-[0_0_20px_rgba(220,38,38,0.4)] my-1 w-[220px]">
-              MASTER-ZYKLUS<br/>& RHYTHMUS-CHECK
-            </div>
-            
-            <InfoBox>ROSC-Bündel<br/>& Ende</InfoBox>
-            <i className="fa-solid fa-arrow-down text-slate-400 text-xl"></i>
-          </div>
-
-          {/* Links (Protokoll & Zugang) */}
-          <div className="absolute top-1/2 left-4 -translate-y-1/2 flex flex-col gap-3 w-[100px]">
-            <InfoBox>Protokoll<br/>& Zeitstrahl</InfoBox>
-            <div className="flex justify-center -my-2 z-10 relative">
-               <i className="fa-solid fa-arrow-up text-slate-400 text-lg"></i>
-            </div>
-            <InfoBox>Zugang<br/>i.v. / i.o.</InfoBox>
-          </div>
-
-          {/* Rechts (Sampler & Amio) */}
-          <div className="absolute top-1/2 right-4 -translate-y-1/2 flex flex-col gap-3 w-[100px]">
-            <InfoBox>Ursachen<br/>(SAMPLER)</InfoBox>
-            <div className="flex justify-center -my-2 z-10 relative">
-               <i className="fa-solid fa-arrow-down text-slate-400 text-lg"></i>
-            </div>
-            <InfoBox>Amiodaron<br/>& Co.</InfoBox>
-          </div>
-
-          {/* Unten Links (Atemweg) */}
-          <div className="absolute bottom-24 left-4 flex flex-col items-center gap-3 w-[120px]">
-            <InfoBox>Atemweg-Doku<br/>& Beatmung</InfoBox>
-            <i className="fa-solid fa-arrow-down text-slate-400 text-xl"></i>
-          </div>
-
-          {/* Unten Rechts (Kompression) */}
-          <div className="absolute bottom-24 right-4 flex flex-col items-center gap-3 w-[120px]">
-            <InfoBox>Kompression<br/>& Pausen-Warnung</InfoBox>
-            <i className="fa-solid fa-arrow-down text-slate-400 text-xl"></i>
-          </div>
-
-        </div>
-      ) : (
-        /* Falls man im Onboarding drückt */
-        <div className="flex-1 flex items-center justify-center">
-          <InfoBox className="w-[200px]">
-            Bitte wähle zuerst den<br/>Patienten aus, um die<br/>Reanimation zu starten.
-          </InfoBox>
-        </div>
-      )}
-
-    </div>
-  );
-}
-</file>
-
-<file path="src/components/PatientSelection.jsx">
-import React, { useContext } from 'react';
-import { CprContext } from '../context/CprContext.jsx';
-import { CPR_CONFIG } from '../config/cprConfig.js';
-
-import ViewObPatient from './views/ViewObPatient.jsx';
-import ViewObInitialBreaths from './views/ViewObInitialBreaths.jsx';
-import ViewObCompressions from './views/ViewObCompressions.jsx';
-import ViewObAnalyze from './views/ViewObAnalyze.jsx';
-import ViewDecision from './views/ViewDecision.jsx';
-import ViewJoule from './views/ViewJoule.jsx';
-import ViewCprResume from './views/ViewCprResume.jsx';
-
-export default function PatientSelection() {
-  const { state } = useContext(CprContext);
-
-  switch (state.appPhase) {
-    case CPR_CONFIG.PHASES.ONBOARDING:         
-      return <ViewObPatient />;
-    case CPR_CONFIG.PHASES.OB_INITIAL_BREATHS: 
-      return <ViewObInitialBreaths />;
-    case CPR_CONFIG.PHASES.OB_COMPRESSIONS:    
-      return <ViewObCompressions />;
-    case CPR_CONFIG.PHASES.OB_ANALYZE:         
-      return <ViewObAnalyze />;
-    case CPR_CONFIG.PHASES.DECISION:           
-      return <ViewDecision />;
-    case CPR_CONFIG.PHASES.JOULE:              
-      return <ViewJoule />;
-    case CPR_CONFIG.PHASES.WAITING_CPR_RESUME: 
-      return <ViewCprResume />;
-    default:                   
-      return null;
-  }
-}
-</file>
-
-<file path="src/components/SettingsModal.jsx">
-// --- Datei: src/components/SettingsModal.jsx ---
-import React, { useContext } from 'react';
-import { CprContext } from '../context/CprContext.jsx';
-
-export default function SettingsModal({ isOpen, onClose }) {
-  const { state, dispatch } = useContext(CprContext);
-
-  if (!isOpen) return null;
-
-  // DER NEUE HARD RESET HANDLER
-  const handleHardReset = () => {
-    if (window.confirm("WARNUNG: Möchtest du wirklich alle Einsatzdaten löschen und die App zurücksetzen?")) {
-      localStorage.removeItem('cprAssist_db'); // Speicher putzen
-      window.location.reload(); // App komplett frisch neu laden
-    }
-  };
-
-  return (
-    <div className="fixed inset-0 z-[100] flex flex-col justify-end bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-      
-      <div className="bg-white w-full rounded-t-3xl p-6 shadow-2xl animate-in slide-in-from-bottom-8 duration-300">
-        
-        <div className="flex items-center justify-center gap-2 mb-8">
-          <i className="fa-solid fa-sliders text-slate-400"></i>
-          <h2 className="text-sm font-black text-slate-800 tracking-widest uppercase">
-            Einstellungen
-          </h2>
-        </div>
-
-        <div className="mb-8">
-          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest text-center mb-3">
-            Metronom Geschwindigkeit
-          </p>
-          <div className="flex bg-slate-50 p-1.5 rounded-2xl border border-slate-100">
-            <button 
-              onClick={() => dispatch({ type: 'SET_BPM', payload: 100 })}
-              className={`flex-1 py-3 font-bold text-lg rounded-xl transition-all ${state.bpm === 100 ? 'bg-white text-slate-800 font-black shadow-sm border border-slate-200' : 'text-slate-400 hover:bg-slate-100'}`}
-            >100</button>
-            <button 
-              onClick={() => dispatch({ type: 'SET_BPM', payload: 110 })}
-              className={`flex-1 py-3 font-bold text-lg rounded-xl transition-all ${state.bpm === 110 ? 'bg-white text-slate-800 font-black shadow-sm border border-slate-200' : 'text-slate-400 hover:bg-slate-100'}`}
-            >110</button>
-            <button 
-              onClick={() => dispatch({ type: 'SET_BPM', payload: 120 })}
-              className={`flex-1 py-3 font-bold text-lg rounded-xl transition-all ${state.bpm === 120 ? 'bg-white text-slate-800 font-black shadow-sm border border-slate-200' : 'text-slate-400 hover:bg-slate-100'}`}
-            >120</button>
-          </div>
-        </div>
-
-        <div className="mb-8">
-          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest text-center mb-3">
-            System Diagnose
-          </p>
-          <div className="flex flex-col gap-3 p-4 bg-slate-50/50 border border-slate-100 rounded-2xl">
-            
-            <button className="w-full bg-white border border-slate-200 py-3.5 rounded-xl font-bold text-slate-700 shadow-sm flex items-center justify-center gap-2 hover:bg-slate-50 transition-all">
-              <i className="fa-solid fa-bug text-slate-400"></i> Fehlerprotokoll einsehen
-            </button>
-            
-            <button 
-              onClick={() => dispatch({ type: 'TOGGLE_GRID' })}
-              className={`w-full border py-3.5 rounded-xl font-bold shadow-sm flex items-center justify-center gap-2 transition-all uppercase text-[12px] tracking-wider mt-2 ${state.isGridVisible ? 'bg-indigo-50 text-indigo-700 border-indigo-200' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}`}
-            >
-              <i className="fa-solid fa-border-all text-slate-400"></i> Layout Grid ({state.isGridVisible ? 'An' : 'Aus'})
-            </button>
-
-            {/* DER SCHARFE HARD RESET BUTTON */}
-            <button 
-              onClick={handleHardReset}
-              className="w-full bg-red-600 border border-red-700 py-3.5 rounded-xl font-bold text-white shadow-md shadow-red-600/20 flex items-center justify-center gap-2 active:scale-95 transition-all mt-6 cursor-pointer"
-            >
-              <i className="fa-solid fa-triangle-exclamation pointer-events-none"></i> 
-              <span className="pointer-events-none">Hard Reset (Daten löschen)</span>
-            </button>
-          </div>
-        </div>
-
-        <div className="text-center mb-6">
-          <p className="font-bold text-slate-800 tracking-widest text-xs">
-            CPR ASSIST <span className="text-red-600">VFINAL</span>
-          </p>
-        </div>
-
-        <button 
-          onClick={onClose}
-          className="w-full bg-slate-100 border border-slate-200 py-4 rounded-2xl font-bold text-slate-600 uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer"
-        >
-          <i className="fa-solid fa-rotate-left pointer-events-none"></i> 
-          <span className="pointer-events-none">Zurück zum Einsatz</span>
-        </button>
-
-      </div>
-    </div>
-  );
-}
-</file>
 
 <file path="src/components/views/OutcomeModal.jsx">
 // --- Datei: src/components/views/OutcomeModal.jsx ---
@@ -1082,76 +442,323 @@ export default function ViewObPatient() {
 }
 </file>
 
-<file path="src/components/views/ViewTermination.jsx">
-// --- Datei: src/components/views/ViewTermination.jsx ---
+<file path="src/components/AirwayModal.jsx">
 import React, { useContext } from 'react';
-import { CprContext } from '../../context/CprContext.jsx';
-import { CPR_CONFIG } from '../../config/cprConfig.js';
+import { CprContext } from '../context/CprContext.jsx';
+import { useMasterLoop } from '../hooks/useMasterLoop.js';
+import { getBroselowZone } from '../config/broselowData.js';
 
-export default function ViewTermination() {
-  const { state, dispatch, logEvent } = useContext(CprContext);
+export default function AirwayModal() {
+  const { state, dispatch } = useContext(CprContext);
+  const { setAirway } = useMasterLoop();
 
-  if (state.appPhase !== CPR_CONFIG.PHASES.TERMINATION) return null;
+  if (!state.isAirwayModalOpen) return null;
 
-  const handleRevoke = () => {
-    logEvent("SYSTEM", "Abbruch widerrufen! CPR fortgesetzt.");
-    dispatch({ type: 'SET_ABBRUCH_REASON', payload: null });
-    dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.RUNNING });
+  const handleSelect = (type) => {
+    setAirway(type);
+    dispatch({ type: 'TOGGLE_AIRWAY_MODAL', payload: false });
   };
 
-  const handleFinalize = () => {
-    dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.DEBRIEFING });
+  const handleRemove = () => {
+    setAirway(null);
+    dispatch({ type: 'TOGGLE_AIRWAY_MODAL', payload: false });
   };
 
-  const formatTime = (seconds) => {
-    if (isNaN(seconds) || seconds === null) return "00:00";
-    const m = Math.floor(seconds / 60).toString().padStart(2, '0');
-    const s = (seconds % 60).toString().padStart(2, '0');
-    return `${m}:${s}`;
+  // Broselow-Daten laden, falls das Kind-Setup aktiv ist
+  const activeZone = state.isPediatric ? getBroselowZone(state.patientWeight || 10) : null;
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/80 backdrop-blur-sm animate-in fade-in duration-200 p-4">
+      <div className="relative bg-white w-full max-w-[340px] rounded-[2rem] p-6 border border-slate-100 shadow-2xl flex flex-col animate-in zoom-in-95 duration-300">
+        
+        <button 
+          onClick={() => dispatch({ type: 'TOGGLE_AIRWAY_MODAL', payload: false })} 
+          className="absolute top-4 right-4 w-8 h-8 bg-slate-100 rounded-full text-slate-500 flex items-center justify-center active:scale-95 cursor-pointer"
+        >
+          <i className="fa-solid fa-xmark pointer-events-none"></i>
+        </button>
+
+        <h2 className="text-lg font-black text-slate-800 uppercase tracking-widest text-center mt-2 mb-6">
+          Atemweg sichern
+        </h2>
+
+        {/* BESI-ANZEIGE: Pädiatrie Tubus-Größen! */}
+        {state.isPediatric && activeZone && (
+          <div className="mb-6 p-4 bg-indigo-50 border border-indigo-100 rounded-2xl shadow-inner">
+            <div className="text-[10px] font-black text-indigo-400 uppercase tracking-widest mb-2 text-center">Broselow Info ({activeZone.color})</div>
+            <div className="flex justify-between items-center px-2">
+                <div className="flex flex-col items-center">
+                    <span className="text-[10px] font-bold text-slate-500 uppercase">Tubus</span>
+                    <span className="font-black text-indigo-700 text-lg">{activeZone.airway.tubus}</span>
+                </div>
+                <div className="w-px h-8 bg-indigo-200"></div>
+                <div className="flex flex-col items-center">
+                    <span className="text-[10px] font-bold text-slate-500 uppercase">Tiefe</span>
+                    <span className="font-black text-indigo-700 text-lg">{activeZone.airway.tiefe} cm</span>
+                </div>
+                <div className="w-px h-8 bg-indigo-200"></div>
+                <div className="flex flex-col items-center">
+                    <span className="text-[10px] font-bold text-slate-500 uppercase">SGA</span>
+                    <span className="font-black text-indigo-700 text-lg">{activeZone.airway.sga}</span>
+                </div>
+            </div>
+          </div>
+        )}
+
+        <div className="flex flex-col gap-3 mb-6">
+          <button 
+            onClick={() => handleSelect('Beutel-Maske')}
+            className={`w-full h-[70px] rounded-2xl font-black uppercase tracking-widest flex items-center justify-center gap-3 active:scale-95 transition-all border-2 cursor-pointer ${state.airwayType === 'Beutel-Maske' ? 'bg-cyan-50 border-cyan-400 text-cyan-700' : 'bg-white border-slate-200 text-slate-600 shadow-sm'}`}
+          >
+            <i className="fa-solid fa-mask-ventilator text-2xl pointer-events-none"></i>
+            <span className="pointer-events-none">Beutel-Maske</span>
+          </button>
+          
+          <button 
+            onClick={() => handleSelect('Invasiv')}
+            className={`w-full h-[70px] rounded-2xl font-black uppercase tracking-widest flex items-center justify-center gap-3 active:scale-95 transition-all border-2 cursor-pointer ${state.airwayType === 'Invasiv' ? 'bg-cyan-50 border-cyan-400 text-cyan-700' : 'bg-white border-slate-200 text-slate-600 shadow-sm'}`}
+          >
+            <i className="fa-solid fa-virus-covid text-2xl pointer-events-none"></i>
+            <span className="pointer-events-none">Tubus / SGA</span>
+          </button>
+        </div>
+
+        {state.airwayEstablished && (
+          <button 
+            onClick={handleRemove}
+            className="w-full h-[50px] rounded-2xl font-bold uppercase tracking-widest text-[11px] bg-red-50 text-red-600 border border-red-200 active:scale-95 transition-all cursor-pointer"
+          >
+            Atemweg entfernen
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/HelpOverlay.jsx">
+// --- Datei: src/components/HelpOverlay.jsx ---
+import React, { useContext } from 'react';
+import { CprContext } from '../context/CprContext.jsx';
+
+export default function HelpOverlay({ isActive }) {
+  const { state } = useContext(CprContext);
+
+  if (!isActive) return null;
+
+  // Hier können wir später je nach Phase (z.B. ONBOARDING vs. RUNNING) 
+  // andere Hilfetexte anzeigen.
+  const isDashboard = state.appPhase === 'RUNNING';
+
+  // Kleine Hilfs-Komponente für die dunklen Info-Boxen
+  const InfoBox = ({ children, className = "" }) => (
+    <div className={`bg-slate-800 border border-slate-600 rounded-xl p-3 text-slate-100 text-[11px] font-bold text-center shadow-lg leading-tight flex items-center justify-center ${className}`}>
+      {children}
+    </div>
+  );
+
+  return (
+    <div className="fixed inset-0 z-[200] bg-slate-900/90 backdrop-blur-sm flex flex-col animate-in fade-in duration-150 pointer-events-none">
+      
+      {/* Hinweis zum Loslassen - Oben zentriert */}
+      <div className="pt-24 w-full text-center">
+        <span className="text-slate-400 font-bold tracking-widest text-xs uppercase">
+          Loslassen zum Schliessen
+        </span>
+      </div>
+
+      {/* Das Flowchart / Cheat-Sheet in der Mitte */}
+      {isDashboard ? (
+        <div className="flex-1 relative flex items-center justify-center w-full max-w-[400px] mx-auto">
+          
+          {/* Zentrum: Red Box & ROSC */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-3">
+            <i className="fa-solid fa-arrow-up text-slate-400 text-xl"></i>
+            <InfoBox>Adrenalin<br/>(3-5 Min)</InfoBox>
+            
+            <div className="bg-red-600 text-white font-black text-sm text-center p-4 rounded-2xl shadow-[0_0_20px_rgba(220,38,38,0.4)] my-1 w-[220px]">
+              MASTER-ZYKLUS<br/>& RHYTHMUS-CHECK
+            </div>
+            
+            <InfoBox>ROSC-Bündel<br/>& Ende</InfoBox>
+            <i className="fa-solid fa-arrow-down text-slate-400 text-xl"></i>
+          </div>
+
+          {/* Links (Protokoll & Zugang) */}
+          <div className="absolute top-1/2 left-4 -translate-y-1/2 flex flex-col gap-3 w-[100px]">
+            <InfoBox>Protokoll<br/>& Zeitstrahl</InfoBox>
+            <div className="flex justify-center -my-2 z-10 relative">
+               <i className="fa-solid fa-arrow-up text-slate-400 text-lg"></i>
+            </div>
+            <InfoBox>Zugang<br/>i.v. / i.o.</InfoBox>
+          </div>
+
+          {/* Rechts (Sampler & Amio) */}
+          <div className="absolute top-1/2 right-4 -translate-y-1/2 flex flex-col gap-3 w-[100px]">
+            <InfoBox>Ursachen<br/>(SAMPLER)</InfoBox>
+            <div className="flex justify-center -my-2 z-10 relative">
+               <i className="fa-solid fa-arrow-down text-slate-400 text-lg"></i>
+            </div>
+            <InfoBox>Amiodaron<br/>& Co.</InfoBox>
+          </div>
+
+          {/* Unten Links (Atemweg) */}
+          <div className="absolute bottom-24 left-4 flex flex-col items-center gap-3 w-[120px]">
+            <InfoBox>Atemweg-Doku<br/>& Beatmung</InfoBox>
+            <i className="fa-solid fa-arrow-down text-slate-400 text-xl"></i>
+          </div>
+
+          {/* Unten Rechts (Kompression) */}
+          <div className="absolute bottom-24 right-4 flex flex-col items-center gap-3 w-[120px]">
+            <InfoBox>Kompression<br/>& Pausen-Warnung</InfoBox>
+            <i className="fa-solid fa-arrow-down text-slate-400 text-xl"></i>
+          </div>
+
+        </div>
+      ) : (
+        /* Falls man im Onboarding drückt */
+        <div className="flex-1 flex items-center justify-center">
+          <InfoBox className="w-[200px]">
+            Bitte wähle zuerst den<br/>Patienten aus, um die<br/>Reanimation zu starten.
+          </InfoBox>
+        </div>
+      )}
+
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/PatientSelection.jsx">
+import React, { useContext } from 'react';
+import { CprContext } from '../context/CprContext.jsx';
+import { CPR_CONFIG } from '../config/cprConfig.js';
+
+import ViewObPatient from './views/ViewObPatient.jsx';
+import ViewObInitialBreaths from './views/ViewObInitialBreaths.jsx';
+import ViewObCompressions from './views/ViewObCompressions.jsx';
+import ViewObAnalyze from './views/ViewObAnalyze.jsx';
+import ViewDecision from './views/ViewDecision.jsx';
+import ViewJoule from './views/ViewJoule.jsx';
+import ViewCprResume from './views/ViewCprResume.jsx';
+
+export default function PatientSelection() {
+  const { state } = useContext(CprContext);
+
+  switch (state.appPhase) {
+    case CPR_CONFIG.PHASES.ONBOARDING:         
+      return <ViewObPatient />;
+    case CPR_CONFIG.PHASES.OB_INITIAL_BREATHS: 
+      return <ViewObInitialBreaths />;
+    case CPR_CONFIG.PHASES.OB_COMPRESSIONS:    
+      return <ViewObCompressions />;
+    case CPR_CONFIG.PHASES.OB_ANALYZE:         
+      return <ViewObAnalyze />;
+    case CPR_CONFIG.PHASES.DECISION:           
+      return <ViewDecision />;
+    case CPR_CONFIG.PHASES.JOULE:              
+      return <ViewJoule />;
+    case CPR_CONFIG.PHASES.WAITING_CPR_RESUME: 
+      return <ViewCprResume />;
+    default:                   
+      return null;
+  }
+}
+</file>
+
+<file path="src/components/SettingsModal.jsx">
+// --- Datei: src/components/SettingsModal.jsx ---
+import React, { useContext } from 'react';
+import { CprContext } from '../context/CprContext.jsx';
+
+export default function SettingsModal({ isOpen, onClose }) {
+  const { state, dispatch } = useContext(CprContext);
+
+  if (!isOpen) return null;
+
+  // DER NEUE HARD RESET HANDLER
+  const handleHardReset = () => {
+    if (window.confirm("WARNUNG: Möchtest du wirklich alle Einsatzdaten löschen und die App zurücksetzen?")) {
+      localStorage.removeItem('cprAssist_db'); // Speicher putzen
+      window.location.reload(); // App komplett frisch neu laden
+    }
   };
 
   return (
-    <div className="absolute inset-0 z-[60] bg-red-50 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-300">
-      <div className="flex items-stretch justify-center gap-2 px-3 py-4 shrink-0 bg-white border-b border-red-100 shadow-sm z-40 relative">
-        <div className="flex flex-col items-center justify-center">
-          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-tight">Reanimationsdauer gesamt</span>
-          <div className="text-[32px] font-black text-slate-800 leading-none font-mono tracking-tighter mt-1">{formatTime(state.missionSeconds)}</div>
-        </div>
-      </div>
-
-      <div className="flex-1 overflow-y-auto custom-scrollbar px-4 pt-6 pb-28 flex flex-col items-center">
-        <div className="w-20 h-20 rounded-full bg-red-100 flex items-center justify-center mb-4 shadow-inner">
-            <i className="fa-solid fa-bed-pulse text-4xl text-red-500"></i>
+    <div className="fixed inset-0 z-[100] flex flex-col justify-end bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
+      
+      <div className="bg-white w-full rounded-t-3xl p-6 shadow-2xl animate-in slide-in-from-bottom-8 duration-300">
+        
+        <div className="flex items-center justify-center gap-2 mb-8">
+          <i className="fa-solid fa-sliders text-slate-400"></i>
+          <h2 className="text-sm font-black text-slate-800 tracking-widest uppercase">
+            Einstellungen
+          </h2>
         </div>
 
-        <h2 className="text-xl font-black text-slate-800 tracking-tighter mb-1 uppercase">Einsatz Beendet</h2>
-        <p className="text-[12px] font-bold text-red-500 uppercase tracking-widest text-center mb-8 bg-red-100 px-4 py-1.5 rounded-full">
-            {state.abbruchReason}
-        </p>
-
-        <div className="w-full max-w-sm bg-white p-5 rounded-2xl shadow-sm border border-red-100 mb-6">
-            <p className="text-[11px] font-bold text-slate-500 text-center mb-4 leading-relaxed">
-                Die Reanimation wurde beendet. Du kannst jetzt in Ruhe die <b>Dokumentation vervollständigen</b>, bevor du das finale PDF-Protokoll generierst.
-            </p>
-
-            <div className="flex gap-2 w-full">
-                <button onClick={() => dispatch({ type: 'TOGGLE_HITS_MODAL', payload: true })} className="flex-1 bg-slate-50 border border-slate-200 text-slate-700 py-3 rounded-xl shadow-sm font-bold uppercase text-[10px] tracking-widest active:scale-95 flex flex-col items-center justify-center cursor-pointer hover:bg-slate-100">
-                    <i className="fa-solid fa-clipboard-list mb-1.5 text-slate-400 text-lg"></i> HITS / SAMPLER
-                </button>
-                <button onClick={() => dispatch({ type: 'TOGGLE_LOG_MODAL', payload: true })} className="flex-1 bg-slate-50 border border-slate-200 text-slate-700 py-3 rounded-xl shadow-sm font-bold uppercase text-[10px] tracking-widest active:scale-95 flex flex-col items-center justify-center cursor-pointer hover:bg-slate-100">
-                    <i className="fa-solid fa-clock-rotate-left mb-1.5 text-slate-400 text-lg"></i> LOGBUCH
-                </button>
-            </div>
+        <div className="mb-8">
+          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest text-center mb-3">
+            Metronom Geschwindigkeit
+          </p>
+          <div className="flex bg-slate-50 p-1.5 rounded-2xl border border-slate-100">
+            <button 
+              onClick={() => dispatch({ type: 'SET_BPM', payload: 100 })}
+              className={`flex-1 py-3 font-bold text-lg rounded-xl transition-all ${state.bpm === 100 ? 'bg-white text-slate-800 font-black shadow-sm border border-slate-200' : 'text-slate-400 hover:bg-slate-100'}`}
+            >100</button>
+            <button 
+              onClick={() => dispatch({ type: 'SET_BPM', payload: 110 })}
+              className={`flex-1 py-3 font-bold text-lg rounded-xl transition-all ${state.bpm === 110 ? 'bg-white text-slate-800 font-black shadow-sm border border-slate-200' : 'text-slate-400 hover:bg-slate-100'}`}
+            >110</button>
+            <button 
+              onClick={() => dispatch({ type: 'SET_BPM', payload: 120 })}
+              className={`flex-1 py-3 font-bold text-lg rounded-xl transition-all ${state.bpm === 120 ? 'bg-white text-slate-800 font-black shadow-sm border border-slate-200' : 'text-slate-400 hover:bg-slate-100'}`}
+            >120</button>
+          </div>
         </div>
 
-        <div className="w-full max-w-sm flex flex-col gap-3">
-            <button onClick={handleFinalize} className="w-full bg-[#E3000F] text-white py-4 rounded-xl shadow-md font-black uppercase text-xs tracking-widest active:scale-95 flex items-center justify-center cursor-pointer hover:bg-red-700">
-                <i className="fa-solid fa-flag-checkered mr-2"></i> PROTOKOLL ABSCHLIESSEN
+        <div className="mb-8">
+          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest text-center mb-3">
+            System Diagnose
+          </p>
+          <div className="flex flex-col gap-3 p-4 bg-slate-50/50 border border-slate-100 rounded-2xl">
+            
+            <button className="w-full bg-white border border-slate-200 py-3.5 rounded-xl font-bold text-slate-700 shadow-sm flex items-center justify-center gap-2 hover:bg-slate-50 transition-all">
+              <i className="fa-solid fa-bug text-slate-400"></i> Fehlerprotokoll einsehen
             </button>
-            <button onClick={handleRevoke} className="w-full bg-transparent text-slate-400 py-3 rounded-xl font-bold uppercase text-[10px] tracking-widest active:scale-95 flex items-center justify-center cursor-pointer hover:text-slate-600">
-                <i className="fa-solid fa-rotate-left mr-2"></i> Abbruch widerrufen
+            
+            <button 
+              onClick={() => dispatch({ type: 'TOGGLE_GRID' })}
+              className={`w-full border py-3.5 rounded-xl font-bold shadow-sm flex items-center justify-center gap-2 transition-all uppercase text-[12px] tracking-wider mt-2 ${state.isGridVisible ? 'bg-indigo-50 text-indigo-700 border-indigo-200' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}`}
+            >
+              <i className="fa-solid fa-border-all text-slate-400"></i> Layout Grid ({state.isGridVisible ? 'An' : 'Aus'})
             </button>
+
+            {/* DER SCHARFE HARD RESET BUTTON */}
+            <button 
+              onClick={handleHardReset}
+              className="w-full bg-red-600 border border-red-700 py-3.5 rounded-xl font-bold text-white shadow-md shadow-red-600/20 flex items-center justify-center gap-2 active:scale-95 transition-all mt-6 cursor-pointer"
+            >
+              <i className="fa-solid fa-triangle-exclamation pointer-events-none"></i> 
+              <span className="pointer-events-none">Hard Reset (Daten löschen)</span>
+            </button>
+          </div>
         </div>
+
+        <div className="text-center mb-6">
+          <p className="font-bold text-slate-800 tracking-widest text-xs">
+            CPR ASSIST <span className="text-red-600">VFINAL</span>
+          </p>
+        </div>
+
+        <button 
+          onClick={onClose}
+          className="w-full bg-slate-100 border border-slate-200 py-4 rounded-2xl font-bold text-slate-600 uppercase tracking-wider shadow-sm flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer"
+        >
+          <i className="fa-solid fa-rotate-left pointer-events-none"></i> 
+          <span className="pointer-events-none">Zurück zum Einsatz</span>
+        </button>
+
       </div>
     </div>
   );
@@ -1240,6 +847,15 @@ export function calculatePediatricRoscVitals(kg) {
 }
 </file>
 
+<file path="src/hooks/useGlobalTimer.js">
+// --- Datei: src/hooks/useGlobalTimer.js ---
+// Dieser Hook wurde absichtlich deaktiviert. 
+// Die Einsatzzeit wird nun 100% synchron und präzise im useMasterLoop.js gesteuert.
+export function useGlobalTimer() {
+  return; 
+}
+</file>
+
 <file path="src/hooks/usePatientLogic.js">
 // --- Datei: src/hooks/usePatientLogic.js ---
 import { useContext, useCallback } from 'react';
@@ -1302,110 +918,8 @@ export function usePatientLogic() {
 }
 </file>
 
-<file path="src/index.css">
-@import "tailwindcss";
+<file path="src/App.css">
 
-/* Das ist alles was Tailwind v4 braucht */
-</file>
-
-<file path="src/main.jsx">
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import App from './App.jsx'
-import './index.css' // <--- DIESE ZEILE MUSS DA SEIN!
-
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-)
-</file>
-
-<file path="src/MedicalDisclaimer.jsx">
-// --- Datei: src/components/MedicalDisclaimer.jsx ---
-import React, { useState } from 'react';
-
-export default function MedicalDisclaimer() {
-  // Lokaler State: Wurde der Disclaimer in dieser Sitzung schon bestätigt?
-  const [isAccepted, setIsAccepted] = useState(false);
-
-  // Wenn er bestätigt wurde, verschwindet die Komponente komplett aus dem DOM
-  if (isAccepted) return null;
-
-  return (
-    <div className="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl p-6 w-full max-w-sm shadow-2xl flex flex-col text-center border-2 border-red-500">
-        
-        <div className="flex justify-center mb-4">
-          <div className="w-16 h-16 bg-red-50 text-red-500 rounded-full flex items-center justify-center text-3xl shadow-sm border border-red-100">
-            <i className="fa-solid fa-triangle-exclamation"></i>
-          </div>
-        </div>
-        
-        <h3 className="text-lg font-black text-slate-800 uppercase tracking-wide mb-2">
-          Wichtiger Hinweis
-        </h3>
-        
-        <p className="text-sm font-bold text-slate-600 mb-6 text-left p-3 bg-slate-50 rounded-lg border border-slate-100 leading-relaxed">
-          Diese App dient ausschließlich der Überwachung von <span className="text-[#E3000F] font-black">Trainingsszenarien</span>. Sie ist für den klinischen Live-Einsatz nicht validiert oder zugelassen. Alle Dosierungen sind eigenverantwortlich zu prüfen. Nutzung auf eigene Gefahr.
-        </p>
-        
-        <button 
-          onClick={() => setIsAccepted(true)}
-          className="w-full bg-[#E3000F] text-white py-4 rounded-xl font-black uppercase tracking-widest text-sm active:scale-95 shadow-md transition-transform"
-        >
-          Ich verstehe
-        </button>
-        
-      </div>
-    </div>
-  );
-}
-</file>
-
-<file path="vite.config.js">
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
-import { VitePWA } from 'vite-plugin-pwa'
-
-export default defineConfig({
-  plugins: [
-    react(),
-    tailwindcss(),
-    VitePWA({
-      registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'icon-192.png', 'icon-512.png'],
-      manifest: {
-        name: 'CPR Assist by Moe', // Aus manifest.json 
-        short_name: 'CPR Assist',
-        description: 'Professioneller Reanimations-Assistent und Protokoll-Tool', // Aus manifest.json 
-        theme_color: '#E3000F', // Deine Brand-Farbe 
-        background_color: '#f8fafc',
-        display: 'standalone',
-        orientation: 'portrait',
-        icons: [
-          {
-            src: 'icon-192.png',
-            sizes: '192x192',
-            type: 'image/png'
-          },
-          {
-            src: 'icon-512.png',
-            sizes: '512x512',
-            type: 'image/png'
-          },
-          {
-            src: 'icon-512.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'maskable'
-          }
-        ]
-      }
-    })
-  ],
-})
 </file>
 
 <file path="src/App.jsx">
@@ -1498,6 +1012,347 @@ export default function App() {
     <CprProvider>
       <MainApp />
     </CprProvider>
+  );
+}
+</file>
+
+<file path="src/index.css">
+@import "tailwindcss";
+
+/* Das ist alles was Tailwind v4 braucht */
+</file>
+
+<file path="src/main.jsx">
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+import './index.css' // <--- DIESE ZEILE MUSS DA SEIN!
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+)
+</file>
+
+<file path="src/MedicalDisclaimer.jsx">
+// --- Datei: src/components/MedicalDisclaimer.jsx ---
+import React, { useState } from 'react';
+
+export default function MedicalDisclaimer() {
+  // Lokaler State: Wurde der Disclaimer in dieser Sitzung schon bestätigt?
+  const [isAccepted, setIsAccepted] = useState(false);
+
+  // Wenn er bestätigt wurde, verschwindet die Komponente komplett aus dem DOM
+  if (isAccepted) return null;
+
+  return (
+    <div className="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="bg-white rounded-3xl p-6 w-full max-w-sm shadow-2xl flex flex-col text-center border-2 border-red-500">
+        
+        <div className="flex justify-center mb-4">
+          <div className="w-16 h-16 bg-red-50 text-red-500 rounded-full flex items-center justify-center text-3xl shadow-sm border border-red-100">
+            <i className="fa-solid fa-triangle-exclamation"></i>
+          </div>
+        </div>
+        
+        <h3 className="text-lg font-black text-slate-800 uppercase tracking-wide mb-2">
+          Wichtiger Hinweis
+        </h3>
+        
+        <p className="text-sm font-bold text-slate-600 mb-6 text-left p-3 bg-slate-50 rounded-lg border border-slate-100 leading-relaxed">
+          Diese App dient ausschließlich der Überwachung von <span className="text-[#E3000F] font-black">Trainingsszenarien</span>. Sie ist für den klinischen Live-Einsatz nicht validiert oder zugelassen. Alle Dosierungen sind eigenverantwortlich zu prüfen. Nutzung auf eigene Gefahr.
+        </p>
+        
+        <button 
+          onClick={() => setIsAccepted(true)}
+          className="w-full bg-[#E3000F] text-white py-4 rounded-xl font-black uppercase tracking-widest text-sm active:scale-95 shadow-md transition-transform"
+        >
+          Ich verstehe
+        </button>
+        
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="index.html">
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>CPR Assist React</title>
+    
+    <!-- PWA & Icons -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#E3000F">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+    <link rel="icon" type="image/png" href="/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- Tailwind via CDN (Fürs Testing, falls dein lokales Tailwind noch nicht läuft) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome (Nur CSS-Version, verhindert JS-Icon-Duplizierung) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans h-[100dvh] flex flex-col m-0 overflow-hidden no-select relative">
+    
+    <!-- HIER BAUT REACT UNSERE APP.JSX EIN (Die Leinwand) -->
+    <div id="root" class="w-full h-full"></div>
+    
+    <!-- VITE ENTRY POINT -->
+    <script type="module" src="/src/main.jsx"></script>
+    
+</body>
+</html>
+</file>
+
+<file path="TAGEBUCH.md">
+# 📓 CPR Assist – Projekt-Tagebuch
+
+## Aktueller Stand (Baseline aus Repomix)
+- **Stack:** React 19, Vite 8, Tailwind CSS v4 (`@tailwindcss/vite`), `vite-plugin-pwa`, `jspdf`
+- **Architektur:** Strict Modularity (200-Zeilen-Regel), zentraler State via `CprContext.jsx` + `cprReducer.js`, ausgelagerte Logik-Hooks (`useMasterLoop.js`, `useCenterEngine.js`, `useAirwayEngine.js`, `usePatientLogic.js`) und modulare PDF-Engine (`src/utils/pdf/`).
+- **Vorhandene Referenz:** `src/components/dashboard/projekt_handbuch.md` (Dokumentiert den Abschluss der Kernlogik und den Start des UI-Polishings).
+
+## ✅ Was bereits steht
+- **State-Machine & Onboarding:** Erwachsener / Kind (Broselow-Tape + Vitals-Sync), 5 initiale Beatmungen, Start Kompression, Initiale Analyse, Rhythmus-Entscheidung, Joule-Wahl, CPR-Resume.
+- **Live-Dashboard:** Zentraler 120s-Zyklus-Ring mit Eskalations-Alarm, 6 Satelliten-Buttons (Adrenalin mit 240s-Timer, Amiodaron mit Undo & Wechsel zu „Weitere Meds“, HITS/SAMPLER, ROSC/Abbruch, Logbuch, Zugang) + Airway- & CPR-Button (Metronom 100/110/120 BPM, 30:2 / 15:2 / KONT, CCF-Berechnung).
+- **Post-ROSC & Ende:** ROSC-Screen mit ABCDE-Bündel & pädiatrischen Zielwerten (`PediSafeLimits`), Abbruch-Screen mit Widerruf, Debriefing-Screen.
+- **Protokoll & Export:** 4-Tab-Logbuch (Zeitlinie, Liste, SBAR-Übergabe, Statistik) + PDF-Export (Übergabe 1-Seiter vs. Debriefing mit KPIs, Canvas-Zeitlinie & Chronologie).
+
+## ⚠️ Offene Baustellen & Altlasten (im aktuellen Code gefunden)
+1. **Tailwind-Doppelung & Offline-Lücke (`index.html`):** Lädt noch `<script src="https://cdn.tailwindcss.com"></script>` obwohl Tailwind v4 lokal über Vite läuft, plus FontAwesome via CDN (nicht 100% offline-fähig).
+2. **HelpOverlay ohne Funktion (`App.jsx`):** `<HelpOverlay />` erhält kein `isActive`-Prop und der `?`-Button im Header hat keinen Event-Handler.
+3. **Mobile-Viewport-Regel (`HitsModal.jsx`):** Nutzt `h-[85vh]` statt `h-[85dvh] max-h-[85%]` (wie in `ViewLogbook.jsx` und `projekt_handbuch.md` vorgeschrieben).
+4. **State-Key-Typo (`CprContext.jsx`):** `loadState()` setzt `parsed.isAbbruchModalOpen = false`, im Reducer heißt der Key aber `isOutcomeModalOpen`.
+5. **Toter Code / Altlasten:** `src/components/AirwayModal.jsx`, `src/hooks/useAirwayTimer.js`, `src/hooks/useGlobalTimer.js`, `export.mjs` sowie Vite-Boilerplate-SVGs (`public/icons.svg`, `src/assets/react.svg`, `src/assets/vite.svg`).
+6. **Leere Med-Kategorien (`medsConfig.js`):** „Katecholamine (Perfusor)“ und „Narkotika / Sedativa“ sind aktuell noch leer.
+
+## 🎯 Nächste Schritte
+- [ ] GitHub-Branches abgleichen & Ziel-Branch festlegen
+- [ ] Altlasten & kleine Bugs (Liste oben) bereinigen
+- [ ] Entscheidung: Weiter mit UI-Polishing oder neue Features (z. B. Medikamente, Offline-Icons)?
+```[cite: 1]
+
+---
+
+### 3. Master-Prompt für die Weiterentwicklung
+
+Diesen Prompt kannst du ab jetzt (zusammen mit dem neuen Repomix) als festen Rahmen für neue Chats nutzen:
+
+```markdown
+# SYSTEM PROMPT: CPR ASSIST (React / Vite / Tailwind v4 PWA)
+
+Du bist Senior Frontend-Architekt und Medizin-UI/UX-Spezialist für **CPR Assist by Moe**, eine offline-fähige Reanimations- und Protokoll-PWA für Trainingsszenarien.
+
+## ARCHITEKTUR & EISERNE REGELN
+1. **Keine Pflaster, keine Platzhalter:** Liefere immer vollständigen, sauber integrierten Code oder exakte Diffs. Keine `// ... rest of code`-Abkürzungen.
+2. **Strict Modularity (200-Zeilen-Regel):** Keine React-Komponente darf signifikant über 200 Zeilen wachsen. Geschäftslogik und Timer gehören in Custom Hooks (`src/hooks/`), nicht in UI-Komponenten.
+3. **Single Source of Truth:** 100 % des globalen App-States liegen in `CprContext.jsx` / `cprReducer.js`. Statische Daten und Checklisten liegen in `src/config/cprConfig.js`, `medsConfig.js` und `broselowData.js`.
+4. **Medical Safety Guardrails (KRITISCH):**
+   - Bei `isPediatric === true` ohne `patientWeight` darf NIEMALS auf Erwachsenendosierungen zurückgefallen werden (`?? µg` / `?? mg` + visuelle Warnung, auch im PDF-Export).
+   - Undo-Aktionen müssen Zähler (`adrCount`, `amioCount`, `shockCount`) und laufende Timer konsistent zurücksetzen.
+5. **Design & Mobile Viewport:**
+   - Cleanes „Medical Grade White“-Design (hoher Kontrast, Slate-Typografie, `#E3000F` Signalrot, keine schwarzen Button-Flächen als Standard).
+   - Bottom-Sheet-Modals zwingend auf `h-[85dvh] max-h-[85%]` begrenzen (Android-Adressleiste).
+6. **Offline-First & DSGVO:** Keine externen Cloud-Abhängigkeiten, lokale Persistenz via `localStorage`/IndexedDB.
+
+## ARBEITSWEISE
+- Prüfe vor jeder Änderung, ob sie die State-Machine (`CPR_CONFIG.PHASES`) oder die Timer-Logik in `useMasterLoop.js` beeinflusst.
+- Beachte `TAGEBUCH.md` und `src/components/dashboard/projekt_handbuch.md` als verbindlichen Kontext.
+```[cite: 1]
+
+---
+
+### 4. Passende `repomix.config.json`
+
+Leg diese Datei einfach ins Hauptverzeichnis deines Projekts. Sie schließt den ganzen SVG-/Boilerplate-Ballast und das alte `export.mjs` aus, damit dein Repomix kompakt bleibt und wir mehr Platz für echten Code haben:
+
+```json
+{
+  "output": {
+    "filePath": "repomix-output.xml",
+    "style": "xml",
+    "removeComments": false,
+    "removeEmptyLines": false,
+    "showLineNumbers": false
+  },
+  "include": [
+    "src/**/*",
+    "index.html",
+    "package.json",
+    "vite.config.js",
+    "TAGEBUCH.md"
+  ],
+  "ignore": {
+    "useGitignore": true,
+    "useDefaultPatterns": true,
+    "customPatterns": [
+      "**/*.svg",
+      "**/*.png",
+      "**/*.jpg",
+      "**/*.jpeg",
+      "**/*.webp",
+      "export.mjs",
+      "projekt_teil_*.txt",
+      "public/**",
+      "package-lock.json"
+    ]
+  }
+}
+</file>
+
+<file path="vite.config.js">
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+import { VitePWA } from 'vite-plugin-pwa'
+
+export default defineConfig({
+  plugins: [
+    react(),
+    tailwindcss(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['favicon.svg', 'icon-192.png', 'icon-512.png'],
+      manifest: {
+        name: 'CPR Assist by Moe', // Aus manifest.json 
+        short_name: 'CPR Assist',
+        description: 'Professioneller Reanimations-Assistent und Protokoll-Tool', // Aus manifest.json 
+        theme_color: '#E3000F', // Deine Brand-Farbe 
+        background_color: '#f8fafc',
+        display: 'standalone',
+        orientation: 'portrait',
+        icons: [
+          {
+            src: 'icon-192.png',
+            sizes: '192x192',
+            type: 'image/png'
+          },
+          {
+            src: 'icon-512.png',
+            sizes: '512x512',
+            type: 'image/png'
+          },
+          {
+            src: 'icon-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable'
+          }
+        ]
+      }
+    })
+  ],
+})
+</file>
+
+<file path="src/components/dashboard/CprButton.jsx">
+// --- Datei: src/components/dashboard/CprButton.jsx ---
+import React, { useContext, useEffect, useState } from 'react';
+import { CprContext } from '../../context/CprContext.jsx';
+
+export default function CprButton({ toggleCpr }) {
+  const { state } = useContext(CprContext);
+  const [isFlashing, setIsFlashing] = useState(false);
+
+  useEffect(() => {
+    if (state?.isCompressing && state?.compressionCount > 0) {
+      setIsFlashing(true);
+      const timer = setTimeout(() => setIsFlashing(false), 150); 
+      return () => clearTimeout(timer);
+    }
+  }, [state?.compressionCount, state?.isCompressing]);
+
+  if (!state) return null;
+  const pauseSecs = state.pauseSeconds || 0;
+
+  // ==========================================
+  // STATE 1: BEATMUNGSPHASE (Blau & Lunge)
+  // ==========================================
+  if (state.isVentilationPhase) {
+    return (
+      <div className="relative pointer-events-auto">
+        <button
+          onClick={toggleCpr} 
+          className="w-[85px] h-[85px] rounded-full border-2 flex flex-col items-center justify-center gap-1.5 transition-all bg-cyan-500 text-white border-cyan-400 shadow-[0_0_30px_rgba(6,182,212,0.6)] active:scale-95 cursor-pointer"
+        >
+          <i className="fa-solid fa-lungs text-[28px] animate-pulse"></i>
+          <span className="text-[10px] font-black uppercase tracking-widest leading-none text-center px-1">Beatmen</span>
+        </button>
+      </div>
+    );
+  }
+
+  // ==========================================
+  // STATE 2: PAUSIERT (Eskalations-Warnung)
+  // ==========================================
+  if (!state.isCompressing) {
+    const isWarning = pauseSecs >= 5 && pauseSecs < 10;
+    const isCritical = pauseSecs >= 10;
+
+    let btnClass = "bg-white border-slate-100 shadow-[0_10px_25px_rgba(0,0,0,0.05)] text-slate-600";
+    let iconClass = "text-emerald-500"; 
+    let badgeClass = "bg-slate-700 text-white border-slate-100";
+
+    if (isCritical) {
+      btnClass = "bg-red-50 border-red-600 text-red-600 shadow-[0_0_40px_rgba(227,0,15,0.8)] animate-pulse scale-105";
+      iconClass = "text-red-600 drop-shadow-[0_0_20px_rgba(227,0,15,1)]";
+      badgeClass = "bg-red-600 text-white border-white";
+    } else if (isWarning) {
+      btnClass = "bg-amber-50 border-amber-400 text-amber-600 shadow-[0_0_20px_rgba(245,158,11,0.5)]";
+      iconClass = "text-amber-500";
+      badgeClass = "bg-amber-500 text-white border-white";
+    }
+
+    return (
+      <div className="relative pointer-events-auto">
+        <button
+          onClick={toggleCpr}
+          className={`w-[85px] h-[85px] rounded-full border-2 flex flex-col items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer ${btnClass}`}
+        >
+          <i className={`fa-solid fa-play text-[28px] ${iconClass}`}></i>
+          <span className="text-[10px] font-black uppercase tracking-widest leading-none text-center px-1">CPR Fortsetzen</span>
+        </button>
+        
+        {pauseSecs > 0 && (
+          <div className={`absolute -top-2 -right-3 text-[11px] font-black px-2.5 h-7 rounded-full flex items-center justify-center shadow-md border-[3px] z-10 ${badgeClass}`}>
+            {pauseSecs}s
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // ==========================================
+  // STATE 3: LÄUFT (Der Metronom-Modus)
+  // ==========================================
+  
+  const flashClass = isFlashing 
+    ? "bg-red-50 border-red-500 shadow-[0_0_50px_rgba(227,0,15,0.85)]" 
+    : "bg-white border-slate-100 shadow-[0_10px_25px_rgba(0,0,0,0.05)]";
+
+  return (
+    <div className="relative pointer-events-auto">
+      <button
+        onClick={toggleCpr}
+        className={`w-[85px] h-[85px] rounded-full border-2 flex flex-col items-center justify-center gap-1.5 transition-all active:scale-95 text-slate-600 cursor-pointer ${flashClass}`}
+      >
+        <i className="fa-solid fa-pause text-[28px] text-slate-400"></i>
+        <span className="text-[10px] font-black uppercase tracking-widest leading-none text-center px-1">CPR Pausieren</span>
+      </button>
+      
+      {state.cprMode !== 'continuous' && state.compressionCount > 0 && (
+        <div className="absolute -top-1 -right-1 w-[28px] h-[28px] text-[12px] font-black bg-slate-700 text-white rounded-full flex items-center justify-center shadow-md border-[2px] border-white z-10">
+          {state.compressionCount}
+        </div>
+      )}
+    </div>
   );
 }
 </file>
@@ -2427,303 +2282,6 @@ export const getIconData = (txt) => {
 };
 </file>
 
-<file path="src/components/dashboard/AdrenalinButton.jsx">
-// --- Datei: src/components/dashboard/AdrenalinButton.jsx ---
-import React, { useContext, useEffect, useRef } from 'react';
-import { CprContext } from '../../context/CprContext.jsx';
-import { CPR_CONFIG } from '../../config/cprConfig.js';
-
-const playAdrAlarm = (isMuted) => {
-  if (isMuted || !window.CPR_AudioCtx) return;
-  try {
-    const ctx = window.CPR_AudioCtx;
-    if(ctx.state === 'suspended') ctx.resume();
-    
-    const playBeep = (startTime) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'square';
-        osc.frequency.setValueAtTime(880, startTime);
-        gain.gain.setValueAtTime(0, startTime);
-        gain.gain.linearRampToValueAtTime(0.3, startTime + 0.05);
-        gain.gain.setValueAtTime(0.3, startTime + 0.2);
-        gain.gain.linearRampToValueAtTime(0, startTime + 0.3);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(startTime);
-        osc.stop(startTime + 0.35);
-    };
-
-    playBeep(ctx.currentTime);
-    playBeep(ctx.currentTime + 0.4);
-  } catch (e) {
-    console.warn("Audio Context failed:", e);
-  }
-};
-
-export default function AdrenalinButton() {
-  const { state, dispatch, logEvent } = useContext(CprContext);
-
-  // KRITISCHER FIX: Eiserne Trennung zwischen Kind und Erwachsenen
-  const dose = state.isPediatric 
-    ? (state.patientWeight ? `${Math.round(state.patientWeight * 10)} µg` : '?? µg (Gewicht!)')
-    : '1 mg';
-
-  const isActive = state.adrSeconds > 0;
-  const remaining = isActive ? 240 - state.adrSeconds : 0;
-  const isWarning = isActive && remaining <= 30;
-
-  const prevAdrRef = useRef(state.adrSeconds);
-  useEffect(() => {
-    if (prevAdrRef.current >= 239 && state.adrSeconds === 0) {
-      if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 200]);
-      playAdrAlarm(state.isMuted);
-    }
-    prevAdrRef.current = state.adrSeconds;
-  }, [state.adrSeconds, state.isMuted]);
-
-  const handleClick = () => {
-    if (isActive) return; 
-    logEvent(CPR_CONFIG.EVENTS.DRUG, `Adrenalin ${dose} gegeben`);
-    dispatch({ type: 'GIVE_ADRENALIN' });
-  };
-
-  const formatTime = (secs) => {
-    const m = Math.floor(secs / 60).toString().padStart(2, '0');
-    const s = (secs % 60).toString().padStart(2, '0');
-    return `${m}:${s}`;
-  };
-
-  const strokeWidth = 5;
-  const radius = 43 - strokeWidth / 2;
-  const circumference = 2 * Math.PI * radius;
-  const progress = isActive ? state.adrSeconds / 240 : 0;
-  const strokeDasharray = `${circumference * progress} ${circumference}`;
-
-  const hasWeightWarning = dose.includes('??');
-
-  return (
-    <div className="relative pointer-events-auto w-[86px] h-[86px]">
-      <button
-        onClick={handleClick}
-        className={`w-full h-full rounded-full shadow-sm border-[3px] flex flex-col items-center justify-center gap-1 active:scale-95 transition-all overflow-hidden relative cursor-pointer ${isActive ? 'bg-white border-slate-100' : 'bg-white border-emerald-400 hover:bg-slate-50'}`}
-      >
-        {isActive && (
-          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 86 86">
-            <circle cx="43" cy="43" r={radius} fill="none" stroke="#f1f5f9" strokeWidth={strokeWidth} transform="rotate(-90 43 43)" />
-            <circle
-              cx="43" cy="43" r={radius} fill="none" stroke="#E3000F" strokeWidth={strokeWidth}
-              strokeDasharray={strokeDasharray} strokeLinecap="round" transform="rotate(-90 43 43)"
-              className="transition-all duration-1000 ease-linear"
-            />
-          </svg>
-        )}
-
-        <div className={`absolute inset-0 flex flex-col items-center justify-center w-full h-full transition-opacity duration-200 pointer-events-none ${isActive ? 'opacity-0' : 'opacity-100'}`}>
-          <i className={`fa-solid fa-syringe text-[24px] mb-0.5 ${hasWeightWarning ? 'text-red-500' : 'text-emerald-600'}`}></i>
-          <span className={`text-[9px] font-black uppercase tracking-wider leading-none text-center px-1 ${hasWeightWarning ? 'text-red-500' : 'text-emerald-600'}`}>
-            {hasWeightWarning ? '?? µg' : dose}
-          </span>
-        </div>
-
-        {isActive && (
-          <div className={`absolute inset-0 flex items-center justify-center w-full h-full z-30 rounded-full bg-white/60 backdrop-blur-[1px] text-[18px] font-black tracking-tighter pointer-events-none ${isWarning ? 'text-[#E3000F] animate-pulse' : 'text-slate-700'}`}>
-            {formatTime(remaining)}
-          </div>
-        )}
-      </button>
-
-      {state.adrCount > 0 && (
-        <div className="absolute -top-2 -right-2 bg-[#E3000F] text-white text-[12px] font-black px-2 min-w-[26px] h-7 flex items-center justify-center rounded-full shadow-md border-2 border-white z-40 pointer-events-none">
-          {state.adrCount}
-        </div>
-      )}
-    </div>
-  );
-}
-</file>
-
-<file path="src/components/PatientSetupModal.jsx">
-// --- Datei: src/components/PatientSetupModal.jsx ---
-import React, { useContext, useState } from 'react';
-import { CprContext } from '../context/CprContext.jsx';
-import { usePatientLogic } from '../hooks/usePatientLogic.js';
-import { BROSELOW_DATA, calculatePediatricVitals, getBroselowZone } from '../config/broselowData.js';
-
-// ==========================================
-// HILFS-KOMPONENTEN
-// ==========================================
-
-const VitalSliderBlock = ({ label, valueText, min, max, value, step = 1, readOnly = false, onChange }) => (
-  <div className="flex flex-col mb-3 px-3 py-2 bg-white rounded-[1.5rem] shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-slate-100">
-    <div className="text-[9px] font-black text-slate-400 uppercase tracking-widest px-1 pb-1 border-b border-dashed border-slate-100 mb-2 pointer-events-none">
-      {label}
-    </div>
-    <div className="flex items-center gap-3">
-      <input 
-        type="range" 
-        min={min} 
-        max={max} 
-        step={step} 
-        value={value} 
-        readOnly={readOnly}
-        onChange={(e) => !readOnly && onChange(e.target.value)} 
-        className={`flex-1 h-2 bg-slate-200 rounded-full accent-[#E3000F] ${readOnly ? 'pointer-events-none opacity-60' : 'cursor-pointer'}`} 
-      />
-      <div className="bg-slate-50 text-slate-600 border border-slate-200 font-bold text-[9px] uppercase tracking-wider rounded-xl w-[110px] h-9 shadow-sm shrink-0 flex items-center justify-center pointer-events-none">
-        {valueText}
-      </div>
-    </div>
-  </div>
-);
-
-// ==========================================
-// HAUPT-KOMPONENTE
-// ==========================================
-
-export default function PatientSetupModal() {
-  const { dispatch } = useContext(CprContext);
-  const { setChild } = usePatientLogic();
-  
-  // State für die synchronisierten Vitals (Startwert 4kg laut Vorgabe)
-  const [vitals, setVitals] = useState({ age: 0, kg: 4, cm: 55 });
-
-  const handleSync = (source, value) => {
-    setVitals(prev => ({ ...prev, ...calculatePediatricVitals(source, parseFloat(value)) }));
-  };
-
-  const handleStart = (withWeight) => {
-    setChild(withWeight ? vitals.kg : null);
-  };
-
-  const handleClose = () => {
-    dispatch({ type: 'TOGGLE_PATIENT_MODAL', payload: false });
-  };
-
-  const activeZone = getBroselowZone(vitals.kg);
-
-  // Farbschema exakt nach deinen Vorgaben
-  const broselowStyles = {
-    grau: { bg: '#9ca3af', text: '#ffffff' },
-    rosa: { bg: '#f472b6', text: '#ffffff' },
-    rot: { bg: '#ef4444', text: '#ffffff' },
-    lila: { bg: '#a855f7', text: '#ffffff' },
-    gelb: { bg: '#eab308', text: '#ffffff' },
-    weiss: { bg: '#ffffff', text: '#334155', extraClass: 'border border-slate-200' },
-    blau: { bg: '#3b82f6', text: '#ffffff' },
-    orange: { bg: '#f97316', text: '#ffffff' },
-    gruen: { bg: '#22c55e', text: '#ffffff' }
-  };
-
-  return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/80 backdrop-blur-sm animate-in fade-in duration-200 p-4">
-      
-      {/* Modal Container */}
-      <div className="relative bg-white w-full max-w-[420px] max-h-[98vh] rounded-[2rem] border border-slate-100 shadow-2xl flex flex-col animate-in zoom-in-95 duration-300">
-        
-        {/* Schließen Button */}
-        <button 
-          onClick={handleClose} 
-          className="absolute top-3 right-3 w-8 h-8 bg-slate-100 rounded-full text-slate-500 flex items-center justify-center active:scale-90 transition-transform z-10 cursor-pointer"
-        >
-          <i className="fa-solid fa-xmark pointer-events-none"></i>
-        </button>
-
-        <div className="overflow-y-auto flex-1 p-5 pb-6 custom-scrollbar">
-          
-          {/* Überschrift */}
-          <h2 className="text-lg font-black text-slate-800 uppercase tracking-widest text-center mt-2 mb-6 pointer-events-none">
-            Pädiatrie Setup
-          </h2>
-
-          {/* Sektion 1: Broselow-Farb-Schnellwahl */}
-          <div className="mb-6">
-            <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest text-center block mb-3 pointer-events-none">
-              Maßband-Farbe Schnellwahl
-            </span>
-            <div className="grid grid-cols-3 gap-1.5">
-              {BROSELOW_DATA.map((zone) => {
-                const styleDef = broselowStyles[zone.color] || broselowStyles.weiss;
-                const isActive = activeZone?.color === zone.color;
-                
-                return (
-                  <button 
-                    key={zone.color} 
-                    onClick={() => handleSync('kg', zone.avgKg)}
-                    style={{ backgroundColor: styleDef.bg, color: styleDef.text }}
-                    className={`flex flex-col items-center justify-center py-2 rounded-xl shadow-sm transition-all duration-200 cursor-pointer
-                      ${styleDef.extraClass || ''} 
-                      ${isActive ? 'opacity-100 scale-105 border-[3px] border-slate-800' : 'opacity-40 scale-100 border-none'}`
-                    }
-                  >
-                    <span className="text-[13px] font-black tracking-wider drop-shadow-md uppercase pointer-events-none">{zone.color}</span>
-                    <span className="text-[9px] font-extrabold tracking-wide drop-shadow-md pointer-events-none">{zone.avgKg} kg • {zone.cm} cm</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Sektion 2: Synchronisierte Slider */}
-          <div className="mb-4">
-            <VitalSliderBlock 
-              label="Alter" 
-              value={vitals.age} 
-              min="0" max="12" 
-              onChange={(val) => handleSync('age', val)}
-              valueText={vitals.age === 0 ? 'Säugling' : `${vitals.age} J.`} 
-            />
-            <VitalSliderBlock 
-              label="Gewicht" 
-              value={vitals.kg} 
-              min="3" max="36" 
-              onChange={(val) => handleSync('kg', val)}
-              valueText={`${vitals.kg} kg`} 
-            />
-            <VitalSliderBlock 
-              label="Größe (Berechnet)" 
-              value={vitals.cm} 
-              min="50" max="140" 
-              readOnly 
-              valueText={`${vitals.cm} cm`} 
-            />
-          </div>
-
-          {/* Sektion 3: Zusammenfassungs-Badge */}
-          <div className="h-8 flex justify-center mb-4 pointer-events-none">
-            {activeZone && (
-              <div id="summary-badge" className="bg-slate-100 text-slate-600 border border-slate-200 text-[10px] font-black uppercase tracking-widest px-5 py-2 rounded-full shadow-sm flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: broselowStyles[activeZone.color]?.bg }}></span>
-                {activeZone.color} • {activeZone.avgKg} kg • {vitals.age === 0 ? 'Säugling' : `${vitals.age} J.`}
-              </div>
-            )}
-          </div>
-
-          {/* Sektion 4: Aktions-Buttons */}
-          <div className="flex gap-3">
-            <button 
-              onClick={() => handleStart(false)} 
-              className="flex-1 bg-slate-50 border border-slate-200 text-slate-500 rounded-2xl py-3 font-bold uppercase text-[9px] tracking-widest flex flex-col items-center justify-center active:scale-95 transition-transform hover:bg-slate-100 cursor-pointer"
-            >
-              <i className="fa-solid fa-scale-unbalanced text-slate-400 text-sm mb-1 pointer-events-none"></i>
-              <span className="pointer-events-none">Gewicht später</span>
-            </button>
-            <button 
-              onClick={() => handleStart(true)} 
-              className="flex-[1.5] bg-[#E3000F] text-white rounded-2xl py-3 font-black uppercase text-[11px] tracking-widest shadow-[0_8px_20px_rgba(227,0,15,0.25)] active:scale-95 transition-transform flex items-center justify-center gap-2 hover:bg-red-700 cursor-pointer"
-            >
-              <span className="pointer-events-none">Starten</span>
-              <i className="fa-solid fa-play text-[10px] pointer-events-none"></i>
-            </button>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  );
-}
-</file>
-
 <file path="src/components/views/TabUebergabe.jsx">
 // --- Datei: src/components/views/TabUebergabe.jsx ---
 import React, { useContext } from 'react';
@@ -3226,6 +2784,264 @@ export default function ViewRosc() {
 }
 </file>
 
+<file path="src/components/views/ViewTermination.jsx">
+// --- Datei: src/components/views/ViewTermination.jsx ---
+import React, { useContext } from 'react';
+import { CprContext } from '../../context/CprContext.jsx';
+import { CPR_CONFIG } from '../../config/cprConfig.js';
+
+export default function ViewTermination() {
+  const { state, dispatch, logEvent } = useContext(CprContext);
+
+  if (state.appPhase !== CPR_CONFIG.PHASES.TERMINATION) return null;
+
+  const handleRevoke = () => {
+    logEvent("SYSTEM", "Abbruch widerrufen! CPR fortgesetzt.");
+    dispatch({ type: 'SET_ABBRUCH_REASON', payload: null });
+    dispatch({ type: 'RESET_CYCLE' }); // <--- KRITISCHER FIX: 120s Loop beginnt von vorn!
+    dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.RUNNING });
+  };
+
+  const handleFinalize = () => {
+    dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.DEBRIEFING });
+  };
+
+  const formatTime = (seconds) => {
+    if (isNaN(seconds) || seconds === null) return "00:00";
+    const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+    const s = (seconds % 60).toString().padStart(2, '0');
+    return `${m}:${s}`;
+  };
+
+  return (
+    <div className="absolute inset-0 z-[60] bg-red-50 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-300">
+      <div className="flex items-stretch justify-center gap-2 px-3 py-4 shrink-0 bg-white border-b border-red-100 shadow-sm z-40 relative">
+        <div className="flex flex-col items-center justify-center">
+          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-tight">Reanimationsdauer gesamt</span>
+          <div className="text-[32px] font-black text-slate-800 leading-none font-mono tracking-tighter mt-1">{formatTime(state.missionSeconds)}</div>
+        </div>
+      </div>
+
+      <div className="flex-1 overflow-y-auto custom-scrollbar px-4 pt-6 pb-28 flex flex-col items-center">
+        <div className="w-20 h-20 rounded-full bg-red-100 flex items-center justify-center mb-4 shadow-inner">
+            <i className="fa-solid fa-bed-pulse text-4xl text-red-500"></i>
+        </div>
+
+        <h2 className="text-xl font-black text-slate-800 tracking-tighter mb-1 uppercase">Einsatz Beendet</h2>
+        <p className="text-[12px] font-bold text-red-500 uppercase tracking-widest text-center mb-8 bg-red-100 px-4 py-1.5 rounded-full">
+            {state.abbruchReason}
+        </p>
+
+        <div className="w-full max-w-sm bg-white p-5 rounded-2xl shadow-sm border border-red-100 mb-6">
+            <p className="text-[11px] font-bold text-slate-500 text-center mb-4 leading-relaxed">
+                Die Reanimation wurde beendet. Du kannst jetzt in Ruhe die <b>Dokumentation vervollständigen</b>, bevor du das finale PDF-Protokoll generierst.
+            </p>
+
+            <div className="flex gap-2 w-full">
+                <button onClick={() => dispatch({ type: 'TOGGLE_HITS_MODAL', payload: true })} className="flex-1 bg-slate-50 border border-slate-200 text-slate-700 py-3 rounded-xl shadow-sm font-bold uppercase text-[10px] tracking-widest active:scale-95 flex flex-col items-center justify-center cursor-pointer hover:bg-slate-100">
+                    <i className="fa-solid fa-clipboard-list mb-1.5 text-slate-400 text-lg"></i> HITS / SAMPLER
+                </button>
+                <button onClick={() => dispatch({ type: 'TOGGLE_LOG_MODAL', payload: true })} className="flex-1 bg-slate-50 border border-slate-200 text-slate-700 py-3 rounded-xl shadow-sm font-bold uppercase text-[10px] tracking-widest active:scale-95 flex flex-col items-center justify-center cursor-pointer hover:bg-slate-100">
+                    <i className="fa-solid fa-clock-rotate-left mb-1.5 text-slate-400 text-lg"></i> LOGBUCH
+                </button>
+            </div>
+        </div>
+
+        <div className="w-full max-w-sm flex flex-col gap-3">
+            <button onClick={handleFinalize} className="w-full bg-[#E3000F] text-white py-4 rounded-xl shadow-md font-black uppercase text-xs tracking-widest active:scale-95 flex items-center justify-center cursor-pointer hover:bg-red-700">
+                <i className="fa-solid fa-flag-checkered mr-2"></i> PROTOKOLL ABSCHLIESSEN
+            </button>
+            <button onClick={handleRevoke} className="w-full bg-transparent text-slate-400 py-3 rounded-xl font-bold uppercase text-[10px] tracking-widest active:scale-95 flex items-center justify-center cursor-pointer hover:text-slate-600">
+                <i className="fa-solid fa-rotate-left mr-2"></i> Abbruch widerrufen
+            </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/PatientSetupModal.jsx">
+// --- Datei: src/components/PatientSetupModal.jsx ---
+import React, { useContext, useState } from 'react';
+import { CprContext } from '../context/CprContext.jsx';
+import { usePatientLogic } from '../hooks/usePatientLogic.js';
+import { BROSELOW_DATA, calculatePediatricVitals, getBroselowZone } from '../config/broselowData.js';
+
+// ==========================================
+// HILFS-KOMPONENTEN
+// ==========================================
+
+const VitalSliderBlock = ({ label, valueText, min, max, value, step = 1, readOnly = false, onChange }) => (
+  <div className="flex flex-col mb-3 px-3 py-2 bg-white rounded-[1.5rem] shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-slate-100">
+    <div className="text-[9px] font-black text-slate-400 uppercase tracking-widest px-1 pb-1 border-b border-dashed border-slate-100 mb-2 pointer-events-none">
+      {label}
+    </div>
+    <div className="flex items-center gap-3">
+      <input 
+        type="range" 
+        min={min} 
+        max={max} 
+        step={step} 
+        value={value} 
+        readOnly={readOnly}
+        onChange={(e) => !readOnly && onChange(e.target.value)} 
+        className={`flex-1 h-2 bg-slate-200 rounded-full accent-[#E3000F] ${readOnly ? 'pointer-events-none opacity-60' : 'cursor-pointer'}`} 
+      />
+      <div className="bg-slate-50 text-slate-600 border border-slate-200 font-bold text-[9px] uppercase tracking-wider rounded-xl w-[110px] h-9 shadow-sm shrink-0 flex items-center justify-center pointer-events-none">
+        {valueText}
+      </div>
+    </div>
+  </div>
+);
+
+// ==========================================
+// HAUPT-KOMPONENTE
+// ==========================================
+
+export default function PatientSetupModal() {
+  const { dispatch } = useContext(CprContext);
+  const { setChild } = usePatientLogic();
+  
+  // State für die synchronisierten Vitals (Startwert 4kg laut Vorgabe)
+  const [vitals, setVitals] = useState({ age: 0, kg: 4, cm: 55 });
+
+  const handleSync = (source, value) => {
+    setVitals(prev => ({ ...prev, ...calculatePediatricVitals(source, parseFloat(value)) }));
+  };
+
+  const handleStart = (withWeight) => {
+    setChild(withWeight ? vitals.kg : null);
+  };
+
+  const handleClose = () => {
+    dispatch({ type: 'TOGGLE_PATIENT_MODAL', payload: false });
+  };
+
+  const activeZone = getBroselowZone(vitals.kg);
+
+  // Farbschema exakt nach deinen Vorgaben
+  const broselowStyles = {
+    grau: { bg: '#9ca3af', text: '#ffffff' },
+    rosa: { bg: '#f472b6', text: '#ffffff' },
+    rot: { bg: '#ef4444', text: '#ffffff' },
+    lila: { bg: '#a855f7', text: '#ffffff' },
+    gelb: { bg: '#eab308', text: '#ffffff' },
+    weiss: { bg: '#ffffff', text: '#334155', extraClass: 'border border-slate-200' },
+    blau: { bg: '#3b82f6', text: '#ffffff' },
+    orange: { bg: '#f97316', text: '#ffffff' },
+    gruen: { bg: '#22c55e', text: '#ffffff' }
+  };
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/80 backdrop-blur-sm animate-in fade-in duration-200 p-4">
+      
+      {/* Modal Container */}
+      <div className="relative bg-white w-full max-w-[420px] max-h-[98vh] rounded-[2rem] border border-slate-100 shadow-2xl flex flex-col animate-in zoom-in-95 duration-300">
+        
+        {/* Schließen Button */}
+        <button 
+          onClick={handleClose} 
+          className="absolute top-3 right-3 w-8 h-8 bg-slate-100 rounded-full text-slate-500 flex items-center justify-center active:scale-90 transition-transform z-10 cursor-pointer"
+        >
+          <i className="fa-solid fa-xmark pointer-events-none"></i>
+        </button>
+
+        <div className="overflow-y-auto flex-1 p-5 pb-6 custom-scrollbar">
+          
+          {/* Überschrift */}
+          <h2 className="text-lg font-black text-slate-800 uppercase tracking-widest text-center mt-2 mb-6 pointer-events-none">
+            Pädiatrie Setup
+          </h2>
+
+          {/* Sektion 1: Broselow-Farb-Schnellwahl */}
+          <div className="mb-6">
+            <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest text-center block mb-3 pointer-events-none">
+              Maßband-Farbe Schnellwahl
+            </span>
+            <div className="grid grid-cols-3 gap-1.5">
+              {BROSELOW_DATA.map((zone) => {
+                const styleDef = broselowStyles[zone.color] || broselowStyles.weiss;
+                const isActive = activeZone?.color === zone.color;
+                
+                return (
+                  <button 
+                    key={zone.color} 
+                    onClick={() => handleSync('kg', zone.avgKg)}
+                    style={{ backgroundColor: styleDef.bg, color: styleDef.text }}
+                    className={`flex flex-col items-center justify-center py-2 rounded-xl shadow-sm transition-all duration-200 cursor-pointer
+                      ${styleDef.extraClass || ''} 
+                      ${isActive ? 'opacity-100 scale-105 border-[3px] border-slate-800' : 'opacity-40 scale-100 border-none'}`
+                    }
+                  >
+                    <span className="text-[13px] font-black tracking-wider drop-shadow-md uppercase pointer-events-none">{zone.color}</span>
+                    <span className="text-[9px] font-extrabold tracking-wide drop-shadow-md pointer-events-none">{zone.avgKg} kg • {zone.cm} cm</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Sektion 2: Synchronisierte Slider */}
+          <div className="mb-4">
+            <VitalSliderBlock 
+              label="Alter" 
+              value={vitals.age} 
+              min="0" max="12" 
+              onChange={(val) => handleSync('age', val)}
+              valueText={vitals.age === 0 ? 'Säugling' : `${vitals.age} J.`} 
+            />
+            <VitalSliderBlock 
+              label="Gewicht" 
+              value={vitals.kg} 
+              min="3" max="36" 
+              onChange={(val) => handleSync('kg', val)}
+              valueText={`${vitals.kg} kg`} 
+            />
+            <VitalSliderBlock 
+              label="Größe (Berechnet)" 
+              value={vitals.cm} 
+              min="50" max="140" 
+              readOnly 
+              valueText={`${vitals.cm} cm`} 
+            />
+          </div>
+
+          {/* Sektion 3: Zusammenfassungs-Badge */}
+          <div className="h-8 flex justify-center mb-4 pointer-events-none">
+            {activeZone && (
+              <div id="summary-badge" className="bg-slate-100 text-slate-600 border border-slate-200 text-[10px] font-black uppercase tracking-widest px-5 py-2 rounded-full shadow-sm flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: broselowStyles[activeZone.color]?.bg }}></span>
+                {activeZone.color} • {activeZone.avgKg} kg • {vitals.age === 0 ? 'Säugling' : `${vitals.age} J.`}
+              </div>
+            )}
+          </div>
+
+          {/* Sektion 4: Aktions-Buttons */}
+          <div className="flex gap-3">
+            <button 
+              onClick={() => handleStart(false)} 
+              className="flex-1 bg-slate-50 border border-slate-200 text-slate-500 rounded-2xl py-3 font-bold uppercase text-[9px] tracking-widest flex flex-col items-center justify-center active:scale-95 transition-transform hover:bg-slate-100 cursor-pointer"
+            >
+              <i className="fa-solid fa-scale-unbalanced text-slate-400 text-sm mb-1 pointer-events-none"></i>
+              <span className="pointer-events-none">Gewicht später</span>
+            </button>
+            <button 
+              onClick={() => handleStart(true)} 
+              className="flex-[1.5] bg-[#E3000F] text-white rounded-2xl py-3 font-black uppercase text-[11px] tracking-widest shadow-[0_8px_20px_rgba(227,0,15,0.25)] active:scale-95 transition-transform flex items-center justify-center gap-2 hover:bg-red-700 cursor-pointer"
+            >
+              <span className="pointer-events-none">Starten</span>
+              <i className="fa-solid fa-play text-[10px] pointer-events-none"></i>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  );
+}
+</file>
+
 <file path="src/config/medsConfig.js">
 // --- Datei: src/config/medsConfig.js ---
 
@@ -3292,12 +3108,13 @@ export const MED_DATABASE = [
 ];
 </file>
 
-<file path="src/hooks/useGlobalTimer.js">
-// --- Datei: src/hooks/useGlobalTimer.js ---
-// Dieser Hook wurde absichtlich deaktiviert. 
-// Die Einsatzzeit wird nun 100% synchron und präzise im useMasterLoop.js gesteuert.
-export function useGlobalTimer() {
-  return; 
+<file path="src/hooks/useAirwayTimer.js">
+// --- Datei: src/hooks/useAirwayTimer.js ---
+export function useAirwayTimer() {
+  // Dieser Hook ist nun obsolet!
+  // Das gesamte visuelle und akustische Feedback (inklusive requestAnimationFrame)
+  // findet jetzt für maximale 60-FPS-Performance direkt in AirwayButton.jsx statt.
+  return { isFlashingHub: false };
 }
 </file>
 
@@ -3377,42 +3194,6 @@ export const renderKpiPage = (doc, state, parsed) => {
     kv(15, "1. KOMPRESSION", parsed.firstCPR ? formatTime(parsed.firstCPR) : '--:--'); kv(60, "1. SCHOCK", parsed.firstShock ? formatTime(parsed.firstShock) : '--:--'); kv(105, "1. SUPRA", parsed.firstAdr ? formatTime(parsed.firstAdr) : '--:--'); kv(150, "1. ZUGANG", parsed.firstAccess ? formatTime(parsed.firstAccess) : '--:--');
     drawFooter(doc);
 };
-</file>
-
-<file path="package.json">
-{
-  "name": "cpr-assist",
-  "private": true,
-  "version": "1.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "jspdf": "^4.2.1",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7"
-  },
-  "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@tailwindcss/vite": "^4.3.1",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^6.0.2",
-    "autoprefixer": "^10.5.0",
-    "eslint": "^10.3.0",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.2",
-    "globals": "^17.6.0",
-    "postcss": "^8.5.14",
-    "tailwindcss": "^4.3.1",
-    "vite": "^8.0.16",
-    "vite-plugin-pwa": "^1.3.0"
-  }
-}
 </file>
 
 <file path="src/components/views/ExportModal.jsx">
@@ -3501,96 +3282,94 @@ export default function ExportModal({ onClose }) {
 }
 </file>
 
-<file path="src/components/views/ViewLogbook.jsx">
-// --- Datei: src/components/views/ViewLogbook.jsx ---
+<file path="src/components/views/ViewAirwayDoc.jsx">
+// --- Datei: src/components/views/ViewAirwayDoc.jsx ---
 import React, { useContext, useState } from 'react';
 import { CprContext } from '../../context/CprContext.jsx';
-import TabList from './TabList.jsx';
-import TabUebergabe from './TabUebergabe.jsx'; 
-import TabStatistik from './TabStatistik.jsx'; 
-import TabZeitlinie from './TabZeitlinie.jsx';
-import ExportModal from './ExportModal.jsx';
+import { CPR_CONFIG } from '../../config/cprConfig.js';
+import { getBroselowZone } from '../../config/broselowData.js';
 
-export default function ViewLogbook() {
-  const { state, dispatch } = useContext(CprContext);
-  const [activeTab, setActiveTab] = useState('liste');
-  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
+export default function ViewAirwayDoc() {
+  const { state, dispatch, logEvent } = useContext(CprContext);
+  const activeZone = state.isPediatric ? getBroselowZone(state.patientWeight || 10) : null;
+  
+  const [size, setSize] = useState('');
+  const [depth, setDepth] = useState('');
+  
+  const returnPhase = state.previousAppPhase || CPR_CONFIG.PHASES.RUNNING;
 
-  if (!state.isLogModalOpen) return null;
-
-  // Sicherheitsabfrage beim Rückgängig-Machen
-  const handleUndo = () => {
-    if (window.confirm("Letztes Ereignis wirklich aus dem Protokoll löschen?")) {
-      dispatch({ type: 'UNDO_LAST_EVENT' });
-    }
+  const handleSave = () => {
+    const finalSize = size || '?';
+    const finalDepth = depth || '?';
+    
+    dispatch({ 
+      type: 'SET_AIRWAY', 
+      payload: { established: true, type: state.airwayType, size: finalSize, depth: finalDepth } 
+    });
+    
+    dispatch({ type: 'SET_CPR_MODE', payload: 'continuous' });
+    dispatch({ type: 'SET_COMPRESSION_COUNT', payload: 0 }); 
+    
+    logEvent(CPR_CONFIG.EVENTS.AIRWAY, `${state.airwayType} etabliert (Gr. ${finalSize}, Tiefe: ${finalDepth}cm)`);
+    logEvent(CPR_CONFIG.EVENTS.PHASE_CHANGE, `Modus: continuous (Auto-Switch durch Invasiv)`);
+    
+    dispatch({ type: 'SET_PHASE', payload: returnPhase });
   };
 
   return (
-    <div className="fixed inset-0 z-[80] flex flex-col justify-end pointer-events-none bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="flex flex-col items-center justify-center w-full h-full p-6 animate-in slide-in-from-right-8 duration-200">
       
-      {/* FIX: h-[85dvh] und max-h-[85%] sorgen dafür, dass das Modal NIE unter die Android-Statusleiste rutscht */}
-      <div className="w-full h-[85dvh] max-h-[85%] bg-slate-50 shadow-[0_-15px_50px_rgba(0,0,0,0.3)] flex flex-col rounded-t-3xl overflow-hidden pointer-events-auto animate-in slide-in-from-bottom-full duration-300">
-        
-        {/* HEADER: Padding oben (pt-5) leicht erhöht als zusätzlicher Puffer */}
-        <div className="flex flex-col px-5 pt-5 pb-4 border-b border-slate-200 bg-slate-50 shrink-0 gap-4 z-20">
-          <div className="flex justify-between items-center w-full">
-            <h3 className="font-black text-slate-800 uppercase tracking-wider text-lg">Protokoll</h3>
-            
-            {/* DER EIGENTLICHE SCHLIESSEN BUTTON (jetzt garantiert sichtbar!) */}
-            <button 
-              onClick={() => dispatch({ type: 'TOGGLE_LOG_MODAL', payload: false })}
-              className="bg-slate-800 text-white px-5 py-2.5 rounded-xl text-[11px] font-black uppercase shadow-sm active:scale-95 transition-transform cursor-pointer"
-            >
-              Schließen
-            </button>
-          </div>
-          
-          <div className="flex justify-between items-center w-full">
-            <div className="flex bg-slate-200 p-1 rounded-xl">
-              {['zeitlinie', 'liste', 'übergabe', 'statistik'].map(tab => (
-                <button 
-                  key={tab}
-                  onClick={() => setActiveTab(tab)}
-                  className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase transition-all cursor-pointer ${activeTab === tab ? 'bg-white text-slate-800 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
-                >
-                  {tab}
-                </button>
-              ))}
-            </div>
-            
-            <div className="flex gap-2">
-              <button 
-                onClick={handleUndo}
-                className="bg-red-50 text-red-600 border border-red-200 px-3 py-2 rounded-xl text-[12px] active:scale-95 cursor-pointer hover:bg-red-100"
-                title="Letztes Ereignis löschen"
-              >
-                <i className="fa-solid fa-rotate-left pointer-events-none"></i>
-              </button>
-              
-              <button 
-                onClick={() => setIsExportModalOpen(true)}
-                className="bg-[#E3000F] text-white px-3 py-2 rounded-xl text-[10px] font-black uppercase flex items-center gap-2 shadow-sm active:scale-95 cursor-pointer hover:bg-red-600"
-              >
-                <i className="fa-solid fa-download pointer-events-none"></i>
-              </button>
-            </div>
-          </div>
-        </div>
+      <button 
+        onClick={() => dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.AIRWAY_MENU })} 
+        className="absolute top-4 left-4 w-8 h-8 bg-slate-50 rounded-full text-slate-400 flex items-center justify-center active:scale-95 transition-transform z-10 hover:bg-slate-100"
+      >
+        <i className="fa-solid fa-arrow-left pointer-events-none"></i>
+      </button>
 
-        {/* CONTENT AREA */}
-        <div className="flex-1 overflow-y-auto custom-scrollbar relative">
-          {activeTab === 'liste' && <TabList />}
-          {activeTab === 'übergabe' && <TabUebergabe />}
-          {activeTab === 'statistik' && <TabStatistik />}
-          {activeTab === 'zeitlinie' && <TabZeitlinie />}
-        </div>
-        
+      <h2 className="text-[12px] font-black text-slate-700 uppercase tracking-widest text-center mt-1 mb-2">
+        Doku: {state.airwayType || 'Invasiv'}
+      </h2>
+
+      {/* Subtiler, unaufdringlicher Hinweis statt blinkender Warnung */}
+      <div className="flex items-center gap-1.5 text-slate-400 mb-5">
+        <i className="fa-solid fa-circle-info text-[10px]"></i>
+        <span className="text-[8px] font-bold uppercase tracking-widest">etCO2 & Cuffdruck prüfen</span>
       </div>
 
-      {isExportModalOpen && (
-        <ExportModal onClose={() => setIsExportModalOpen(false)} />
-      )}
-      
+      <div className="w-[85%] max-w-[220px] flex flex-col gap-2.5 mb-5">
+        <div>
+          <label className="text-[8px] font-bold text-slate-400 uppercase tracking-widest ml-1 mb-0.5 block">
+            Größe (mm)
+          </label>
+          <input 
+            type="text" 
+            value={size} 
+            onChange={(e) => setSize(e.target.value)} 
+            placeholder={activeZone?.airway?.tubus || "z.B. 7.5"} 
+            className="w-full bg-slate-50 border border-slate-200 rounded-[14px] p-2.5 text-center font-black text-slate-600 text-sm placeholder:text-slate-300 placeholder:font-bold focus:outline-none focus:border-cyan-300 focus:bg-cyan-50 transition-colors" 
+          />
+        </div>
+        <div>
+          <label className="text-[8px] font-bold text-slate-400 uppercase tracking-widest ml-1 mb-0.5 block">
+            Tiefe (cm)
+          </label>
+          <input 
+            type="text" 
+            value={depth} 
+            onChange={(e) => setDepth(e.target.value)} 
+            placeholder={activeZone?.airway?.tiefe || "z.B. 21"} 
+            className="w-full bg-slate-50 border border-slate-200 rounded-[14px] p-2.5 text-center font-black text-slate-600 text-sm placeholder:text-slate-300 placeholder:font-bold focus:outline-none focus:border-cyan-300 focus:bg-cyan-50 transition-colors" 
+          />
+        </div>
+      </div>
+
+      <button 
+        onClick={handleSave} 
+        className="w-[85%] max-w-[220px] py-3 rounded-full font-black uppercase tracking-widest text-[11px] bg-emerald-500 text-white shadow-sm hover:bg-emerald-400 active:scale-95 transition-all flex items-center justify-center gap-2"
+      >
+        <i className="fa-solid fa-check pointer-events-none"></i> 
+        <span className="pointer-events-none">Speichern</span>
+      </button>
     </div>
   );
 }
@@ -3703,393 +3482,248 @@ export default function ViewAirwayMenu() {
 }
 </file>
 
-<file path="src/hooks/useAirwayTimer.js">
-// --- Datei: src/hooks/useAirwayTimer.js ---
-export function useAirwayTimer() {
-  // Dieser Hook ist nun obsolet!
-  // Das gesamte visuelle und akustische Feedback (inklusive requestAnimationFrame)
-  // findet jetzt für maximale 60-FPS-Performance direkt in AirwayButton.jsx statt.
-  return { isFlashingHub: false };
-}
-</file>
-
-<file path="src/hooks/useMasterLoop.js">
-// --- Datei: src/hooks/useMasterLoop.js ---
-import { useEffect, useContext, useRef, useCallback } from 'react';
-import { CprContext } from '../context/CprContext.jsx';
-import { CPR_CONFIG } from '../config/cprConfig.js';
-
-export function useMasterLoop() {
-  const { state, dispatch, logEvent } = useContext(CprContext);
-  
-  const stateRef = useRef(state);
-  stateRef.current = state; 
-
-  const toggleCpr = useCallback(() => {
-    if (!window.CPR_AudioCtx) {
-        window.CPR_AudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (window.CPR_AudioCtx.state === 'suspended') window.CPR_AudioCtx.resume();
-
-    const isComp = !stateRef.current.isCompressing;
-    dispatch({ type: 'TOGGLE_COMPRESSION', payload: isComp });
-    dispatch({ type: 'SET_COMPRESSION_COUNT', payload: 0 }); 
-    logEvent(CPR_CONFIG.EVENTS.PAUSE, isComp ? "Kompression FORTGESETZT" : "Kompression PAUSE");
-  }, [dispatch, logEvent]);
-
-  const setAirway = useCallback((airwayType) => {
-    dispatch({ type: 'SET_AIRWAY', payload: !!airwayType });
-    dispatch({ type: 'SET_AIRWAY_TYPE', payload: airwayType });
-    logEvent(CPR_CONFIG.EVENTS.AIRWAY, airwayType ? `Atemweg gesichert: ${airwayType}` : "Atemweg entfernt");
-
-    if (airwayType === 'Beutel-Maske') {
-      const mode = stateRef.current.isPediatric ? '15:2' : '30:2';
-      dispatch({ type: 'SET_CPR_MODE', payload: mode });
-      logEvent(CPR_CONFIG.EVENTS.PHASE_CHANGE, `Modus: ${mode} (Beutel-Maske)`);
-    } else if (airwayType === 'Invasiv') {
-      dispatch({ type: 'SET_CPR_MODE', payload: 'continuous' });
-      logEvent(CPR_CONFIG.EVENTS.PHASE_CHANGE, `Modus: KONT (Invasiv)`);
-    }
-  }, [dispatch, logEvent]);
-
-  const playVentSound = useCallback(() => {
-    if (stateRef.current.isMuted || !window.CPR_AudioCtx) return;
-    
-    const ctx = window.CPR_AudioCtx;
-    const bufferSize = ctx.sampleRate * 1.0;
-    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
-
-    const source = ctx.createBufferSource();
-    source.buffer = buffer;
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.frequency.value = 400;
-    filter.Q.value = 0.8;
-
-    const gain = ctx.createGain();
-    gain.gain.setValueAtTime(0, ctx.currentTime);
-    gain.gain.linearRampToValueAtTime(0.6, ctx.currentTime + 0.1);
-    gain.gain.setValueAtTime(0.6, ctx.currentTime + 0.7);
-    gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.0);
-
-    source.connect(filter);
-    filter.connect(gain);
-    gain.connect(ctx.destination);
-    source.start();
-    source.stop(ctx.currentTime + 1.0);
-  }, []);
-
-  const triggerVentilationPhase = useCallback(() => {
-    dispatch({ type: 'SET_VENTILATION_PHASE', payload: true });
-    dispatch({ type: 'TOGGLE_COMPRESSION', payload: false });
-    dispatch({ type: 'SET_COMPRESSION_COUNT', payload: 0 });
-
-    playVentSound();
-    setTimeout(() => {
-      playVentSound();
-      setTimeout(() => {
-        const validPhases = [CPR_CONFIG.PHASES.RUNNING, CPR_CONFIG.PHASES.OB_ANALYZE, CPR_CONFIG.PHASES.DECISION, CPR_CONFIG.PHASES.JOULE, CPR_CONFIG.PHASES.WAITING_CPR_RESUME];
-        if (validPhases.includes(stateRef.current.appPhase)) {
-           dispatch({ type: 'SET_VENTILATION_PHASE', payload: false });
-           dispatch({ type: 'TOGGLE_COMPRESSION', payload: true });
-        }
-      }, 1500);
-    }, 1500);
-  }, [dispatch, playVentSound]);
-
-  // ==============================================
-  // DER KORRIGIERTE MASTER-TIMER
-  // ==============================================
-  useEffect(() => {
-    let lastTick = Date.now();
-    const masterTimer = setInterval(() => {
-      if (stateRef.current.appPhase === CPR_CONFIG.PHASES.ONBOARDING) {
-        lastTick = Date.now();
-        return;
-      }
-      
-      const now = Date.now();
-      if (now - lastTick >= 1000) {
-        lastTick += 1000;
-        
-        const phase = stateRef.current.appPhase;
-        
-        // 1. Absolute Einsatzzeit (Läuft immer)
-        dispatch({ type: 'TICK_MISSION' });
-
-        // 2. Adrenalin-Timer (Läuft, falls aktiv)
-        if (stateRef.current.adrSeconds > 0) {
-          dispatch({ type: 'TICK_ADR' });
-        }
-
-        // 3. ROSC Stabilisierungs-Timer (Läuft NUR im ROSC)
-        if (phase === CPR_CONFIG.PHASES.ROSC) {
-          dispatch({ type: 'TICK_ROSC' });
-        }
-
-        // 4. CPR Qualitäts-Messung & Pausen (Läuft NICHT in End-States)
-        const isResuscitating = ![
-          CPR_CONFIG.PHASES.ONBOARDING, 
-          CPR_CONFIG.PHASES.OB_INITIAL_BREATHS, 
-          CPR_CONFIG.PHASES.ROSC, 
-          CPR_CONFIG.PHASES.TERMINATION, 
-          CPR_CONFIG.PHASES.DEBRIEFING
-        ].includes(phase);
-
-        if (isResuscitating) {
-          dispatch({ type: 'TICK_CCF_ARREST' });
-          if (stateRef.current.isCompressing) {
-             dispatch({ type: 'TICK_CCF_COMPRESSING' });
-          } else if (!stateRef.current.isVentilationPhase) {
-             dispatch({ type: 'TICK_PAUSE' });
-          }
-        }
-
-        // 5. Rhythmusanalyse 120s Loop (Läuft nur im Haupt-Dashboard)
-        if (phase === CPR_CONFIG.PHASES.RUNNING) {
-          dispatch({ type: 'TICK_CYCLE' });
-        }
-      }
-    }, 100);
-    return () => clearInterval(masterTimer);
-  }, [dispatch]);
-
-  // ==============================================
-  // METRONOM SCHEDULER
-  // ==============================================
-  useEffect(() => {
-    if (!state.isCompressing) return;
-
-    if (!window.CPR_AudioCtx) {
-        window.CPR_AudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (window.CPR_AudioCtx.state === 'suspended') window.CPR_AudioCtx.resume();
-
-    const ctx = window.CPR_AudioCtx;
-    let nextNoteTime = ctx.currentTime + 0.05;
-    let timerID;
-
-    const scheduler = () => {
-        while (nextNoteTime < ctx.currentTime + 0.1) {
-            
-            if (!stateRef.current.isMuted) {
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(800, nextNoteTime);
-                gain.gain.setValueAtTime(0, nextNoteTime);
-                gain.gain.linearRampToValueAtTime(1.0, nextNoteTime + 0.01);
-                gain.gain.exponentialRampToValueAtTime(0.001, nextNoteTime + 0.05);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start(nextNoteTime);
-                osc.stop(nextNoteTime + 0.05);
-            }
-
-            const timeUntilNote = Math.max(0, (nextNoteTime - ctx.currentTime) * 1000);
-            setTimeout(() => {
-                const currentCount = stateRef.current.compressionCount;
-                if (stateRef.current.cprMode === 'continuous') {
-                    dispatch({ type: 'SET_COMPRESSION_COUNT', payload: currentCount === 99 ? 1 : currentCount + 1 });
-                } else {
-                    const limit = stateRef.current.isPediatric ? 15 : 30;
-                    const nextCount = currentCount + 1;
-                    dispatch({ type: 'SET_COMPRESSION_COUNT', payload: nextCount });
-
-                    if (nextCount >= limit) {
-                        setTimeout(() => triggerVentilationPhase(), 200);
-                    }
-                }
-            }, timeUntilNote);
-
-            const secondsPerBeat = 60.0 / (stateRef.current.bpm || 110);
-            nextNoteTime += secondsPerBeat;
-        }
-        
-        timerID = setTimeout(scheduler, 25);
-    };
-
-    scheduler();
-    return () => clearTimeout(timerID);
-    
-  }, [state.isCompressing, triggerVentilationPhase, dispatch]);
-
-  return { toggleCpr, setAirway };
-}
-</file>
-
-<file path="src/components/dashboard/AmiodaronButton.jsx">
-// --- Datei: src/components/dashboard/AmiodaronButton.jsx ---
-import React, { useContext } from 'react';
+<file path="src/components/views/ViewLogbook.jsx">
+// --- Datei: src/components/views/ViewLogbook.jsx ---
+import React, { useContext, useState } from 'react';
 import { CprContext } from '../../context/CprContext.jsx';
-import { CPR_CONFIG } from '../../config/cprConfig.js';
+import TabList from './TabList.jsx';
+import TabUebergabe from './TabUebergabe.jsx'; 
+import TabStatistik from './TabStatistik.jsx'; 
+import TabZeitlinie from './TabZeitlinie.jsx';
+import ExportModal from './ExportModal.jsx';
 
-export default function AmiodaronButton() {
-  const { state, dispatch, logEvent } = useContext(CprContext);
+export default function ViewLogbook() {
+  const { state, dispatch } = useContext(CprContext);
+  const [activeTab, setActiveTab] = useState('liste');
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
 
-  const handleUndo = (e) => {
-    e.stopPropagation();
-    if (window.confirm("Letztes Ereignis (Amiodaron) aus Protokoll löschen?")) {
-      dispatch({ type: 'UNDO_AMIODARON' });
+  if (!state.isLogModalOpen) return null;
+
+  // Sicherheitsabfrage beim Rückgängig-Machen
+  const handleUndo = () => {
+    if (window.confirm("Letztes Ereignis wirklich aus dem Protokoll löschen?")) {
+      dispatch({ type: 'UNDO_LAST_EVENT' });
     }
   };
-
-  if (state.amioCount >= 2) {
-    return (
-      <div className="relative pointer-events-auto w-[86px] h-[86px]">
-        <button 
-          onClick={() => dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.MEDS_MENU })} 
-          className="w-full h-full rounded-full shadow-sm border-[3px] flex flex-col items-center justify-center gap-1 hover:bg-slate-50 active:scale-95 transition-all cursor-pointer bg-white text-indigo-600 border-indigo-400"
-        >
-          <i className="fa-solid fa-suitcase-medical text-[24px] mb-0.5 pointer-events-none"></i>
-          <span className="text-[9px] font-black uppercase tracking-wider leading-none text-center px-1 pointer-events-none">
-            Weitere Meds
-          </span>
-        </button>
-
-        <button 
-          onClick={handleUndo} 
-          className="absolute -top-1 -left-1 bg-slate-100 text-slate-500 w-7 h-7 flex items-center justify-center rounded-full shadow-sm border-2 border-white z-40 active:scale-90 hover:bg-slate-200 cursor-pointer"
-        >
-          <i className="fa-solid fa-rotate-left text-[10px] pointer-events-none"></i>
-        </button>
-      </div>
-    );
-  }
-
-  // KRITISCHER FIX: Sicherer Fallback für Kinder ohne Gewicht
-  const dose = state.isPediatric
-    ? (state.patientWeight ? `${Math.round(state.patientWeight * 5)} mg` : '?? mg (Gewicht!)')
-    : (state.amioCount === 0 ? '300 mg' : '150 mg');
-
-  const handleClick = () => {
-    logEvent(CPR_CONFIG.EVENTS.DRUG, `Amiodaron ${dose} gegeben`);
-    dispatch({ type: 'GIVE_AMIODARON' });
-  };
-
-  const hasWeightWarning = dose.includes('??');
 
   return (
-    <div className="relative pointer-events-auto w-[86px] h-[86px]">
-      <button
-        onClick={handleClick}
-        className={`w-full h-full rounded-full shadow-sm border-[3px] flex flex-col items-center justify-center gap-1 active:scale-95 transition-all cursor-pointer hover:bg-slate-50 ${hasWeightWarning ? 'bg-red-50 border-red-400 text-red-500' : 'bg-white border-purple-400 text-purple-600'}`}
-      >
-        <i className="fa-solid fa-syringe text-[24px] mb-0.5 pointer-events-none"></i>
-        <span className="text-[9px] font-black uppercase tracking-wider leading-none text-center px-1 pointer-events-none">
-          Amio. {hasWeightWarning ? '?? mg' : dose}
-        </span>
-      </button>
-
-      {state.amioCount > 0 && (
-        <button 
-          onClick={handleUndo} 
-          className="absolute -top-1 -left-1 bg-slate-100 text-slate-500 w-7 h-7 flex items-center justify-center rounded-full shadow-sm border-2 border-white z-40 active:scale-90 hover:bg-slate-200 cursor-pointer"
-        >
-          <i className="fa-solid fa-rotate-left text-[10px] pointer-events-none"></i>
-        </button>
-      )}
-
-      {state.amioCount > 0 && (
-        <div className="absolute -top-2 -right-2 bg-[#E3000F] text-white text-[12px] font-black px-2 min-w-[26px] h-7 flex items-center justify-center rounded-full shadow-md border-2 border-white z-40 pointer-events-none">
-          {state.amioCount}
+    <div className="fixed inset-0 z-[80] flex flex-col justify-end pointer-events-none bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-200">
+      
+      {/* FIX: h-[85dvh] und max-h-[85%] sorgen dafür, dass das Modal NIE unter die Android-Statusleiste rutscht */}
+      <div className="w-full h-[85dvh] max-h-[85%] bg-slate-50 shadow-[0_-15px_50px_rgba(0,0,0,0.3)] flex flex-col rounded-t-3xl overflow-hidden pointer-events-auto animate-in slide-in-from-bottom-full duration-300">
+        
+        {/* HEADER: Padding oben (pt-5) leicht erhöht als zusätzlicher Puffer */}
+        <div className="flex flex-col px-5 pt-5 pb-4 border-b border-slate-200 bg-slate-50 shrink-0 gap-4 z-20">
+          <div className="flex justify-between items-center w-full">
+            <h3 className="font-black text-slate-800 uppercase tracking-wider text-lg">Protokoll</h3>
+            
+            {/* DER EIGENTLICHE SCHLIESSEN BUTTON (jetzt garantiert sichtbar!) */}
+            <button 
+              onClick={() => dispatch({ type: 'TOGGLE_LOG_MODAL', payload: false })}
+              className="bg-slate-800 text-white px-5 py-2.5 rounded-xl text-[11px] font-black uppercase shadow-sm active:scale-95 transition-transform cursor-pointer"
+            >
+              Schließen
+            </button>
+          </div>
+          
+          <div className="flex justify-between items-center w-full">
+            <div className="flex bg-slate-200 p-1 rounded-xl">
+              {['zeitlinie', 'liste', 'übergabe', 'statistik'].map(tab => (
+                <button 
+                  key={tab}
+                  onClick={() => setActiveTab(tab)}
+                  className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase transition-all cursor-pointer ${activeTab === tab ? 'bg-white text-slate-800 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+            
+            <div className="flex gap-2">
+              <button 
+                onClick={handleUndo}
+                className="bg-red-50 text-red-600 border border-red-200 px-3 py-2 rounded-xl text-[12px] active:scale-95 cursor-pointer hover:bg-red-100"
+                title="Letztes Ereignis löschen"
+              >
+                <i className="fa-solid fa-rotate-left pointer-events-none"></i>
+              </button>
+              
+              <button 
+                onClick={() => setIsExportModalOpen(true)}
+                className="bg-[#E3000F] text-white px-3 py-2 rounded-xl text-[10px] font-black uppercase flex items-center gap-2 shadow-sm active:scale-95 cursor-pointer hover:bg-red-600"
+              >
+                <i className="fa-solid fa-download pointer-events-none"></i>
+              </button>
+            </div>
+          </div>
         </div>
+
+        {/* CONTENT AREA */}
+        <div className="flex-1 overflow-y-auto custom-scrollbar relative">
+          {activeTab === 'liste' && <TabList />}
+          {activeTab === 'übergabe' && <TabUebergabe />}
+          {activeTab === 'statistik' && <TabStatistik />}
+          {activeTab === 'zeitlinie' && <TabZeitlinie />}
+        </div>
+        
+      </div>
+
+      {isExportModalOpen && (
+        <ExportModal onClose={() => setIsExportModalOpen(false)} />
       )}
+      
     </div>
   );
 }
 </file>
 
-<file path="src/components/views/ViewAirwayDoc.jsx">
-// --- Datei: src/components/views/ViewAirwayDoc.jsx ---
-import React, { useContext, useState } from 'react';
+<file path="package.json">
+{
+  "name": "cpr-assist",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "jspdf": "^4.2.1",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.1",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.2",
+    "autoprefixer": "^10.5.0",
+    "eslint": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "postcss": "^8.5.14",
+    "tailwindcss": "^4.3.1",
+    "vite": "^8.0.16",
+    "vite-plugin-pwa": "^1.3.0"
+  }
+}
+</file>
+
+<file path="src/components/dashboard/AdrenalinButton.jsx">
+// --- Datei: src/components/dashboard/AdrenalinButton.jsx ---
+import React, { useContext, useEffect, useRef } from 'react';
 import { CprContext } from '../../context/CprContext.jsx';
 import { CPR_CONFIG } from '../../config/cprConfig.js';
-import { getBroselowZone } from '../../config/broselowData.js';
 
-export default function ViewAirwayDoc() {
+const playAdrAlarm = (isMuted) => {
+  if (isMuted || !window.CPR_AudioCtx) return;
+  try {
+    const ctx = window.CPR_AudioCtx;
+    if(ctx.state === 'suspended') ctx.resume();
+    
+    const playBeep = (startTime) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(880, startTime);
+        gain.gain.setValueAtTime(0, startTime);
+        gain.gain.linearRampToValueAtTime(0.3, startTime + 0.05);
+        gain.gain.setValueAtTime(0.3, startTime + 0.2);
+        gain.gain.linearRampToValueAtTime(0, startTime + 0.3);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + 0.35);
+    };
+
+    playBeep(ctx.currentTime);
+    playBeep(ctx.currentTime + 0.4);
+  } catch (e) {
+    console.warn("Audio Context failed:", e);
+  }
+};
+
+export default function AdrenalinButton() {
   const { state, dispatch, logEvent } = useContext(CprContext);
-  const activeZone = state.isPediatric ? getBroselowZone(state.patientWeight || 10) : null;
-  
-  const [size, setSize] = useState('');
-  const [depth, setDepth] = useState('');
-  
-  const returnPhase = state.previousAppPhase || CPR_CONFIG.PHASES.RUNNING;
 
-  const handleSave = () => {
-    const finalSize = size || '?';
-    const finalDepth = depth || '?';
-    
-    dispatch({ 
-      type: 'SET_AIRWAY', 
-      payload: { established: true, type: state.airwayType, size: finalSize, depth: finalDepth } 
-    });
-    
-    dispatch({ type: 'SET_CPR_MODE', payload: 'continuous' });
-    dispatch({ type: 'SET_COMPRESSION_COUNT', payload: 0 }); 
-    
-    logEvent(CPR_CONFIG.EVENTS.AIRWAY, `${state.airwayType} etabliert (Gr. ${finalSize}, Tiefe: ${finalDepth}cm)`);
-    logEvent(CPR_CONFIG.EVENTS.PHASE_CHANGE, `Modus: continuous (Auto-Switch durch Invasiv)`);
-    
-    dispatch({ type: 'SET_PHASE', payload: returnPhase });
+  const dose = state.isPediatric 
+    ? (state.patientWeight ? `${Math.round(state.patientWeight * 10)} µg` : '?? µg (Gewicht!)')
+    : '1 mg';
+
+  const isActive = state.adrSeconds > 0;
+  const remaining = isActive ? 240 - state.adrSeconds : 0;
+  const isWarning = isActive && remaining <= 30;
+
+  const prevAdrRef = useRef(state.adrSeconds);
+  useEffect(() => {
+    if (prevAdrRef.current >= 239 && state.adrSeconds === 0) {
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 200]);
+      playAdrAlarm(state.isMuted);
+    }
+    prevAdrRef.current = state.adrSeconds;
+  }, [state.adrSeconds, state.isMuted]);
+
+  // FIX: Klick-Sperre (if (isActive) return;) wurde entfernt!
+  // Der Button kann jetzt jederzeit gedrückt werden, loggt die Gabe und startet den Timer neu.
+  const handleClick = () => {
+    logEvent(CPR_CONFIG.EVENTS.DRUG, `Adrenalin ${dose} gegeben`);
+    dispatch({ type: 'GIVE_ADRENALIN' });
   };
 
+  const formatTime = (secs) => {
+    const m = Math.floor(secs / 60).toString().padStart(2, '0');
+    const s = (secs % 60).toString().padStart(2, '0');
+    return `${m}:${s}`;
+  };
+
+  const strokeWidth = 4;
+  const radius = 38 - strokeWidth / 2; // = 36
+  const circumference = 2 * Math.PI * radius;
+  const progress = isActive ? state.adrSeconds / 240 : 0;
+  const strokeDasharray = `${circumference * progress} ${circumference}`;
+
+  const hasWeightWarning = dose.includes('??');
+
   return (
-    <div className="flex flex-col items-center justify-center w-full h-full p-6 animate-in slide-in-from-right-8 duration-200">
-      
-      <button 
-        onClick={() => dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.AIRWAY_MENU })} 
-        className="absolute top-4 left-4 w-8 h-8 bg-slate-50 rounded-full text-slate-400 flex items-center justify-center active:scale-95 transition-transform z-10 hover:bg-slate-100"
+    <div className="relative pointer-events-auto w-[76px] h-[76px]">
+      <button
+        onClick={handleClick}
+        className={`w-full h-full rounded-full shadow-sm border-[3px] flex flex-col items-center justify-center gap-1 active:scale-95 transition-all overflow-hidden relative cursor-pointer ${isActive ? 'bg-white border-slate-100' : 'bg-white border-emerald-400 hover:bg-slate-50'}`}
       >
-        <i className="fa-solid fa-arrow-left pointer-events-none"></i>
+        {isActive && (
+          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 76 76">
+            <circle cx="38" cy="38" r={radius} fill="none" stroke="#f1f5f9" strokeWidth={strokeWidth} transform="rotate(-90 38 38)" />
+            <circle
+              cx="38" cy="38" r={radius} fill="none" stroke="#E3000F" strokeWidth={strokeWidth}
+              strokeDasharray={strokeDasharray} strokeLinecap="round" transform="rotate(-90 38 38)"
+              className="transition-all duration-1000 ease-linear"
+            />
+          </svg>
+        )}
+
+        <div className={`absolute inset-0 flex flex-col items-center justify-center w-full h-full transition-opacity duration-200 pointer-events-none ${isActive ? 'opacity-0' : 'opacity-100'}`}>
+          <i className={`fa-solid fa-syringe text-[22px] mb-0.5 ${hasWeightWarning ? 'text-red-500' : 'text-emerald-600'}`}></i>
+          <span className={`text-[8px] font-black uppercase tracking-wider leading-none text-center px-1 ${hasWeightWarning ? 'text-red-500' : 'text-emerald-600'}`}>
+            {hasWeightWarning ? '?? µg' : dose}
+          </span>
+        </div>
+
+        {isActive && (
+          <div className={`absolute inset-0 flex items-center justify-center w-full h-full z-30 rounded-full bg-white/60 backdrop-blur-[1px] text-[16px] font-black tracking-tighter pointer-events-none ${isWarning ? 'text-[#E3000F] animate-pulse' : 'text-slate-700'}`}>
+            {formatTime(remaining)}
+          </div>
+        )}
       </button>
 
-      <h2 className="text-[12px] font-black text-slate-700 uppercase tracking-widest text-center mt-1 mb-2">
-        Doku: {state.airwayType || 'Invasiv'}
-      </h2>
-
-      {/* Subtiler, unaufdringlicher Hinweis statt blinkender Warnung */}
-      <div className="flex items-center gap-1.5 text-slate-400 mb-5">
-        <i className="fa-solid fa-circle-info text-[10px]"></i>
-        <span className="text-[8px] font-bold uppercase tracking-widest">etCO2 & Cuffdruck prüfen</span>
-      </div>
-
-      <div className="w-[85%] max-w-[220px] flex flex-col gap-2.5 mb-5">
-        <div>
-          <label className="text-[8px] font-bold text-slate-400 uppercase tracking-widest ml-1 mb-0.5 block">
-            Größe (mm)
-          </label>
-          <input 
-            type="text" 
-            value={size} 
-            onChange={(e) => setSize(e.target.value)} 
-            placeholder={activeZone?.airway?.tubus || "z.B. 7.5"} 
-            className="w-full bg-slate-50 border border-slate-200 rounded-[14px] p-2.5 text-center font-black text-slate-600 text-sm placeholder:text-slate-300 placeholder:font-bold focus:outline-none focus:border-cyan-300 focus:bg-cyan-50 transition-colors" 
-          />
+      {state.adrCount > 0 && (
+        <div className="absolute -top-2 -right-2 bg-[#E3000F] text-white text-[12px] font-black px-2 min-w-[26px] h-7 flex items-center justify-center rounded-full shadow-md border-2 border-white z-40 pointer-events-none">
+          {state.adrCount}
         </div>
-        <div>
-          <label className="text-[8px] font-bold text-slate-400 uppercase tracking-widest ml-1 mb-0.5 block">
-            Tiefe (cm)
-          </label>
-          <input 
-            type="text" 
-            value={depth} 
-            onChange={(e) => setDepth(e.target.value)} 
-            placeholder={activeZone?.airway?.tiefe || "z.B. 21"} 
-            className="w-full bg-slate-50 border border-slate-200 rounded-[14px] p-2.5 text-center font-black text-slate-600 text-sm placeholder:text-slate-300 placeholder:font-bold focus:outline-none focus:border-cyan-300 focus:bg-cyan-50 transition-colors" 
-          />
-        </div>
-      </div>
-
-      <button 
-        onClick={handleSave} 
-        className="w-[85%] max-w-[220px] py-3 rounded-full font-black uppercase tracking-widest text-[11px] bg-emerald-500 text-white shadow-sm hover:bg-emerald-400 active:scale-95 transition-all flex items-center justify-center gap-2"
-      >
-        <i className="fa-solid fa-check pointer-events-none"></i> 
-        <span className="pointer-events-none">Speichern</span>
-      </button>
+      )}
     </div>
   );
 }
@@ -4202,6 +3836,223 @@ export function useCenterEngine() {
 }
 </file>
 
+<file path="src/hooks/useMasterLoop.js">
+// --- Datei: src/hooks/useMasterLoop.js ---
+import { useEffect, useContext, useRef, useCallback } from 'react';
+import { CprContext } from '../context/CprContext.jsx';
+import { CPR_CONFIG } from '../config/cprConfig.js';
+
+export function useMasterLoop() {
+  const { state, dispatch, logEvent } = useContext(CprContext);
+  
+  const stateRef = useRef(state);
+  stateRef.current = state; 
+
+  const toggleCpr = useCallback(() => {
+    if (!window.CPR_AudioCtx) {
+        window.CPR_AudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (window.CPR_AudioCtx.state === 'suspended') window.CPR_AudioCtx.resume();
+
+    const isComp = !stateRef.current.isCompressing;
+    dispatch({ type: 'TOGGLE_COMPRESSION', payload: isComp });
+    dispatch({ type: 'SET_COMPRESSION_COUNT', payload: 0 }); 
+    logEvent(CPR_CONFIG.EVENTS.PAUSE, isComp ? "Kompression FORTGESETZT" : "Kompression PAUSE");
+  }, [dispatch, logEvent]);
+
+  const setAirway = useCallback((airwayType) => {
+    dispatch({ type: 'SET_AIRWAY', payload: !!airwayType });
+    dispatch({ type: 'SET_AIRWAY_TYPE', payload: airwayType });
+    logEvent(CPR_CONFIG.EVENTS.AIRWAY, airwayType ? `Atemweg gesichert: ${airwayType}` : "Atemweg entfernt");
+
+    if (airwayType === 'Beutel-Maske') {
+      const mode = stateRef.current.isPediatric ? '15:2' : '30:2';
+      dispatch({ type: 'SET_CPR_MODE', payload: mode });
+      logEvent(CPR_CONFIG.EVENTS.PHASE_CHANGE, `Modus: ${mode} (Beutel-Maske)`);
+    } else if (airwayType === 'Invasiv') {
+      dispatch({ type: 'SET_CPR_MODE', payload: 'continuous' });
+      logEvent(CPR_CONFIG.EVENTS.PHASE_CHANGE, `Modus: KONT (Invasiv)`);
+    }
+  }, [dispatch, logEvent]);
+
+  const playVentSound = useCallback(() => {
+    if (stateRef.current.isMuted || !window.CPR_AudioCtx) return;
+    
+    const ctx = window.CPR_AudioCtx;
+    const bufferSize = ctx.sampleRate * 1.0;
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = 400;
+    filter.Q.value = 0.8;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.6, ctx.currentTime + 0.1);
+    gain.gain.setValueAtTime(0.6, ctx.currentTime + 0.7);
+    gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.0);
+
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    source.start();
+    source.stop(ctx.currentTime + 1.0);
+  }, []);
+
+  const triggerVentilationPhase = useCallback(() => {
+    dispatch({ type: 'SET_VENTILATION_PHASE', payload: true });
+    dispatch({ type: 'TOGGLE_COMPRESSION', payload: false });
+    dispatch({ type: 'SET_COMPRESSION_COUNT', payload: 0 });
+
+    playVentSound();
+    setTimeout(() => {
+      playVentSound();
+      setTimeout(() => {
+        // FIX 1: IMMER die Beatmungsphase (blaues UI) beenden, egal wo der User ist!
+        dispatch({ type: 'SET_VENTILATION_PHASE', payload: false });
+
+        // FIX 2: Das Metronom NUR DANN automatisch fortsetzen, wenn wir im echten 
+        // CPR-Betrieb sind (Dashboard oder Dokumentations-Overlays).
+        // Während Analyse (DECISION) oder Schockabgabe (JOULE) darf es NICHT starten!
+        const activePhases = [
+          CPR_CONFIG.PHASES.RUNNING, 
+          CPR_CONFIG.PHASES.ZUGANG, 
+          CPR_CONFIG.PHASES.AIRWAY_MENU, 
+          CPR_CONFIG.PHASES.AIRWAY_DOC, 
+          CPR_CONFIG.PHASES.MEDS_MENU
+        ];
+        
+        if (activePhases.includes(stateRef.current.appPhase)) {
+           dispatch({ type: 'TOGGLE_COMPRESSION', payload: true });
+        }
+      }, 1500);
+    }, 1500);
+  }, [dispatch, playVentSound]);
+
+  // ==============================================
+  // DER MASTER-TIMER
+  // ==============================================
+  useEffect(() => {
+    let lastTick = Date.now();
+    const masterTimer = setInterval(() => {
+      if (stateRef.current.appPhase === CPR_CONFIG.PHASES.ONBOARDING) {
+        lastTick = Date.now();
+        return;
+      }
+      
+      const now = Date.now();
+      if (now - lastTick >= 1000) {
+        lastTick += 1000;
+        
+        const phase = stateRef.current.appPhase;
+        
+        const isEnded = [CPR_CONFIG.PHASES.TERMINATION, CPR_CONFIG.PHASES.DEBRIEFING].includes(phase);
+        if (!isEnded) {
+          dispatch({ type: 'TICK_MISSION' });
+        }
+
+        if (stateRef.current.adrSeconds > 0) {
+          dispatch({ type: 'TICK_ADR' });
+        }
+
+        if (phase === CPR_CONFIG.PHASES.ROSC) {
+          dispatch({ type: 'TICK_ROSC' });
+        }
+
+        const isResuscitating = ![
+          CPR_CONFIG.PHASES.ONBOARDING, 
+          CPR_CONFIG.PHASES.OB_INITIAL_BREATHS, 
+          CPR_CONFIG.PHASES.ROSC, 
+          CPR_CONFIG.PHASES.TERMINATION, 
+          CPR_CONFIG.PHASES.DEBRIEFING
+        ].includes(phase);
+
+        if (isResuscitating) {
+          dispatch({ type: 'TICK_CCF_ARREST' });
+          if (stateRef.current.isCompressing) {
+             dispatch({ type: 'TICK_CCF_COMPRESSING' });
+          } else if (!stateRef.current.isVentilationPhase) {
+             dispatch({ type: 'TICK_PAUSE' });
+          }
+        }
+
+        if (phase === CPR_CONFIG.PHASES.RUNNING) {
+          dispatch({ type: 'TICK_CYCLE' });
+        }
+      }
+    }, 100);
+    return () => clearInterval(masterTimer);
+  }, [dispatch]);
+
+  // ==============================================
+  // METRONOM SCHEDULER
+  // ==============================================
+  useEffect(() => {
+    if (!state.isCompressing) return;
+
+    if (!window.CPR_AudioCtx) {
+        window.CPR_AudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (window.CPR_AudioCtx.state === 'suspended') window.CPR_AudioCtx.resume();
+
+    const ctx = window.CPR_AudioCtx;
+    let nextNoteTime = ctx.currentTime + 0.05;
+    let timerID;
+
+    const scheduler = () => {
+        while (nextNoteTime < ctx.currentTime + 0.1) {
+            
+            if (!stateRef.current.isMuted) {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(800, nextNoteTime);
+                gain.gain.setValueAtTime(0, nextNoteTime);
+                gain.gain.linearRampToValueAtTime(1.0, nextNoteTime + 0.01);
+                gain.gain.exponentialRampToValueAtTime(0.001, nextNoteTime + 0.05);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(nextNoteTime);
+                osc.stop(nextNoteTime + 0.05);
+            }
+
+            const timeUntilNote = Math.max(0, (nextNoteTime - ctx.currentTime) * 1000);
+            setTimeout(() => {
+                const currentCount = stateRef.current.compressionCount;
+                if (stateRef.current.cprMode === 'continuous') {
+                    dispatch({ type: 'SET_COMPRESSION_COUNT', payload: currentCount === 99 ? 1 : currentCount + 1 });
+                } else {
+                    const limit = stateRef.current.isPediatric ? 15 : 30;
+                    const nextCount = currentCount + 1;
+                    dispatch({ type: 'SET_COMPRESSION_COUNT', payload: nextCount });
+
+                    if (nextCount >= limit) {
+                        setTimeout(() => triggerVentilationPhase(), 200);
+                    }
+                }
+            }, timeUntilNote);
+
+            const secondsPerBeat = 60.0 / (stateRef.current.bpm || 110);
+            nextNoteTime += secondsPerBeat;
+        }
+        
+        timerID = setTimeout(scheduler, 25);
+    };
+
+    scheduler();
+    return () => clearTimeout(timerID);
+    
+  }, [state.isCompressing, triggerVentilationPhase, dispatch]);
+
+  return { toggleCpr, setAirway };
+}
+</file>
+
 <file path="src/utils/pdfExport.js">
 // --- Datei: src/utils/pdfExport.js ---
 import { jsPDF } from 'jspdf';
@@ -4267,6 +4118,87 @@ export const generatePDFExport = (state, type) => {
 };
 </file>
 
+<file path="src/components/dashboard/AmiodaronButton.jsx">
+// --- Datei: src/components/dashboard/AmiodaronButton.jsx ---
+import React, { useContext } from 'react';
+import { CprContext } from '../../context/CprContext.jsx';
+import { CPR_CONFIG } from '../../config/cprConfig.js';
+
+export default function AmiodaronButton() {
+  const { state, dispatch, logEvent } = useContext(CprContext);
+
+  const handleUndo = (e) => {
+    e.stopPropagation();
+    if (window.confirm("Letztes Ereignis (Amiodaron) aus Protokoll löschen?")) {
+      dispatch({ type: 'UNDO_AMIODARON' });
+    }
+  };
+
+  if (state.amioCount >= 2) {
+    return (
+      <div className="relative pointer-events-auto w-[76px] h-[76px]">
+        <button 
+          onClick={() => dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.MEDS_MENU })} 
+          className="w-full h-full rounded-full shadow-sm border-[3px] flex flex-col items-center justify-center gap-1 hover:bg-slate-50 active:scale-95 transition-all cursor-pointer bg-white text-indigo-600 border-indigo-400"
+        >
+          <i className="fa-solid fa-suitcase-medical text-[22px] mb-0.5 pointer-events-none"></i>
+          <span className="text-[8px] font-black uppercase tracking-wider leading-none text-center px-1 pointer-events-none">
+            Weitere Meds
+          </span>
+        </button>
+
+        <button 
+          onClick={handleUndo} 
+          className="absolute -top-1 -left-1 bg-slate-100 text-slate-500 w-7 h-7 flex items-center justify-center rounded-full shadow-sm border-2 border-white z-40 active:scale-90 hover:bg-slate-200 cursor-pointer"
+        >
+          <i className="fa-solid fa-rotate-left text-[10px] pointer-events-none"></i>
+        </button>
+      </div>
+    );
+  }
+
+  const dose = state.isPediatric
+    ? (state.patientWeight ? `${Math.round(state.patientWeight * 5)} mg` : '?? mg (Gewicht!)')
+    : (state.amioCount === 0 ? '300 mg' : '150 mg');
+
+  const handleClick = () => {
+    logEvent(CPR_CONFIG.EVENTS.DRUG, `Amiodaron ${dose} gegeben`);
+    dispatch({ type: 'GIVE_AMIODARON' });
+  };
+
+  const hasWeightWarning = dose.includes('??');
+
+  return (
+    <div className="relative pointer-events-auto w-[76px] h-[76px]">
+      <button
+        onClick={handleClick}
+        className={`w-full h-full rounded-full shadow-sm border-[3px] flex flex-col items-center justify-center gap-1 active:scale-95 transition-all cursor-pointer hover:bg-slate-50 ${hasWeightWarning ? 'bg-red-50 border-red-400 text-red-500' : 'bg-white border-purple-400 text-purple-600'}`}
+      >
+        <i className="fa-solid fa-syringe text-[22px] mb-0.5 pointer-events-none"></i>
+        <span className="text-[8px] font-black uppercase tracking-wider leading-none text-center px-1 pointer-events-none">
+          Amio. {hasWeightWarning ? '?? mg' : dose}
+        </span>
+      </button>
+
+      {state.amioCount > 0 && (
+        <button 
+          onClick={handleUndo} 
+          className="absolute -top-1 -left-1 bg-slate-100 text-slate-500 w-7 h-7 flex items-center justify-center rounded-full shadow-sm border-2 border-white z-40 active:scale-90 hover:bg-slate-200 cursor-pointer"
+        >
+          <i className="fa-solid fa-rotate-left text-[10px] pointer-events-none"></i>
+        </button>
+      )}
+
+      {state.amioCount > 0 && (
+        <div className="absolute -top-2 -right-2 bg-[#E3000F] text-white text-[12px] font-black px-2 min-w-[26px] h-7 flex items-center justify-center rounded-full shadow-md border-2 border-white z-40 pointer-events-none">
+          {state.amioCount}
+        </div>
+      )}
+    </div>
+  );
+}
+</file>
+
 <file path="src/config/cprConfig.js">
 // --- Datei: src/config/cprConfig.js ---
 export const CPR_CONFIG = {
@@ -4315,6 +4247,75 @@ export const CHECKLISTS = {
 };
 </file>
 
+<file path="src/components/dashboard/AirwayButton.jsx">
+// --- Datei: src/components/dashboard/AirwayButton.jsx ---
+import React, { useContext } from 'react';
+import { CprContext } from '../../context/CprContext.jsx';
+import { useAirwayEngine } from '../../hooks/useAirwayEngine.js';
+
+export default function AirwayButton() {
+  const { state } = useContext(CprContext);
+  
+  const { 
+    glowRef, iconRef, textRef, badgeRef, escalationBadgeRef, 
+    handleClick, btnClass, icon, labelTop, labelBottom, isPill, staticBadge, iconClass, textClass 
+  } = useAirwayEngine();
+
+  return (
+    <div className="relative pointer-events-auto z-50 w-[85px] h-[85px]">
+      
+      {/* 1. WEISSER BASIS-HINTERGRUND */}
+      <div className={`absolute inset-0 rounded-full bg-white border-[3px] transition-colors ${btnClass}`}></div>
+
+      {/* 2. DER GLOW / BEATMUNGS-KREIS */}
+      <div 
+        ref={glowRef} 
+        className="absolute inset-0 rounded-full" 
+        style={{ opacity: 0, transform: 'scale(1)', pointerEvents: 'none', zIndex: 10 }}
+      ></div>
+
+      {/* 3. DER KLICKBARE BUTTON (Text & Icon) */}
+      <button 
+        onClick={handleClick} 
+        className="absolute inset-0 w-full h-full rounded-full flex flex-col items-center justify-center pt-1 pb-0 active:scale-95 transition-transform z-20 bg-transparent cursor-pointer"
+      >
+        <div className="flex flex-col items-center justify-center pointer-events-none w-full px-1">
+          {/* Beachte: useAirwayEngine liefert die iconClass, in der text-[28px] steht! */}
+          <i ref={iconRef} className={`fa-solid ${icon} mb-0.5 transition-colors ${iconClass}`}></i>
+          
+          <span ref={textRef} className={`text-[9px] font-black uppercase tracking-wider leading-tight text-center transition-colors ${textClass}`}>
+            {labelTop}
+          </span>
+          
+          {labelBottom && (
+            <span className={`text-[8px] font-black uppercase tracking-wider leading-none text-center px-1.5 py-0.5 mt-0.5 rounded-sm ${isPill ? (staticBadge?.bg === 'bg-[#E3000F]' ? 'bg-[#E3000F] text-white' : 'bg-amber-500 text-white') : ''}`}>
+              {labelBottom}
+            </span>
+          )}
+        </div>
+      </button>
+
+      {/* 4. DYNAMISCHER COUNTDOWN BADGE */}
+      <div 
+        ref={badgeRef} 
+        className="absolute -top-1 -right-1 w-[28px] h-[28px] text-[12px] font-black bg-slate-700 text-white rounded-full flex items-center justify-center shadow-md border-[2px] border-white pointer-events-none z-30"
+        style={{ opacity: 0, display: 'none' }}
+      ></div>
+      
+      {/* 5. DAS STATISCHE AUSRUFEZEICHEN */}
+      {staticBadge && !state.airwayEstablished && (
+        <div 
+          ref={escalationBadgeRef} 
+          className={`absolute -top-1 -right-1 text-white text-[12px] font-black w-7 h-7 rounded-full flex items-center justify-center shadow-md border-[2px] border-white pointer-events-none z-30 ${staticBadge.bg}`}
+        >
+          {staticBadge.text}
+        </div>
+      )}
+    </div>
+  );
+}
+</file>
+
 <file path="src/components/CenterDisplay.jsx">
 // --- Datei: src/components/CenterDisplay.jsx ---
 import React from 'react';
@@ -4333,10 +4334,14 @@ import ViewMedsMenu from './views/ViewMedsMenu.jsx';
 export default function CenterDisplay() {
   
   const { 
-    state, circleSize, formatCprTime, handleManualAnalyze, 
+    state, formatCprTime, handleManualAnalyze, 
     remaining, ringColor, warningText, textColor, isPulsing, isEscalated,
     radius, strokeDasharray, strokeWidth, displayJoule 
   } = useCenterEngine();
+
+  // WICHTIG: Die Layout-Werte für Vanilla-Proportionen
+  const isSmallCircle = state.appPhase === CPR_CONFIG.PHASES.RUNNING;
+  const circleSize = isSmallCircle ? '224px' : '330px';
 
   const renderPhase = () => {
     switch (state.appPhase) {
@@ -4361,7 +4366,7 @@ export default function CenterDisplay() {
               />
             </svg>
             
-            <div className={`text-[66px] font-black tracking-tighter leading-none font-mono z-10 transition-colors duration-500 ${isEscalated ? 'text-[#E3000F]' : 'text-[#1e293b]'}`}>
+            <div className={`text-[72px] font-black tracking-tighter leading-none font-mono z-10 transition-colors duration-500 ${isEscalated ? 'text-[#E3000F]' : 'text-[#1e293b]'}`}>
                {formatCprTime(remaining)}
             </div>
 
@@ -4394,8 +4399,8 @@ export default function CenterDisplay() {
       case CPR_CONFIG.PHASES.DECISION: return <ViewDecision />;
       case CPR_CONFIG.PHASES.JOULE: return <ViewJoule />;
       case CPR_CONFIG.PHASES.WAITING_CPR_RESUME: return <ViewCprResume />;
-      case CPR_CONFIG.PHASES.ZUGANG: return <ViewZugang />; // <--- NEU
-      case CPR_CONFIG.PHASES.MEDS_MENU: return <ViewMedsMenu />; // <--- NEU HINZUFÜGEN
+      case CPR_CONFIG.PHASES.ZUGANG: return <ViewZugang />;
+      case CPR_CONFIG.PHASES.MEDS_MENU: return <ViewMedsMenu />;
       default: return <PatientSelection />;
     }
   };
@@ -4422,162 +4427,78 @@ export default function CenterDisplay() {
 }
 </file>
 
-<file path="src/components/dashboard/AirwayButton.jsx">
-// --- Datei: src/components/dashboard/AirwayButton.jsx ---
-import React, { useContext } from 'react';
-import { CprContext } from '../../context/CprContext.jsx';
-import { useAirwayEngine } from '../../hooks/useAirwayEngine.js';
-
-export default function AirwayButton() {
-  const { state } = useContext(CprContext);
-  
-  const { 
-    glowRef, iconRef, textRef, badgeRef, escalationBadgeRef, 
-    handleClick, btnClass, icon, labelTop, labelBottom, isPill, staticBadge, iconClass, textClass 
-  } = useAirwayEngine();
-
-  return (
-    <div className="relative pointer-events-auto z-50 w-[100px] h-[100px]">
-      
-      {/* 1. WEISSER BASIS-HINTERGRUND */}
-      <div className={`absolute inset-0 rounded-full bg-white border-[3px] transition-colors ${btnClass}`}></div>
-
-      {/* 2. DER GLOW / BEATMUNGS-KREIS */}
-      <div 
-        ref={glowRef} 
-        className="absolute inset-0 rounded-full" 
-        style={{ opacity: 0, transform: 'scale(1)', pointerEvents: 'none', zIndex: 10 }}
-      ></div>
-
-      {/* 3. DER KLICKBARE BUTTON (Text & Icon) */}
-      <button 
-        onClick={handleClick} 
-        className="absolute inset-0 w-full h-full rounded-full flex flex-col items-center justify-center pt-1 pb-0 active:scale-95 transition-transform z-20 bg-transparent"
-      >
-        <div className="flex flex-col items-center justify-center pointer-events-none w-full px-1">
-          <i ref={iconRef} className={`fa-solid ${icon} text-[28px] mb-0.5 transition-colors ${iconClass}`}></i>
-          
-          <span ref={textRef} className={`text-[9px] font-black uppercase tracking-wider leading-tight text-center transition-colors ${textClass}`}>
-            {labelTop}
-          </span>
-          
-          {/* Die farbige Pill / Box für die 2. Textzeile */}
-          {labelBottom && (
-            <span className={`text-[8px] font-black uppercase tracking-wider leading-none text-center px-1.5 py-0.5 mt-0.5 rounded-sm ${isPill ? (staticBadge?.bg === 'bg-[#E3000F]' ? 'bg-[#E3000F] text-white' : 'bg-amber-500 text-white') : ''}`}>
-              {labelBottom}
-            </span>
-          )}
-        </div>
-      </button>
-
-      {/* 4. DYNAMISCHER COUNTDOWN BADGE (Jetzt identisch mit dem CPR-Badge) */}
-      <div 
-        ref={badgeRef} 
-        className="absolute -top-1 -right-1 w-[28px] h-[28px] text-[12px] font-black bg-slate-700 text-white rounded-full flex items-center justify-center shadow-md border-[2px] border-white pointer-events-none z-30"
-        style={{ opacity: 0, display: 'none' }}
-      ></div>
-      
-      {/* 5. DAS STATISCHE AUSRUFEZEICHEN (Gelb oder Rot) */}
-      {staticBadge && !state.airwayEstablished && (
-        <div 
-          ref={escalationBadgeRef} 
-          className={`absolute -top-1 -right-1 text-white text-[12px] font-black w-7 h-7 rounded-full flex items-center justify-center shadow-md border-[2px] border-white pointer-events-none z-30 ${staticBadge.bg}`}
-        >
-          {staticBadge.text}
-        </div>
-      )}
-    </div>
-  );
-}
-</file>
-
 <file path="src/components/dashboard/projekt_handbuch.md">
 # 🚑 CPR ASSIST - DEEP CONTEXT PROTOCOL (Single Source of Truth)
 
-**⚠️ AI-READABILITY INSTRUCTION:** 
-Wenn du (als KI) dieses Dokument liest, lade alle hier genannten Regeln, Variablen und Architekturentscheidungen als harte Fakten in dein Kurzzeitgedächtnis. Dieses Dokument ist die ultimative Referenz für den Codebase-Status. Weiche bei neuen Code-Vorschlägen NIEMALS von diesen Architektur-Mustern ab.
+**⚠️ AI-READABILITY INSTRUCTION:** Wenn du (als KI) dieses Dokument liest, lade alle hier genannten Regeln, Variablen und Architekturentscheidungen als harte Fakten in dein Kurzzeitgedächtnis. Dieses Dokument ist die ultimative Referenz für den Codebase-Status. Weiche bei neuen Code-Vorschlägen NIEMALS von diesen Architektur-Mustern ab.
 
 ---
 
 ## 1. ARCHITEKTUR & EISERNE REGELN
-1. **Die 200-Zeilen-Regel (Strict Modularity):** Keine React-Komponente darf signifikant größer als 200 Zeilen sein[cite: 9]. Wird das Limit erreicht, MUSS zwingend in Sub-Komponenten oder Utility-Files aufgeteilt werden.
-2. **Global State Management:** 100% der Geschäftsdaten leben im `CprContext.jsx` und werden vom `cprReducer.js` gesteuert[cite: 9]. Es gibt KEINEN lokalen State für Daten, die die gesamte App betreffen.
-3. **Data-Driven UI:** Feste Werte und Checklisten sind STRIKT ausgelagert[cite: 9]. 
-   - `cprConfig.js`: Enthält System-Konstanten (`CPR_CONFIG`) und alle UI-Arrays (`CHECKLISTS.ROSC_DATA`, `CHECKLISTS.ABBRUCH_REASONS`)[cite: 9].
-   - `medsConfig.js`: Enthält das gesamte Medikamenten-Inventar inkl. Pädiatrie-Dosierungsformeln[cite: 9].
-4. **Logic Isolation (Custom Hooks):** UI-Komponenten rendern nur. Rechenlogik und DOM-unabhängige Timer sind in Hooks ausgelagert (`useMasterLoop.js`, `useCenterEngine.js`, `usePatientLogic.js`, `useAirwayEngine.js`)[cite: 9].
-5. **Mobile Viewport Safety:** Modals und Overlays, die von unten einfahren (z.B. Logbuch, HITS), MÜSSEN auf `h-[85dvh] max-h-[85%]` limitiert werden (NICHT 95dvh oder 100%), um das Abschneiden von UI-Elementen durch die Android Chrome Adressleiste zu verhindern[cite: 9].
+1. **Die 200-Zeilen-Regel (Strict Modularity):** Keine React-Komponente darf signifikant größer als 200 Zeilen sein. Wird das Limit erreicht, MUSS zwingend in Sub-Komponenten oder Utility-Files aufgeteilt werden.
+2. **Global State Management:** 100% der Geschäftsdaten leben im `CprContext.jsx` und werden vom `cprReducer.js` gesteuert. Es gibt KEINEN lokalen State für Daten, die die gesamte App betreffen.
+3. **Data-Driven UI:** Feste Werte und Checklisten sind STRIKT ausgelagert. 
+   - `cprConfig.js`: Enthält System-Konstanten (`CPR_CONFIG`) und alle UI-Arrays (`CHECKLISTS.ROSC_DATA`, `CHECKLISTS.OUTCOMES`).
+   - `medsConfig.js`: Enthält das gesamte Medikamenten-Inventar.
+4. **Logic Isolation (Custom Hooks):** UI-Komponenten rendern nur. Rechenlogik und DOM-unabhängige Timer sind in Hooks ausgelagert (`useMasterLoop.js`, `usePatientLogic.js`, `useAirwayEngine.js`, `useCenterEngine.js`).
+5. **Mobile Viewport Safety:** Modals und Overlays, die von unten einfahren (z.B. Logbuch, HITS), MÜSSEN auf `h-[85dvh] max-h-[85%]` limitiert werden (NICHT 95dvh oder 100%), um das Abschneiden von UI-Elementen durch die Android Chrome Adressleiste zu verhindern.
 
 ---
 
-## 2. DAS APP-PHASEN SYSTEM (ROUTING-STATE MACHINE)
-Die App nutzt keinen React-Router, sondern rendert Komponenten basierend auf `state.appPhase`[cite: 9]. Der Flow ist strikt linear:
+## 2. MEDICAL SAFETY GUARDRAILS (CRITICAL!)
+* **Pädiatrie-Fallback:** Wenn `isPediatric === true` ist, aber das Gewicht (`patientWeight`) noch nicht eingegeben wurde, darf **NIEMALS** auf die Erwachsenendosis (z.B. 1 mg Adrenalin) zurückgefallen werden!
+* **Einheiten-Zwang:** In diesem Fall MUSS die Einheit des Kindes zwingend erhalten bleiben (Adrenalin: `?? µg`, Amiodaron: `?? mg`) und die UI muss visuell warnen. Dasselbe gilt für den PDF-Export.
+* **Undo-Logik:** Das Löschen eines Events aus dem Protokoll muss immer die entsprechenden Zähler (`adrCount`, `shockCount`) reduzieren und zugehörige Timer sofort abbrechen.
 
-* **[Phase 1] Setup-Flow:** `ONBOARDING` -> `OB_INITIAL_BREATHS` (nur Kinder) -> `OB_COMPRESSIONS`[cite: 9].
-* **[Phase 2] Analyse-Flow:** `OB_ANALYZE` -> `DECISION` (Schockbar/Nicht) -> `JOULE` (Energie) -> `WAITING_CPR_RESUME`[cite: 9].
-* **[Phase 3] Das Live-System:** `RUNNING` (Reguläres Dashboard mit Satelliten-Orbit und 120s-Loop)[cite: 9].
-* **[Phase 4] Overlays (Background-Timer laufen weiter):** `ZUGANG`, `AIRWAY_MENU`, `AIRWAY_DOC`, `MEDS_MENU`[cite: 9].
+---
+
+## 3. DAS APP-PHASEN SYSTEM (ROUTING-STATE MACHINE)
+Die App nutzt keinen React-Router, sondern rendert Komponenten linear basierend auf `state.appPhase`:
+* **[Phase 1] Setup-Flow:** `ONBOARDING` -> `OB_INITIAL_BREATHS` (nur Kinder) -> `OB_COMPRESSIONS`.
+* **[Phase 2] Analyse-Flow:** `OB_ANALYZE` -> `DECISION` (Schockbar/Nicht) -> `JOULE` (Energie) -> `WAITING_CPR_RESUME`.
+* **[Phase 3] Das Live-System:** `RUNNING` (Reguläres Dashboard mit Satelliten-Orbit und 120s-Loop).
+* **[Phase 4] Overlays (Timer laufen weiter):** `ZUGANG`, `AIRWAY_MENU`, `AIRWAY_DOC`, `MEDS_MENU`.
 * **[Phase 5] Post-Resuscitation & Ende:** 
-  * `ROSC`: Pausiert CPR/Adrenalin, startet `roscSeconds`, zeigt Pädiatrie-Zielwerte (`PediSafeLimits.jsx`) und die ABCDE-Checkliste[cite: 9].
-  * `DEBRIEFING`: Finaler Screen (nach ROSC-Ende oder AbbruchModal). Zeigt KPIs und bietet PDF-Export an[cite: 9].
+  * `ROSC`: Pausiert CPR/Adrenalin, startet `roscSeconds`.
+  * `OUTCOME_MODAL`: Zwischenschritt-Abfrage (ROSC oder Abbruch?).
+  * `TERMINATION`: Abbruch-Screen (Re-Start oder zum Debriefing).
+  * `DEBRIEFING`: Finaler Screen. Zeigt KPIs und bietet PDF-Export an.
 
 ---
 
-## 3. CORE ENGINES & VARIABLEN
-### A) Timer-Variablen im Reducer
-* `missionSeconds`: Die absolute Einsatzzeit. Stoppt NIEMALS[cite: 9].
-* `cycleSeconds`: Der 120s-Rhythmus-Check-Loop. Wird bei Analyse resettet[cite: 9].
-* `pauseSeconds`: Zählt hoch, wenn `isCompressing === false`[cite: 9]. Steuert die Eskalationswarnung (Grün -> Gelb -> Rot).
-* `adrSeconds`: 240s-Timer für Adrenalin[cite: 9].
-* `roscSeconds`: Stabilisierungs-Timer (ab Phase ROSC)[cite: 9].
-
-### B) Audio Engine (Web Audio API)
-Audio wird 100% nativ über `AudioContext` generiert (Synthese von Oszillatoren), um Latenzen auf mobilen Browsern zu vermeiden[cite: 9]. Der `isMuted`-State unterdrückt *nur* die Tonausgabe – das visuelle Metronom und Timer-Eskalationen laufen stummgeschaltet weiter[cite: 9].
+## 4. CORE ENGINES & TIMER (`useMasterLoop.js`)
+Der Master-Timer tickt jede Sekunde und unterscheidet streng nach Phase:
+* `missionSeconds`: Die absolute Einsatzzeit. Stoppt NUR bei Einsatzende (`TERMINATION` oder `DEBRIEFING`).
+* `roscSeconds`: Stabilisierungs-Timer (läuft NUR in Phase `ROSC`).
+* `adrSeconds`: 240s-Timer für Adrenalin.
+* `cycleSeconds`: Der 120s-Rhythmus-Check-Loop (nur in `RUNNING`). Wird bei Analyse, Re-Arrest oder Abbruch-Widerruf auf 0 gesetzt.
+* **Statistik-Timer (`pauseSeconds`, `arrestSeconds`, `compressingSeconds`):** Laufen NUR während der aktiven Reanimation.
 
 ---
 
-## 4. PÄDIATRIE & BROSELOW-LOGIK (CRITICAL DATA)
-* **Single Source of Truth:** `state.patientWeight` diktiert die gesamte App (Joule, Tubusgrößen, Pedi-Safe-Limits für Blutdruck/Beatmung, Medikamentendosen)[cite: 9].
-* **Synchronisation:** Alter, Gewicht und Länge sind aneinandergekoppelt (`calculatePediatricVitals`)[cite: 9].
+## 5. STATUS & ROADMAP
+* **STATUS:** LOGIK & ENGINE ABGESCHLOSSEN. BEREIT FÜR UI-POLISHING.
+* Die Geschäftslogik, State-Machine und PDF-Engine sind kugelsicher und in Stein gemeißelt.
+* **Aktueller Fokus:** Die Layouts und UI-Komponenten werden in einem separaten Branch poliert.
 
 ---
 
-## 5. DAS DASHBOARD & DER SATELLITEN-ORBIT
-Das Center-Display (SVG-Morphing-Kreis) wird von exakt 6 Satelliten flankiert[cite: 9]:
-1. **12 Uhr (Adrenalin):** Ring-Timer (240s) mit Auto-Alarm[cite: 9].
-2. **2 Uhr (Amiodaron/Meds):** Transformiert sich nach der 2. Gabe in den Koffer (`MEDS_MENU`).
-3. **4 Uhr (HITS/SAMPLER):** Trigger für das Anamnese-Modal[cite: 9].
-4. **6 Uhr (Ende ROSC):** Trigger für den Post-Resuscitation-Pfad[cite: 9].
-5. **8 Uhr (Logbuch):** Modal-Trigger für SBAR, Statistik und Timeline[cite: 9].
-6. **10 Uhr (Zugang):** Legt Zugang fest und färbt sich dynamisch blau[cite: 9].
+## 6. AI HANDOVER PROMPT (FÜR NEUE UI-CHATS)
+*Kopiere den folgenden Text, um einen neuen KI-Chat ausschließlich für das Design-Update zu starten:*
 
-*Hinweis: Der CPR-Button und der Atemweg-Button liegen fixiert in der unteren Leiste[cite: 9].*
-
----
-
-## 6. LOGBUCH, SMART-UNDO & NATIVE PDF ENGINE
-Jede Aktion feuert ein `logEvent` an den Context[cite: 9].
-
-### A) Smart Undo-Logik
-Wird der Undo-Button betätigt (`UNDO_LAST_EVENT`), löscht der Reducer nicht nur das Event aus der Zeitlinie, sondern **zählt auch dynamisch die entsprechenden Tracker (`adrCount`, `amioCount`, `shockCount`) wieder herunter**, um Desynchronisationen im PDF-Export zu vermeiden.
-
-### B) Clean Re-Arrest Logik
-Bei einem Re-Arrest aus der ROSC-Phase wird der Befehl `CLEANUP_RE_ARREST` genutzt. Dieser setzt den ROSC-Timer auf 0 und leert die abgehakte ROSC-Checkliste, damit bei einem erneuten ROSC keine fehlerhaften (alten) Daten übernommen werden.
-
-### C) Die PDF-Export Architektur (`src/utils/pdf/`)
-Um die 200-Zeilen-Regel einzuhalten, ist der PDF-Export (jsPDF) radikal modularisiert[cite: 9]:
-1. `pdfHelpers.js`: Formatierungs-Tools, Canvas-Rundungen und Icon-Mapping[cite: 9].
-2. `pdfDataParser.js`: Analysiert die `state.events` und berechnet KPIs, Pausen und CCF-Ratios[cite: 9].
-3. `pdfRenderers.js`: Zeichnet Seite 1 (SBAR-Übergabe) und Seite 2 (Performance Insights)[cite: 9].
-4. `pdfCanvasTimeline.js`: **Das Meisterstück.** Rendert die 120s-Zeitlinien-Tracks über die *native HTML5 Canvas 2D API* im Hintergrund (ohne `html2canvas`) und fügt sie als hochauflösendes JPEG in Seite 3 ein[cite: 9].
-5. `pdfExport.js`: Der reine Orchestrator, der die Module zusammenführt und das Dokument je nach Modus (`übergabe` vs. `debriefing`) generiert und speichert[cite: 9].
-
----
-
-## 7. STATUS & ROADMAP
-* **STATUS:** ORBIT COMPLETE, FEATURE COMPLETE & SYNCED.
-* Alle Module (Engine, Pädiatrie, UI-Flows, ROSC/Abbruch, Smart-Undo, Native PDF-Generierung) sind vollständig integriert und halten sich strikt an die Clean-Architecture-Vorgaben.
-* Die App ist nun bereit für den produktionsnahen Usability-Test.
+> **SYSTEM PROMPT: REINER UI/UX & LAYOUT MODUS**
+> 
+> Du bist ein absoluter Experte für React, Tailwind CSS v4 und moderne, mobile UI/UX-Gestaltung. Wir arbeiten in einem separaten GitHub-Branch an einer hochkomplexen, medizinischen App (CPR Assist). 
+> 
+> **DER STATUS:**
+> Die gesamte Geschäftslogik, die State-Machine (`cprReducer.js`), alle Hooks und die PDF-Engine sind **fehlerfrei, fertig und unantastbar**. Wir kümmern uns hier AUSSCHLIESSLICH um das visuelle Polishing (Tailwind-Klassen, Layouts, Abstände, Animationen, Responsive Design).
+> 
+> **DEINE EISERNEN REGELN:**
+> 1. **STRICT LOGIC FREEZE:** Du darfst unter keinen Umständen React States (`useState`), Context-Dispatches, useEffect-Hooks oder die Struktur der Config-Dateien verändern. Dein Scope beschränkt sich auf das `className` Attribut und die DOM-Struktur (HTML-Tags).
+> 2. **OBLIGATORISCHER SICHERHEITSCHECK:** Bevor du mir neuen Code generierst, musst du in Gedanken prüfen: *Verändert dieser Layout-Vorschlag eine zugrundeliegende Logik? Zerstört es die "Strict Modularity" (200-Zeilen-Regel)? Zerschießt es das 85dvh-Sicherheitslimit für Modals auf mobilen Geräten?* Wenn ja, musst du den Layout-Vorschlag anpassen.
+> 3. **REFERENCE:** Das Dokument `projekt_handbuch.md` ist deine Bibel für den architektonischen Kontext.
+> 
+> Bestätige, dass du diese Regeln verstanden hast. Frag mich danach, an welcher Komponente wir das Design zuerst verbessern wollen und bitte mich um den aktuellen Code dieser Komponente.
 </file>
 
 <file path="src/context/CprContext.jsx">
@@ -5089,7 +5010,14 @@ export function cprReducer(state, action) {
     }
 
     case 'CLEANUP_RE_ARREST': 
-      return { ...state, roscSeconds: 0, roscChecklist: {}, isCompressing: false, appPhase: CPR_CONFIG.PHASES.RUNNING };
+      return { 
+        ...state, 
+        roscSeconds: 0, 
+        cycleSeconds: 0, // <--- KRITISCHER FIX: 120s Loop beginnt von vorn!
+        roscChecklist: {}, 
+        isCompressing: false, 
+        appPhase: CPR_CONFIG.PHASES.RUNNING 
+      };
     case 'TOGGLE_COMPRESSION': return { ...state, isCompressing: action.payload, pauseSeconds: action.payload ? 0 : state.pauseSeconds };
     case 'SET_COMPRESSION_COUNT': return { ...state, compressionCount: action.payload };
     case 'SET_VENTILATION_PHASE': return { ...state, isVentilationPhase: action.payload };
@@ -5152,9 +5080,9 @@ import { usePatientLogic } from '../../hooks/usePatientLogic.js';
 import { useMasterLoop } from '../../hooks/useMasterLoop.js'; 
 
 const SatelliteBtn = ({ icon, label, colorClass = "bg-white text-slate-500 border-slate-200", onClick }) => (
-  <button onClick={onClick} className={`w-[86px] h-[86px] rounded-full shadow-sm border-[3px] flex flex-col items-center justify-center gap-1 hover:bg-slate-50 active:scale-95 transition-all cursor-pointer ${colorClass}`}>
-    <i className={`fa-solid ${icon} text-[24px] mb-0.5 pointer-events-none`}></i>
-    <span className="text-[9px] font-black uppercase tracking-wider leading-none text-center px-1 pointer-events-none">{label}</span>
+  <button onClick={onClick} className={`w-[76px] h-[76px] rounded-full shadow-sm border-[3px] flex flex-col items-center justify-center gap-1 hover:bg-slate-50 active:scale-95 transition-all cursor-pointer ${colorClass}`}>
+    <i className={`fa-solid ${icon} text-[22px] mb-0.5 pointer-events-none`}></i>
+    <span className="text-[8px] font-black uppercase tracking-wider leading-none text-center px-1 pointer-events-none">{label}</span>
   </button>
 );
 
@@ -5221,22 +5149,22 @@ export default function DashboardShell() {
         </div>
       </div>
 
-      <div className="flex-1 relative w-full flex items-center justify-center z-30 overflow-visible">
+      <div className="flex-1 relative w-full flex items-center justify-center z-30 overflow-visible ">
         <OrbitPosition x={0} y={0} zIndex={10}>
           <CenterDisplay />
         </OrbitPosition>
 
         {showSatellites && (
           <>
-            <OrbitPosition x={0} y={-163}>
+            <OrbitPosition x={0} y={-160}>
               <AdrenalinButton />
             </OrbitPosition>
 
-            <OrbitPosition x={141} y={-81.5}>
+            <OrbitPosition x={139} y={-80}>
               <AmiodaronButton />
             </OrbitPosition>
 
-            <OrbitPosition x={141} y={81.5}>
+            <OrbitPosition x={139} y={80}>
               <SatelliteBtn 
                 icon="fa-clipboard-list" 
                 label="Hits Anamnese" 
@@ -5245,7 +5173,7 @@ export default function DashboardShell() {
               />
             </OrbitPosition>
 
-            <OrbitPosition x={0} y={163}>
+            <OrbitPosition x={0} y={160}>
               <SatelliteBtn 
                 icon="fa-flag-checkered" 
                 label="ROSC / Abbruch" 
@@ -5254,7 +5182,7 @@ export default function DashboardShell() {
               />
             </OrbitPosition>
 
-            <OrbitPosition x={-141} y={81.5}>
+            <OrbitPosition x={-139} y={80}>
               <SatelliteBtn 
                 icon="fa-file-lines" 
                 label="Log" 
@@ -5263,7 +5191,7 @@ export default function DashboardShell() {
               />
             </OrbitPosition>
 
-            <OrbitPosition x={-141} y={-81.5}>
+            <OrbitPosition x={-139} y={-80}>
               <SatelliteBtn 
                 icon="fa-droplet" 
                 label={state.zugang || "Zugang"} 
