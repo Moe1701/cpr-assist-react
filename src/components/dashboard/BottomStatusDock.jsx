@@ -38,17 +38,13 @@ export default function BottomStatusDock() {
         <button
           type="button"
           onClick={() => dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.AIRWAY_MENU })}
-          className={`rounded-full border-2 shadow-sm active:scale-95 transition-transform cursor-pointer flex items-center justify-center gap-1 ${
-            showTwoPills ? 'px-2.5 py-2' : 'px-3.5 py-2.5'
-          } ${
-            isAirwayCritical
-              ? 'bg-red-50 border-[#E3000F] text-[#E3000F] animate-pulse'
-              : 'bg-amber-50 border-amber-400 text-amber-700'
-          }`}
+          className={`rounded-full border-2 shadow-sm active:scale-95 transition-transform cursor-pointer flex items-center justify-center gap-1.5 bg-white border-[#E3000F] text-[#E3000F] ${
+            showTwoPills ? 'px-3 py-2' : 'px-4 py-2.5'
+          } ${isAirwayCritical ? 'bg-red-50 animate-pulse' : ''}`}
         >
-          <i className="fa-solid fa-arrow-left text-[9px] pointer-events-none"></i>
-          <span className="text-[9px] font-black uppercase tracking-wider leading-none whitespace-nowrap pointer-events-none">
-            {isAirwayCritical ? 'Beatmung!' : 'Beatmung'}
+          <i className="fa-solid fa-arrow-left text-[10px] pointer-events-none"></i>
+          <span className="text-[10px] font-black uppercase tracking-wider leading-none whitespace-nowrap pointer-events-none">
+            {showTwoPills ? 'Atemweg!' : 'Atemweg sichern'}
           </span>
         </button>
       )}
@@ -62,7 +58,7 @@ export default function BottomStatusDock() {
           }`}
         >
           <i className="fa-solid fa-scale-unbalanced text-[9px] animate-pulse pointer-events-none"></i>
-          <span className="text-[9px] font-black uppercase tracking-wider leading-none whitespace-nowrap pointer-events-none">
+          <span className="text-[9.5px] font-black uppercase tracking-wider leading-none whitespace-nowrap pointer-events-none">
             {showTwoPills ? 'Gewicht!' : 'Gewicht fehlt'}
           </span>
         </button>

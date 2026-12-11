@@ -42,3 +42,12 @@
 - **Broselow-Slider (`broselowData.js`, `PatientSetupModal.jsx`):** Körpergröße (50–145 cm) als voll bedienbaren Slider aktiviert mit linearer Broselow-Interpolation (`cm <-> kg`); `getBroselowZone()` für halbe Zwischenwerte abgesichert; Modal-Design mit sauberen Kontrasten und echten Umlauten veredelt.
 - **Stacking-Fix (`App.jsx`):** `z-20` von `<main>` entfernt, damit `PatientSetupModal` und weitere Overlays nicht mehr vom Header oben abgeschnitten werden.
 - **Startscreens im Medical-Grade-White-Design (`ViewObInitialBreaths`, `ViewObCompressions`, `ViewObAnalyze`, `ViewDecision`, `ViewJoule`, `ViewCprResume`, `CprButton`):** Gestreiften CSS-Blitz, statische `00:00`, doppelte Icons und Gelb-auf-Gelb-Kontraste entfernt; `1. Rhythmuscheck` zeigt jetzt klar `● CPR läuft` + `Analyse starten` (EKG-Icon) mit Pausen-Hinweis.
+
+---
+
+## 2026-12-11 – UI-Konsolidierung, Orbit-Proportionen, Atemweg-Stufenschema & Android-Zurück-Schutz
+- **Großdisplay-Skalierung & Typo:** Zentraler Flow-Kreis dynamisch auf `min(90vw, 385px)` vergrößert; Überschriften auf allen Start-/Flow-Screens auf `20–31px` angehoben; doppelten Start-Button auf `Kompression gestartet?` entfernt.
+- **Medical-Grade Farbkonzept & echtes EKG-SVG:** Schwarze Fläche auf `1. Rhythmuscheck` durch Signalrot `#E3000F` ersetzt und eigenes P-QRS-T Inline-SVG eingebaut; Gelb in `ViewJoule`, `BottomStatusDock`, `CprButton` und `AirwayButton` gestrichen (Gelb im `CPR Modus`-Schalter oben beibehalten).
+- **Atemweg-Stufenschema (`ViewAirwayMenu`, `ViewAirwayDoc`):** `Beutel-Maske` als Hero-Pill oben, SGA-Gruppe (`i-gel`, `LMA`, `LT`) und `ET-Tubus` fachlich getrennt; platzsparende `×` / `←` Buttons im Kreisbogen (2 Uhr / 10 Uhr).
+- **Orbit-Dashboard (`DashboardShell`, `AdrenalinButton`, `AmiodaronButton`):** Zentrum `240px`, alle 6 Satelliten `84px` auf `176px` Radius; zweizeiliges `AMIO`-Label.
+- **Android Hardware-Zurück-Schutz:** `popstate`-Handler schließt Overlays/Modale sauber schrittweise und verhindert versehentliches Beenden während einer laufenden Reanimation.

@@ -8,26 +8,28 @@ export default function AmiodaronButton() {
 
   const handleUndo = (e) => {
     e.stopPropagation();
-    if (window.confirm("Letztes Ereignis (Amiodaron) aus Protokoll löschen?")) {
+    if (window.confirm('Letztes Ereignis (Amiodaron) aus Protokoll löschen?')) {
       dispatch({ type: 'UNDO_AMIODARON' });
     }
   };
 
   if (state.amioCount >= 2) {
     return (
-      <div className="relative pointer-events-auto w-[76px] h-[76px]">
-        <button 
-          onClick={() => dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.MEDS_MENU })} 
+      <div className="relative pointer-events-auto w-[84px] h-[84px]">
+        <button
+          type="button"
+          onClick={() => dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.MEDS_MENU })}
           className="w-full h-full rounded-full shadow-sm border-[3px] flex flex-col items-center justify-center gap-1 hover:bg-slate-50 active:scale-95 transition-all cursor-pointer bg-white text-indigo-600 border-indigo-400"
         >
           <i className="fa-solid fa-suitcase-medical text-[22px] mb-0.5 pointer-events-none"></i>
-          <span className="text-[8px] font-black uppercase tracking-wider leading-none text-center px-1 pointer-events-none">
-            Weitere Meds
+          <span className="text-[9px] font-black uppercase tracking-wider leading-tight text-center px-1 pointer-events-none">
+            Weitere<br />Meds
           </span>
         </button>
 
-        <button 
-          onClick={handleUndo} 
+        <button
+          type="button"
+          onClick={handleUndo}
           className="absolute -top-1 -left-1 bg-slate-100 text-slate-500 w-7 h-7 flex items-center justify-center rounded-full shadow-sm border-2 border-white z-40 active:scale-90 hover:bg-slate-200 cursor-pointer"
         >
           <i className="fa-solid fa-rotate-left text-[10px] pointer-events-none"></i>
@@ -48,20 +50,25 @@ export default function AmiodaronButton() {
   const hasWeightWarning = dose.includes('??');
 
   return (
-    <div className="relative pointer-events-auto w-[76px] h-[76px]">
+    <div className="relative pointer-events-auto w-[84px] h-[84px]">
       <button
+        type="button"
         onClick={handleClick}
-        className={`w-full h-full rounded-full shadow-sm border-[3px] flex flex-col items-center justify-center gap-1 active:scale-95 transition-all cursor-pointer hover:bg-slate-50 ${hasWeightWarning ? 'bg-red-50 border-red-400 text-red-500' : 'bg-white border-purple-400 text-purple-600'}`}
+        className={`w-full h-full rounded-full shadow-sm border-[3px] flex flex-col items-center justify-center gap-0.5 active:scale-95 transition-all cursor-pointer hover:bg-slate-50 ${hasWeightWarning ? 'bg-red-50 border-red-400 text-[#E3000F]' : 'bg-white border-purple-400 text-purple-700'}`}
       >
         <i className="fa-solid fa-syringe text-[22px] mb-0.5 pointer-events-none"></i>
-        <span className="text-[8px] font-black tracking-wider leading-none text-center px-1 pointer-events-none">
-          Amio. {hasWeightWarning ? '?? mg' : dose}
+        <span className="text-[8.5px] font-black uppercase tracking-widest leading-none opacity-80 pointer-events-none">
+          Amio
+        </span>
+        <span className="text-[10px] font-black tracking-tight leading-none pointer-events-none">
+          {hasWeightWarning ? '?? mg' : dose}
         </span>
       </button>
 
       {state.amioCount > 0 && (
-        <button 
-          onClick={handleUndo} 
+        <button
+          type="button"
+          onClick={handleUndo}
           className="absolute -top-1 -left-1 bg-slate-100 text-slate-500 w-7 h-7 flex items-center justify-center rounded-full shadow-sm border-2 border-white z-40 active:scale-90 hover:bg-slate-200 cursor-pointer"
         >
           <i className="fa-solid fa-rotate-left text-[10px] pointer-events-none"></i>

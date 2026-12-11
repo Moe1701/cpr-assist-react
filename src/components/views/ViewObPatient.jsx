@@ -9,7 +9,7 @@ export default function ViewObPatient() {
   return (
     <div className="absolute inset-0 w-full h-full bg-white flex flex-col items-center justify-center animate-in fade-in duration-300">
       <div className="absolute top-[45px] w-full flex justify-center">
-        <span className="text-[16px] font-black text-slate-700 uppercase tracking-[0.25em] drop-shadow-sm">Patient wählen</span>
+        <span className="text-[20px] font-black text-slate-700 uppercase tracking-[0.25em] drop-shadow-sm">Patient wählen</span>
       </div>
       
       <div className="absolute top-[115px] w-full flex justify-center">

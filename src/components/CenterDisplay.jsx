@@ -89,7 +89,7 @@ export default function CenterDisplay() {
     <div className="relative flex flex-col items-center justify-center transition-all duration-500">
       {state.appPhase === CPR_CONFIG.PHASES.ONBOARDING && (
         <div className="absolute -top-[75px] w-full flex flex-col items-center justify-center text-center animate-in fade-in slide-in-from-bottom-4 duration-500 z-10">
-           <h1 className="text-[26px] font-black text-slate-800 uppercase tracking-[0.2em] drop-shadow-sm leading-none mb-1">
+           <h1 className="text-[31px] font-black text-slate-800 uppercase tracking-[0.2em] drop-shadow-sm leading-none mb-1">
              Einsatz Starten
            </h1>
            <div className="w-12 h-[3px] bg-[#E3000F] rounded-full opacity-80 mt-2"></div>
@@ -105,3 +105,5 @@ export default function CenterDisplay() {
     </div>
   );
 }
+
+
