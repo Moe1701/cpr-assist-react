@@ -35,3 +35,10 @@
 - **8 Demo-Szenarien (`src/config/demoScenarios.js`):** 1-Klick-Presets für Erwachsene (VF, PEA/30:2, Weitere Meds), Kinder (ohne Gewicht, Säugling 6 kg/15:2, 14 kg intubiert), Langzeit-PDF-Stresstest (24:30 Min ROSC mit allen HITS/SAMPLER) und Abbruch (DNR) – alle mit `[DEMO]`-Marker im Protokoll.
 - **Entwickler-Panel (`DevToolsPanel.jsx`, `SettingsModal.jsx`, `cprReducer.js`):** Versteckt hinter 2s Long-Press auf `CPR ASSIST V2.0` oder URL-Parameter `?dev=1` (`sessionStorage`); inkl. Live-Triggern (Zyklus 00:18 / 00:05, Adrenalin 00:05, 3 Kompressionen vor Beatmung, 0 % CCF / 11 s Pause, Atemweg >60 s) und Phasen-Direktsprüngen.
 - **Session-Disclaimer (`MedicalDisclaimer.jsx`):** Bestätigung wird pro Browser-Session in `sessionStorage` gemerkt.
+
+---
+
+## 2026-12-11 – Startscreen-Redesign, Modal-Stacking-Fix & aktiver Broselow-Größenslider
+- **Broselow-Slider (`broselowData.js`, `PatientSetupModal.jsx`):** Körpergröße (50–145 cm) als voll bedienbaren Slider aktiviert mit linearer Broselow-Interpolation (`cm <-> kg`); `getBroselowZone()` für halbe Zwischenwerte abgesichert; Modal-Design mit sauberen Kontrasten und echten Umlauten veredelt.
+- **Stacking-Fix (`App.jsx`):** `z-20` von `<main>` entfernt, damit `PatientSetupModal` und weitere Overlays nicht mehr vom Header oben abgeschnitten werden.
+- **Startscreens im Medical-Grade-White-Design (`ViewObInitialBreaths`, `ViewObCompressions`, `ViewObAnalyze`, `ViewDecision`, `ViewJoule`, `ViewCprResume`, `CprButton`):** Gestreiften CSS-Blitz, statische `00:00`, doppelte Icons und Gelb-auf-Gelb-Kontraste entfernt; `1. Rhythmuscheck` zeigt jetzt klar `● CPR läuft` + `Analyse starten` (EKG-Icon) mit Pausen-Hinweis.

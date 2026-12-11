@@ -69,8 +69,8 @@ function MainApp() {
 
         <MedicalDisclaimer />
 
-        {/* HAUPTBEREICH */}
-        <main className="flex-1 relative z-20 w-full flex flex-col">
+        {/* HAUPTBEREICH (ohne z-20 Stacking-Trap fuer Modals) */}
+        <main className="flex-1 relative w-full flex flex-col">
           <DashboardShell />
         </main>
         

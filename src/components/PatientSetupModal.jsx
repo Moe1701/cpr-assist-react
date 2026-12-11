@@ -1,176 +1,181 @@
 // --- Datei: src/components/PatientSetupModal.jsx ---
 import React, { useContext, useState } from 'react';
 import { CprContext } from '../context/CprContext.jsx';
+import { CPR_CONFIG } from '../config/cprConfig.js';
 import { usePatientLogic } from '../hooks/usePatientLogic.js';
 import { BROSELOW_DATA, calculatePediatricVitals, getBroselowZone } from '../config/broselowData.js';
 
-// ==========================================
-// HILFS-KOMPONENTEN
-// ==========================================
-
-const VitalSliderBlock = ({ label, valueText, min, max, value, step = 1, readOnly = false, onChange }) => (
-  <div className="flex flex-col mb-3 px-3 py-2 bg-white rounded-[1.5rem] shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-slate-100">
-    <div className="text-[9px] font-black text-slate-400 uppercase tracking-widest px-1 pb-1 border-b border-dashed border-slate-100 mb-2 pointer-events-none">
-      {label}
-    </div>
-    <div className="flex items-center gap-3">
-      <input 
-        type="range" 
-        min={min} 
-        max={max} 
-        step={step} 
-        value={value} 
-        readOnly={readOnly}
-        onChange={(e) => !readOnly && onChange(e.target.value)} 
-        className={`flex-1 h-2 bg-slate-200 rounded-full accent-[#E3000F] ${readOnly ? 'pointer-events-none opacity-60' : 'cursor-pointer'}`} 
-      />
-      <div className="bg-slate-50 text-slate-600 border border-slate-200 font-bold text-[9px] uppercase tracking-wider rounded-xl w-[110px] h-9 shadow-sm shrink-0 flex items-center justify-center pointer-events-none">
+const VitalSliderBlock = ({ label, valueText, min, max, value, step = 1, onChange }) => (
+  <div className="bg-slate-50/80 border border-slate-200/80 rounded-2xl px-3.5 py-2.5 mb-2.5">
+    <div className="flex items-center justify-between mb-1.5">
+      <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest pointer-events-none">
+        {label}
+      </span>
+      <span className="bg-white text-slate-800 border border-slate-200 font-black text-[11px] tracking-wide rounded-lg px-2.5 py-0.5 shadow-xs tabular-nums pointer-events-none">
         {valueText}
-      </div>
+      </span>
     </div>
+    <input
+      type="range"
+      min={min}
+      max={max}
+      step={step}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="w-full h-2 bg-slate-200 rounded-full accent-[#E3000F] cursor-pointer"
+    />
   </div>
 );
 
-// ==========================================
-// HAUPT-KOMPONENTE
-// ==========================================
+const BROSELOW_STYLES = {
+  grau:   { bg: '#64748b', text: '#ffffff' },
+  rosa:   { bg: '#ec4899', text: '#ffffff' },
+  rot:    { bg: '#dc2626', text: '#ffffff' },
+  lila:   { bg: '#9333ea', text: '#ffffff' },
+  gelb:   { bg: '#facc15', text: '#1e293b' },
+  weiss:  { bg: '#ffffff', text: '#1e293b', extraClass: 'border border-slate-300' },
+  blau:   { bg: '#2563eb', text: '#ffffff' },
+  orange: { bg: '#f97316', text: '#ffffff' },
+  gruen:  { bg: '#16a34a', text: '#ffffff' }
+};
 
 export default function PatientSetupModal() {
-  const { dispatch } = useContext(CprContext);
+  const { state, dispatch } = useContext(CprContext);
   const { setChild } = usePatientLogic();
-  
-  // State für die synchronisierten Vitals (Startwert 4kg laut Vorgabe)
-  const [vitals, setVitals] = useState({ age: 0, kg: 4, cm: 55 });
+  const isInitialSetup = state.appPhase === CPR_CONFIG.PHASES.ONBOARDING;
+
+  const [vitals, setVitals] = useState(() =>
+    state.patientWeight
+      ? calculatePediatricVitals('kg', state.patientWeight)
+      : { age: 0, kg: 4, cm: 55 }
+  );
 
   const handleSync = (source, value) => {
-    setVitals(prev => ({ ...prev, ...calculatePediatricVitals(source, parseFloat(value)) }));
-  };
-
-  const handleStart = (withWeight) => {
-    setChild(withWeight ? vitals.kg : null);
-  };
-
-  const handleClose = () => {
-    dispatch({ type: 'TOGGLE_PATIENT_MODAL', payload: false });
+    setVitals(calculatePediatricVitals(source, parseFloat(value)));
   };
 
   const activeZone = getBroselowZone(vitals.kg);
 
-  // Farbschema exakt nach deinen Vorgaben
-  const broselowStyles = {
-    grau: { bg: '#9ca3af', text: '#ffffff' },
-    rosa: { bg: '#f472b6', text: '#ffffff' },
-    rot: { bg: '#ef4444', text: '#ffffff' },
-    lila: { bg: '#a855f7', text: '#ffffff' },
-    gelb: { bg: '#eab308', text: '#ffffff' },
-    weiss: { bg: '#ffffff', text: '#334155', extraClass: 'border border-slate-200' },
-    blau: { bg: '#3b82f6', text: '#ffffff' },
-    orange: { bg: '#f97316', text: '#ffffff' },
-    gruen: { bg: '#22c55e', text: '#ffffff' }
-  };
-
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/80 backdrop-blur-sm animate-in fade-in duration-200 p-4">
-      
-      {/* Modal Container */}
-      <div className="relative bg-white w-full max-w-[420px] max-h-[98vh] rounded-[2rem] border border-slate-100 shadow-2xl flex flex-col animate-in zoom-in-95 duration-300">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/70 backdrop-blur-xs p-3.5">
+      <div className="relative bg-white w-full max-w-[400px] max-h-[92dvh] rounded-[28px] border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
         
-        {/* Schließen Button */}
-        <button 
-          onClick={handleClose} 
-          className="absolute top-3 right-3 w-8 h-8 bg-slate-100 rounded-full text-slate-500 flex items-center justify-center active:scale-90 transition-transform z-10 cursor-pointer"
-        >
-          <i className="fa-solid fa-xmark pointer-events-none"></i>
-        </button>
-
-        <div className="overflow-y-auto flex-1 p-5 pb-6 custom-scrollbar">
-          
-          {/* Überschrift */}
-          <h2 className="text-lg font-black text-slate-800 uppercase tracking-widest text-center mt-2 mb-6 pointer-events-none">
-            Pädiatrie Setup
-          </h2>
-
-          {/* Sektion 1: Broselow-Farb-Schnellwahl */}
-          <div className="mb-6">
-            <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest text-center block mb-3 pointer-events-none">
-              Maßband-Farbe Schnellwahl
+        {/* Kopfzeile */}
+        <div className="flex items-center justify-between px-5 pt-4 pb-3 border-b border-slate-100 shrink-0">
+          <div>
+            <span className="text-[9px] font-black text-indigo-500 uppercase tracking-[0.2em] block">
+              Pädiatrie
             </span>
-            <div className="grid grid-cols-3 gap-1.5">
-              {BROSELOW_DATA.map((zone) => {
-                const styleDef = broselowStyles[zone.color] || broselowStyles.weiss;
-                const isActive = activeZone?.color === zone.color;
-                
-                return (
-                  <button 
-                    key={zone.color} 
-                    onClick={() => handleSync('kg', zone.avgKg)}
-                    style={{ backgroundColor: styleDef.bg, color: styleDef.text }}
-                    className={`flex flex-col items-center justify-center py-2 rounded-xl shadow-sm transition-all duration-200 cursor-pointer
-                      ${styleDef.extraClass || ''} 
-                      ${isActive ? 'opacity-100 scale-105 border-[3px] border-slate-800' : 'opacity-40 scale-100 border-none'}`
-                    }
-                  >
-                    <span className="text-[13px] font-black tracking-wider drop-shadow-md uppercase pointer-events-none">{zone.color}</span>
-                    <span className="text-[9px] font-extrabold tracking-wide drop-shadow-md pointer-events-none">{zone.avgKg} kg • {zone.cm} cm</span>
-                  </button>
-                );
-              })}
-            </div>
+            <h2 className="text-[16px] font-black text-slate-800 tracking-tight">
+              Gewicht & Maßband
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => dispatch({ type: 'TOGGLE_PATIENT_MODAL', payload: false })}
+            className="w-8 h-8 bg-slate-100 hover:bg-slate-200 rounded-full text-slate-500 flex items-center justify-center active:scale-90 transition-transform cursor-pointer"
+          >
+            <i className="fa-solid fa-xmark text-sm pointer-events-none"></i>
+          </button>
+        </div>
+
+        <div className="overflow-y-auto flex-1 px-5 py-4 custom-scrollbar">
+          
+          {/* Broselow-Farb-Schnellwahl */}
+          <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest block mb-2 pointer-events-none">
+            Broselow-Zone wählen
+          </span>
+          <div className="grid grid-cols-3 gap-2 mb-4">
+            {BROSELOW_DATA.map((zone) => {
+              const styleDef = BROSELOW_STYLES[zone.color] || BROSELOW_STYLES.weiss;
+              const isActive = activeZone?.color === zone.color;
+
+              return (
+                <button
+                  key={zone.color}
+                  type="button"
+                  onClick={() => handleSync('kg', zone.avgKg)}
+                  style={{ backgroundColor: styleDef.bg, color: styleDef.text }}
+                  className={`flex flex-col items-center justify-center py-2 px-1 rounded-xl transition-all duration-150 cursor-pointer ${styleDef.extraClass || ''} ${
+                    isActive
+                      ? 'ring-2 ring-slate-900 ring-offset-2 scale-[1.03] shadow-md opacity-100'
+                      : 'opacity-80 hover:opacity-100 shadow-xs'
+                  }`}
+                >
+                  <span className="text-[12px] font-black tracking-wide uppercase leading-tight pointer-events-none">
+                    {zone.label}
+                  </span>
+                  <span className="text-[9px] font-bold opacity-90 mt-0.5 tabular-nums pointer-events-none">
+                    {zone.avgKg} kg · {zone.cm} cm
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
-          {/* Sektion 2: Synchronisierte Slider */}
-          <div className="mb-4">
-            <VitalSliderBlock 
-              label="Alter" 
-              value={vitals.age} 
-              min="0" max="12" 
-              onChange={(val) => handleSync('age', val)}
-              valueText={vitals.age === 0 ? 'Säugling' : `${vitals.age} J.`} 
-            />
-            <VitalSliderBlock 
-              label="Gewicht" 
-              value={vitals.kg} 
-              min="3" max="36" 
-              onChange={(val) => handleSync('kg', val)}
-              valueText={`${vitals.kg} kg`} 
-            />
-            <VitalSliderBlock 
-              label="Größe (Berechnet)" 
-              value={vitals.cm} 
-              min="50" max="155" 
-              readOnly 
-              valueText={`${vitals.cm} cm`} 
-            />
-          </div>
+          {/* 3 aktive, synchronisierte Slider */}
+          <VitalSliderBlock
+            label="Körpergröße (Lineal)"
+            value={vitals.cm}
+            min="50"
+            max="145"
+            step="1"
+            onChange={(val) => handleSync('cm', val)}
+            valueText={`${vitals.cm} cm`}
+          />
+          <VitalSliderBlock
+            label="Gewicht"
+            value={vitals.kg}
+            min="3"
+            max="36"
+            step="0.5"
+            onChange={(val) => handleSync('kg', val)}
+            valueText={`${vitals.kg} kg`}
+          />
+          <VitalSliderBlock
+            label="Alter (geschätzt)"
+            value={vitals.age}
+            min="0"
+            max="12"
+            step="1"
+            onChange={(val) => handleSync('age', val)}
+            valueText={vitals.age === 0 ? 'Säugling' : `${vitals.age} J.`}
+          />
 
-          {/* Sektion 3: Zusammenfassungs-Badge */}
-          <div className="h-8 flex justify-center mb-4 pointer-events-none">
-            {activeZone && (
-              <div id="summary-badge" className="bg-slate-100 text-slate-600 border border-slate-200 text-[10px] font-black uppercase tracking-widest px-5 py-2 rounded-full shadow-sm flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: broselowStyles[activeZone.color]?.bg }}></span>
-                {activeZone.color} • {vitals.kg} kg • {vitals.age === 0 ? 'Säugling' : `${vitals.age} J.`}
+          {/* Summary-Pill */}
+          {activeZone && (
+            <div className="flex justify-center mt-1 mb-4 pointer-events-none">
+              <div className="bg-slate-100 text-slate-700 border border-slate-200 text-[10px] font-black uppercase tracking-wider px-4 py-1.5 rounded-full flex items-center gap-2 tabular-nums">
+                <span
+                  className="w-2.5 h-2.5 rounded-full border border-black/15"
+                  style={{ backgroundColor: BROSELOW_STYLES[activeZone.color]?.bg }}
+                ></span>
+                {activeZone.label} · {vitals.kg} kg · {vitals.cm} cm
               </div>
+            </div>
+          )}
+
+          {/* Aktions-Buttons */}
+          <div className="flex gap-2.5">
+            {isInitialSetup && (
+              <button
+                type="button"
+                onClick={() => setChild(null)}
+                className="flex-1 bg-white border border-slate-200 text-slate-500 rounded-2xl py-3 font-bold uppercase text-[9px] tracking-widest flex flex-col items-center justify-center active:scale-95 transition-transform hover:bg-slate-50 cursor-pointer"
+              >
+                <i className="fa-solid fa-scale-unbalanced text-slate-400 text-xs mb-1 pointer-events-none"></i>
+                <span className="pointer-events-none">Später</span>
+              </button>
             )}
-          </div>
-
-          {/* Sektion 4: Aktions-Buttons */}
-          <div className="flex gap-3">
-            <button 
-              onClick={() => handleStart(false)} 
-              className="flex-1 bg-slate-50 border border-slate-200 text-slate-500 rounded-2xl py-3 font-bold uppercase text-[9px] tracking-widest flex flex-col items-center justify-center active:scale-95 transition-transform hover:bg-slate-100 cursor-pointer"
+            <button
+              type="button"
+              onClick={() => setChild(vitals.kg)}
+              className="flex-[1.8] bg-[#E3000F] text-white rounded-2xl py-3.5 font-black uppercase text-[11px] tracking-widest shadow-[0_6px_18px_rgba(227,0,15,0.25)] active:scale-95 transition-transform flex items-center justify-center gap-2 hover:bg-red-700 cursor-pointer"
             >
-              <i className="fa-solid fa-scale-unbalanced text-slate-400 text-sm mb-1 pointer-events-none"></i>
-              <span className="pointer-events-none">Gewicht später</span>
-            </button>
-            <button 
-              onClick={() => handleStart(true)} 
-              className="flex-[1.5] bg-[#E3000F] text-white rounded-2xl py-3 font-black uppercase text-[11px] tracking-widest shadow-[0_8px_20px_rgba(227,0,15,0.25)] active:scale-95 transition-transform flex items-center justify-center gap-2 hover:bg-red-700 cursor-pointer"
-            >
-              <span className="pointer-events-none">Starten</span>
-              <i className="fa-solid fa-play text-[10px] pointer-events-none"></i>
+              <span className="pointer-events-none">{isInitialSetup ? 'Starten' : 'Übernehmen'}</span>
+              <i className={`fa-solid ${isInitialSetup ? 'fa-play' : 'fa-check'} text-[10px] pointer-events-none`}></i>
             </button>
           </div>
-
         </div>
       </div>
     </div>

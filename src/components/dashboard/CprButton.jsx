@@ -9,7 +9,7 @@ export default function CprButton({ toggleCpr }) {
   useEffect(() => {
     if (state?.isCompressing && state?.compressionCount > 0) {
       setIsFlashing(true);
-      const timer = setTimeout(() => setIsFlashing(false), 150); 
+      const timer = setTimeout(() => setIsFlashing(false), 150);
       return () => clearTimeout(timer);
     }
   }, [state?.compressionCount, state?.isCompressing]);
@@ -17,14 +17,11 @@ export default function CprButton({ toggleCpr }) {
   if (!state) return null;
   const pauseSecs = state.pauseSeconds || 0;
 
-  // ==========================================
-  // STATE 1: BEATMUNGSPHASE (Blau & Lunge)
-  // ==========================================
   if (state.isVentilationPhase) {
     return (
-      <div className="relative pointer-events-auto">
+      <div className="relative pointer-events-auto shrink-0">
         <button
-          onClick={toggleCpr} 
+          onClick={toggleCpr}
           className="w-[85px] h-[85px] rounded-full border-2 flex flex-col items-center justify-center gap-1.5 transition-all bg-cyan-500 text-white border-cyan-400 shadow-[0_0_30px_rgba(6,182,212,0.6)] active:scale-95 cursor-pointer"
         >
           <i className="fa-solid fa-lungs text-[28px] animate-pulse"></i>
@@ -34,15 +31,13 @@ export default function CprButton({ toggleCpr }) {
     );
   }
 
-  // ==========================================
-  // STATE 2: PAUSIERT (Eskalations-Warnung)
-  // ==========================================
   if (!state.isCompressing) {
     const isWarning = pauseSecs >= 5 && pauseSecs < 10;
     const isCritical = pauseSecs >= 10;
+    const hasStarted = state.arrestSeconds > 0;
 
     let btnClass = "bg-white border-slate-100 shadow-[0_10px_25px_rgba(0,0,0,0.05)] text-slate-600";
-    let iconClass = "text-emerald-500"; 
+    let iconClass = "text-emerald-500";
     let badgeClass = "bg-slate-700 text-white border-slate-100";
 
     if (isCritical) {
@@ -56,15 +51,17 @@ export default function CprButton({ toggleCpr }) {
     }
 
     return (
-      <div className="relative pointer-events-auto">
+      <div className="relative pointer-events-auto shrink-0">
         <button
           onClick={toggleCpr}
           className={`w-[85px] h-[85px] rounded-full border-2 flex flex-col items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer ${btnClass}`}
         >
           <i className={`fa-solid fa-play text-[28px] ${iconClass}`}></i>
-          <span className="text-[10px] font-black uppercase tracking-widest leading-none text-center px-1">CPR Fortsetzen</span>
+          <span className="text-[10px] font-black uppercase tracking-widest leading-none text-center px-1">
+            {hasStarted ? 'CPR Fortsetzen' : 'CPR Starten'}
+          </span>
         </button>
-        
+
         {pauseSecs > 0 && (
           <div className={`absolute -top-2 -right-3 text-[11px] font-black px-2.5 h-7 rounded-full flex items-center justify-center shadow-md border-[3px] z-10 ${badgeClass}`}>
             {pauseSecs}s
@@ -74,16 +71,12 @@ export default function CprButton({ toggleCpr }) {
     );
   }
 
-  // ==========================================
-  // STATE 3: LÄUFT (Der Metronom-Modus)
-  // ==========================================
-  
-  const flashClass = isFlashing 
-    ? "bg-red-50 border-red-500 shadow-[0_0_50px_rgba(227,0,15,0.85)]" 
+  const flashClass = isFlashing
+    ? "bg-red-50 border-red-500 shadow-[0_0_50px_rgba(227,0,15,0.85)]"
     : "bg-white border-slate-100 shadow-[0_10px_25px_rgba(0,0,0,0.05)]";
 
   return (
-    <div className="relative pointer-events-auto">
+    <div className="relative pointer-events-auto shrink-0">
       <button
         onClick={toggleCpr}
         className={`w-[85px] h-[85px] rounded-full border-2 flex flex-col items-center justify-center gap-1.5 transition-all active:scale-95 text-slate-600 cursor-pointer ${flashClass}`}
@@ -91,7 +84,7 @@ export default function CprButton({ toggleCpr }) {
         <i className="fa-solid fa-pause text-[28px] text-slate-400"></i>
         <span className="text-[10px] font-black uppercase tracking-widest leading-none text-center px-1">CPR Pausieren</span>
       </button>
-      
+
       {state.cprMode !== 'continuous' && state.compressionCount > 0 && (
         <div className="absolute -top-1 -right-1 w-[28px] h-[28px] text-[12px] font-black bg-slate-700 text-white rounded-full flex items-center justify-center shadow-md border-[2px] border-white z-10">
           {state.compressionCount}

@@ -7,55 +7,69 @@ export default function ViewDecision() {
   const { dispatch, logEvent } = useContext(CprContext);
 
   const handleShockable = () => {
-    logEvent(CPR_CONFIG.EVENTS.PHASE_CHANGE, "Analyse: Schockbar gewählt");
+    logEvent(CPR_CONFIG.EVENTS.PHASE_CHANGE, 'Analyse: Schockbar gewählt');
     dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.JOULE });
   };
 
   const handleNonShockable = () => {
-    logEvent(CPR_CONFIG.EVENTS.PHASE_CHANGE, "Analyse: Nicht Schockbar gewählt");
+    logEvent(CPR_CONFIG.EVENTS.PHASE_CHANGE, 'Analyse: Nicht Schockbar gewählt');
     dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.WAITING_CPR_RESUME });
   };
 
   const handleBack = () => {
-    logEvent(CPR_CONFIG.EVENTS.RESUME, "Analyse abgebrochen – Kompression fortgesetzt");
+    logEvent(CPR_CONFIG.EVENTS.RESUME, 'Analyse abgebrochen – Kompression fortgesetzt');
     dispatch({ type: 'TOGGLE_COMPRESSION', payload: true });
     dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.RUNNING });
   };
 
   return (
-    <div className="absolute inset-0 w-full h-full bg-white flex flex-col items-center justify-center animate-in fade-in duration-300">
-      <div className="absolute top-[45px] w-full flex justify-center">
-        <span className="text-[14px] font-black text-slate-700 uppercase tracking-[0.25em] drop-shadow-sm text-center leading-tight">
-          Rhythmus ist:
+    <div className="absolute inset-0 w-full h-full bg-white flex flex-col items-center justify-between px-7 py-7">
+      <div className="text-center mt-1">
+        <span className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] block mb-0.5">
+          Rhythmusanalyse
         </span>
+        <h2 className="text-[16px] font-black text-slate-800 uppercase tracking-[0.16em]">
+          Rhythmus ist:
+        </h2>
       </div>
-      
-      <div className="absolute top-[100px] w-full flex flex-col items-center gap-3">
-        <button 
-          onClick={handleShockable} 
-          className="w-[85%] max-w-[240px] py-4 bg-[#E3000F] text-white rounded-2xl font-black uppercase tracking-widest text-[14px] shadow-[0_5px_15px_rgba(227,0,15,0.3)] active:scale-95 transition-all flex items-center justify-center gap-3 cursor-pointer"
+
+      <div className="w-full max-w-[245px] flex flex-col gap-3">
+        <button
+          type="button"
+          onClick={handleShockable}
+          className="w-full bg-red-50/70 border-2 border-[#E3000F] text-[#E3000F] rounded-2xl px-3.5 py-3 shadow-xs active:scale-95 transition-all flex items-center gap-3 cursor-pointer hover:bg-red-50"
         >
-          <i className="fa-solid fa-bolt text-lg"></i>
-          <span>Schockbar</span>
+          <div className="w-9 h-9 rounded-full bg-[#E3000F] text-white flex items-center justify-center shrink-0 pointer-events-none">
+            <i className="fa-solid fa-bolt text-sm"></i>
+          </div>
+          <div className="flex flex-col items-start leading-tight pointer-events-none">
+            <span className="text-[13px] font-black uppercase tracking-wider">Schockbar</span>
+            <span className="text-[10px] font-bold text-red-500/80">VF / pulslose VT</span>
+          </div>
         </button>
-        
-        <button 
-          onClick={handleNonShockable} 
-          className="w-[85%] max-w-[240px] py-4 bg-emerald-500 text-white rounded-2xl font-black uppercase tracking-widest text-[14px] shadow-[0_5px_15px_rgba(16,185,129,0.3)] active:scale-95 transition-all flex items-center justify-center gap-3 cursor-pointer"
+
+        <button
+          type="button"
+          onClick={handleNonShockable}
+          className="w-full bg-white border-2 border-slate-300 text-slate-800 rounded-2xl px-3.5 py-3 shadow-xs active:scale-95 transition-all flex items-center gap-3 cursor-pointer hover:bg-slate-50"
         >
-          <i className="fa-solid fa-heart-pulse text-lg"></i>
-          <span>Nicht Schockbar</span>
+          <div className="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 pointer-events-none">
+            <i className="fa-solid fa-wave-square text-sm"></i>
+          </div>
+          <div className="flex flex-col items-start leading-tight pointer-events-none">
+            <span className="text-[13px] font-black uppercase tracking-wider">Nicht schockbar</span>
+            <span className="text-[10px] font-bold text-slate-400">Asystolie / PEA</span>
+          </div>
         </button>
       </div>
-      
-      <div className="absolute bottom-[30px] w-full flex justify-center">
-        <button 
-          onClick={handleBack} 
-          className="px-8 py-2.5 bg-white text-slate-500 rounded-full font-bold uppercase tracking-widest text-[10px] shadow-sm border border-slate-200 active:scale-95 transition-all cursor-pointer"
-        >
-          Zurück
-        </button>
-      </div>
+
+      <button
+        type="button"
+        onClick={handleBack}
+        className="px-7 py-2 bg-white text-slate-400 rounded-full font-bold uppercase tracking-[0.2em] text-[10px] border border-slate-200 active:scale-95 transition-all cursor-pointer hover:bg-slate-50"
+      >
+        Zurück
+      </button>
     </div>
   );
 }
