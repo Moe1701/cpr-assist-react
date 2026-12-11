@@ -51,3 +51,11 @@
 - **Atemweg-Stufenschema (`ViewAirwayMenu`, `ViewAirwayDoc`):** `Beutel-Maske` als Hero-Pill oben, SGA-Gruppe (`i-gel`, `LMA`, `LT`) und `ET-Tubus` fachlich getrennt; platzsparende `×` / `←` Buttons im Kreisbogen (2 Uhr / 10 Uhr).
 - **Orbit-Dashboard (`DashboardShell`, `AdrenalinButton`, `AmiodaronButton`):** Zentrum `240px`, alle 6 Satelliten `84px` auf `176px` Radius; zweizeiliges `AMIO`-Label.
 - **Android Hardware-Zurück-Schutz:** `popstate`-Handler schließt Overlays/Modale sauber schrittweise und verhindert versehentliches Beenden während einer laufenden Reanimation.
+
+---
+
+## 2026-12-11 – Layout-Fix (Orbit 250/74/170, Flow-Kreis, Bottom-Dock) & 4h-Auto-Archiv
+- **Kreis- & Orbit-Proportionen (`CenterDisplay.jsx`, `DashboardShell.jsx`, `AdrenalinButton.jsx`, `AmiodaronButton.jsx`):** Zentrum im Live-Dashboard auf `250px` vergrößert, 6 Satelliten auf `74px` bei `170px` Radius zurückskaliert; Flow-Kreis direkt über Inline-Style auf `min(90vw, 385px)` gesetzt; `Einsatz Starten` einzeilig fixiert.
+- **Kollisionsfreie `×`/`←`-Buttons & Reset-Fix:** Buttons in den oberen Kreisbogen (`top-[8%] left/right-[19%]`) verschoben, `RESET_APP` auf `RESET_ALL` korrigiert.
+- **Android Bottom-Dock:** `min-h-0` auf `<main>` + Orbit-Container und `pb-[max(2.5rem,env(safe-area-inset-bottom))]` gegen Abschneiden über der System-Navigationsleiste.
+- **4-Stunden-Grenze & Auto-Archiv (`CprContext.jsx`, `cprReducer.js`, `useMasterLoop.js`, `SessionTimeoutModal.jsx`):** Automatisches Einfrieren ab 4 Std. Einsatzzeit oder Inaktivität mit Abfrage zum PDF-Export oder sofortigen Löschen; stiller DSGVO-Reset nach 24 Std.

@@ -7,6 +7,7 @@ import CenterDisplay from '../CenterDisplay.jsx';
 import PatientSetupModal from '../PatientSetupModal.jsx';
 import HitsModal from '../views/HitsModal.jsx';
 import ViewLogbook from '../views/ViewLogbook.jsx';
+import SessionTimeoutModal from '../views/SessionTimeoutModal.jsx';
 
 import OutcomeModal from '../views/OutcomeModal.jsx';
 import ViewTermination from '../views/ViewTermination.jsx';
@@ -25,10 +26,10 @@ const SatelliteBtn = ({ icon, label, colorClass = 'bg-white text-slate-500 borde
   <button
     type="button"
     onClick={onClick}
-    className={`w-[84px] h-[84px] rounded-full shadow-sm border-[3px] flex flex-col items-center justify-center gap-1 hover:bg-slate-50 active:scale-95 transition-all cursor-pointer ${colorClass}`}
+    className={`w-[74px] h-[74px] rounded-full shadow-sm border-[3px] flex flex-col items-center justify-center gap-1 hover:bg-slate-50 active:scale-95 transition-all cursor-pointer ${colorClass}`}
   >
-    <i className={`fa-solid ${icon} text-[23px] mb-0.5 pointer-events-none`}></i>
-    <span className="text-[8.5px] font-black uppercase tracking-wider leading-tight text-center px-1.5 pointer-events-none">
+    <i className={`fa-solid ${icon} text-[21px] mb-0.5 pointer-events-none`}></i>
+    <span className="text-[8px] font-black uppercase tracking-wider leading-tight text-center px-1 pointer-events-none">
       {label}
     </span>
   </button>
@@ -130,13 +131,13 @@ export default function DashboardShell() {
           dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.OB_INITIAL_BREATHS });
           keepGuard();
         } else {
-          dispatch({ type: 'RESET_APP' });
+          dispatch({ type: 'RESET_ALL' });
           guardActiveRef.current = false;
         }
         return;
       }
       if (s.appPhase === CPR_CONFIG.PHASES.OB_INITIAL_BREATHS) {
-        dispatch({ type: 'RESET_APP' });
+        dispatch({ type: 'RESET_ALL' });
         guardActiveRef.current = false;
         return;
       }
@@ -200,22 +201,22 @@ export default function DashboardShell() {
         </div>
       </div>
 
-      <div className="flex-1 relative w-full flex items-center justify-center z-30 overflow-visible scale-[0.88] min-[390px]:scale-[0.96] min-[410px]:scale-100 transition-transform">
+      <div className="flex-1 min-h-0 relative w-full flex items-center justify-center z-30 overflow-visible scale-[0.90] min-[380px]:scale-100 transition-transform">
         <OrbitPosition x={0} y={0} zIndex={10}>
           <CenterDisplay />
         </OrbitPosition>
 
         {showSatellites && (
           <>
-            <OrbitPosition x={0} y={-176}>
+            <OrbitPosition x={0} y={-170}>
               <AdrenalinButton />
             </OrbitPosition>
 
-            <OrbitPosition x={152} y={-88}>
+            <OrbitPosition x={147} y={-85}>
               <AmiodaronButton />
             </OrbitPosition>
 
-            <OrbitPosition x={152} y={88}>
+            <OrbitPosition x={147} y={85}>
               <SatelliteBtn
                 icon="fa-clipboard-list"
                 label="Hits Anamnese"
@@ -224,7 +225,7 @@ export default function DashboardShell() {
               />
             </OrbitPosition>
 
-            <OrbitPosition x={0} y={176}>
+            <OrbitPosition x={0} y={170}>
               <SatelliteBtn
                 icon="fa-flag-checkered"
                 label="ROSC / Abbruch"
@@ -233,7 +234,7 @@ export default function DashboardShell() {
               />
             </OrbitPosition>
 
-            <OrbitPosition x={-152} y={88}>
+            <OrbitPosition x={-147} y={85}>
               <SatelliteBtn
                 icon="fa-file-lines"
                 label="Log"
@@ -242,7 +243,7 @@ export default function DashboardShell() {
               />
             </OrbitPosition>
 
-            <OrbitPosition x={-152} y={-88}>
+            <OrbitPosition x={-147} y={-85}>
               <SatelliteBtn
                 icon="fa-droplet"
                 label={state.zugang || 'Zugang'}
@@ -255,14 +256,14 @@ export default function DashboardShell() {
       </div>
 
       {backGuardToast && (
-        <div className="fixed bottom-28 left-1/2 -translate-x-1/2 z-[120] bg-slate-800/95 text-white text-[11px] font-bold px-4 py-2 rounded-full shadow-lg whitespace-nowrap animate-in fade-in duration-200 pointer-events-none">
+        <div className="fixed bottom-32 left-1/2 -translate-x-1/2 z-[120] bg-slate-800/95 text-white text-[11px] font-bold px-4 py-2 rounded-full shadow-lg whitespace-nowrap animate-in fade-in duration-200 pointer-events-none">
           Einsatz läuft – zum Beenden „ROSC / Abbruch“ nutzen
         </div>
       )}
 
-      <div className="absolute bottom-0 w-full h-40 bg-gradient-to-t from-slate-200/90 to-transparent z-10 pointer-events-none"></div>
+      <div className="absolute bottom-0 w-full h-36 bg-gradient-to-t from-slate-200/90 to-transparent z-10 pointer-events-none"></div>
 
-      <div className={`shrink-0 w-full flex justify-between items-center px-3 pb-7 pt-2 z-50 transition-opacity duration-300 pointer-events-none ${!showBottomButtons ? 'opacity-0' : 'opacity-100'}`}>
+      <div className={`shrink-0 w-full flex justify-between items-center px-3 pt-1 pb-[max(2.5rem,env(safe-area-inset-bottom))] z-50 transition-opacity duration-300 pointer-events-none ${!showBottomButtons ? 'opacity-0' : 'opacity-100'}`}>
         <AirwayButton />
         <BottomStatusDock />
         <CprButton toggleCpr={toggleCpr} />
@@ -271,6 +272,7 @@ export default function DashboardShell() {
       {state.isPatientModalOpen && <PatientSetupModal />}
       {state.isHitsModalOpen && <HitsModal />}
       {state.isLogModalOpen && <ViewLogbook />}
+      <SessionTimeoutModal />
 
       <OutcomeModal />
       <ViewRosc />

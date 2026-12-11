@@ -63,46 +63,46 @@ export default function AdrenalinButton() {
   };
 
   const strokeWidth = 4;
-  const radius = 42 - strokeWidth / 2;
+  const radius = 37 - strokeWidth / 2;
   const circumference = 2 * Math.PI * radius;
   const progress = isActive ? state.adrSeconds / 240 : 0;
   const strokeDasharray = `${circumference * progress} ${circumference}`;
   const hasWeightWarning = dose.includes('??');
 
   return (
-    <div className="relative pointer-events-auto w-[84px] h-[84px]">
+    <div className="relative pointer-events-auto w-[74px] h-[74px]">
       <button
         type="button"
         onClick={handleClick}
         className={`w-full h-full rounded-full shadow-sm border-[3px] flex flex-col items-center justify-center gap-1 active:scale-95 transition-all overflow-hidden relative cursor-pointer ${isActive ? 'bg-white border-slate-100' : 'bg-white border-emerald-500 hover:bg-slate-50'}`}
       >
         {isActive && (
-          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 84 84">
-            <circle cx="42" cy="42" r={radius} fill="none" stroke="#f1f5f9" strokeWidth={strokeWidth} transform="rotate(-90 42 42)" />
+          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 74 74">
+            <circle cx="37" cy="37" r={radius} fill="none" stroke="#f1f5f9" strokeWidth={strokeWidth} transform="rotate(-90 37 37)" />
             <circle
-              cx="42" cy="42" r={radius} fill="none" stroke="#E3000F" strokeWidth={strokeWidth}
-              strokeDasharray={strokeDasharray} strokeLinecap="round" transform="rotate(-90 42 42)"
+              cx="37" cy="37" r={radius} fill="none" stroke="#E3000F" strokeWidth={strokeWidth}
+              strokeDasharray={strokeDasharray} strokeLinecap="round" transform="rotate(-90 37 37)"
               className="transition-all duration-1000 ease-linear"
             />
           </svg>
         )}
 
         <div className={`absolute inset-0 flex flex-col items-center justify-center w-full h-full transition-opacity duration-200 pointer-events-none ${isActive ? 'opacity-0' : 'opacity-100'}`}>
-          <i className={`fa-solid fa-syringe text-[23px] mb-1 ${hasWeightWarning ? 'text-[#E3000F]' : 'text-emerald-600'}`}></i>
-          <span className={`text-[10px] font-black tracking-wider leading-none text-center px-1 ${hasWeightWarning ? 'text-[#E3000F]' : 'text-emerald-700'}`}>
+          <i className={`fa-solid fa-syringe text-[21px] mb-0.5 ${hasWeightWarning ? 'text-[#E3000F]' : 'text-emerald-600'}`}></i>
+          <span className={`text-[9.5px] font-black tracking-wider leading-none text-center px-1 ${hasWeightWarning ? 'text-[#E3000F]' : 'text-emerald-700'}`}>
             {hasWeightWarning ? '?? µg' : dose}
           </span>
         </div>
 
         {isActive && (
-          <div className={`absolute inset-0 flex items-center justify-center w-full h-full z-30 rounded-full bg-white/70 backdrop-blur-[1px] text-[17px] font-black tracking-tighter tabular-nums pointer-events-none ${isWarning ? 'text-[#E3000F] animate-pulse' : 'text-slate-700'}`}>
+          <div className={`absolute inset-0 flex items-center justify-center w-full h-full z-30 rounded-full bg-white/70 backdrop-blur-[1px] text-[15px] font-black tracking-tighter tabular-nums pointer-events-none ${isWarning ? 'text-[#E3000F] animate-pulse' : 'text-slate-700'}`}>
             {formatTime(remaining)}
           </div>
         )}
       </button>
 
       {state.adrCount > 0 && (
-        <div className="absolute -top-2 -right-2 bg-[#E3000F] text-white text-[12px] font-black px-2 min-w-[26px] h-7 flex items-center justify-center rounded-full shadow-md border-2 border-white z-40 pointer-events-none">
+        <div className="absolute -top-2 -right-2 bg-[#E3000F] text-white text-[11px] font-black px-1.5 min-w-[24px] h-6 flex items-center justify-center rounded-full shadow-md border-2 border-white z-40 pointer-events-none">
           {state.adrCount}
         </div>
       )}

@@ -15,12 +15,12 @@ export default function ViewObInitialBreaths() {
   };
 
   return (
-    <div className="absolute inset-0 w-full h-full bg-white flex flex-col items-center justify-center px-8 py-7 text-center">
+    <div className="absolute inset-0 w-full h-full bg-white flex flex-col items-center justify-center px-8 pt-10 pb-6 text-center">
       <button
         type="button"
-        onClick={() => dispatch({ type: 'RESET_APP' })}
+        onClick={() => dispatch({ type: 'RESET_ALL' })}
         title="Zurück zur Patientenwahl"
-        className="absolute top-[14%] left-[14%] w-9 h-9 bg-slate-50 border border-slate-200 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center active:scale-90 transition-all z-20 cursor-pointer shadow-xs"
+        className="absolute top-[8%] left-[19%] w-9 h-9 bg-slate-50 border border-slate-200 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center active:scale-90 transition-all z-20 cursor-pointer shadow-xs"
       >
         <i className="fa-solid fa-arrow-left text-xs pointer-events-none"></i>
       </button>

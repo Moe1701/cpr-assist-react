@@ -13,56 +13,55 @@ import ViewZugang from './views/ViewZugang.jsx';
 import ViewMedsMenu from './views/ViewMedsMenu.jsx';
 
 export default function CenterDisplay() {
-  
-  const { 
-    state, formatCprTime, handleManualAnalyze, 
+  const {
+    state, formatCprTime, handleManualAnalyze,
     remaining, ringColor, warningText, textColor, isPulsing, isEscalated,
-    radius, strokeDasharray, strokeWidth, displayJoule 
+    radius, strokeDasharray, strokeWidth, displayJoule
   } = useCenterEngine();
 
   const isSmallCircle = state.appPhase === CPR_CONFIG.PHASES.RUNNING;
-  const circleSize = isSmallCircle ? '224px' : '330px';
+  const circleSize = isSmallCircle ? '250px' : 'min(90vw, 385px)';
 
   const renderPhase = () => {
     switch (state.appPhase) {
-      
-      case CPR_CONFIG.PHASES.RUNNING: 
+      case CPR_CONFIG.PHASES.RUNNING:
         return (
-          <button 
+          <button
+            type="button"
             onClick={handleManualAnalyze}
-            className={`w-full h-full flex flex-col items-center justify-center p-5 rounded-full transition-all relative overflow-hidden cursor-pointer ${isEscalated ? 'bg-red-50 shadow-[inset_0_0_40px_rgba(227,0,15,0.15)]' : 'bg-white shadow-[inset_0_0_20px_rgba(0,0,0,0.02)] hover:bg-slate-50 active:scale-95'}`}
+            className={`w-full h-full flex flex-col items-center justify-center p-6 rounded-full transition-all relative overflow-hidden cursor-pointer ${isEscalated ? 'bg-red-50 shadow-[inset_0_0_40px_rgba(227,0,15,0.15)]' : 'bg-white shadow-[inset_0_0_20px_rgba(0,0,0,0.02)] hover:bg-slate-50 active:scale-95'}`}
           >
             <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r={radius} fill="none" stroke={isEscalated ? "#fee2e2" : "#f8fafc"} strokeWidth={strokeWidth} transform="rotate(-90 50 50)" className="transition-colors duration-500" />
+              <circle cx="50" cy="50" r={radius} fill="none" stroke={isEscalated ? '#fee2e2' : '#f8fafc'} strokeWidth={strokeWidth} transform="rotate(-90 50 50)" className="transition-colors duration-500" />
               <circle
-                  cx="50" cy="50" r={radius}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={strokeWidth}
-                  strokeDasharray={strokeDasharray}
-                  strokeLinecap="round"
-                  transform="rotate(-90 50 50)"
-                  className={`transition-all duration-1000 ease-linear ${ringColor}`}
+                cx="50" cy="50" r={radius}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={strokeWidth}
+                strokeDasharray={strokeDasharray}
+                strokeLinecap="round"
+                transform="rotate(-90 50 50)"
+                className={`transition-all duration-1000 ease-linear ${ringColor}`}
               />
             </svg>
-            
-            <div className={`text-[54px] font-black tracking-tighter leading-none font-mono tabular-nums z-10 transition-colors duration-500 ${isEscalated ? 'text-[#E3000F]' : 'text-[#1e293b]'}`}>
-               {formatCprTime(remaining)}
+
+            <div className={`text-[66px] font-black tracking-tighter leading-none font-mono tabular-nums z-10 transition-colors duration-500 ${isEscalated ? 'text-[#E3000F]' : 'text-[#1e293b]'}`}>
+              {formatCprTime(remaining)}
             </div>
 
-            <div className="h-[26px] mt-2 mb-1 flex items-center justify-center z-10 w-full px-2">
+            <div className="h-[28px] mt-2.5 mb-1 flex items-center justify-center z-10 w-full">
               {isEscalated ? (
-                <div className="bg-[#E3000F] text-white px-3 py-1 rounded-full text-[10px] font-black tracking-widest animate-pulse shadow-lg whitespace-nowrap">
+                <div className="bg-[#E3000F] text-white px-4 py-1.5 rounded-full text-[12px] font-black tracking-widest animate-pulse shadow-lg scale-105">
                   {warningText}
                 </div>
               ) : (
-                <div className={`text-[10px] font-black uppercase tracking-wider transition-all duration-300 ${textColor} ${isPulsing ? 'animate-pulse scale-105' : ''} text-center leading-tight`}>
+                <div className={`text-[11px] font-black uppercase tracking-widest transition-all duration-300 ${textColor} ${isPulsing ? 'animate-pulse scale-105' : ''} text-center leading-tight`}>
                   {warningText}
                 </div>
               )}
             </div>
-            
-            <div className={`flex items-center justify-center gap-3 text-[14px] font-black tracking-widest z-10 w-full mt-1 ${isEscalated ? 'opacity-50' : 'opacity-100'} transition-opacity`}>
+
+            <div className={`flex items-center justify-center gap-3 text-[15px] font-black tracking-widest z-10 w-full mt-1 ${isEscalated ? 'opacity-50' : 'opacity-100'} transition-opacity`}>
               <span className="text-amber-500 flex items-center gap-1.5">
                 <i className="fa-solid fa-bolt"></i> {state.shockCount || 0}
               </span>
@@ -73,7 +72,7 @@ export default function CenterDisplay() {
             </div>
           </button>
         );
-      
+
       case CPR_CONFIG.PHASES.AIRWAY_MENU: return <ViewAirwayMenu />;
       case CPR_CONFIG.PHASES.AIRWAY_DOC: return <ViewAirwayDoc />;
       case CPR_CONFIG.PHASES.DECISION: return <ViewDecision />;
@@ -88,15 +87,15 @@ export default function CenterDisplay() {
   return (
     <div className="relative flex flex-col items-center justify-center transition-all duration-500">
       {state.appPhase === CPR_CONFIG.PHASES.ONBOARDING && (
-        <div className="absolute -top-[75px] w-full flex flex-col items-center justify-center text-center animate-in fade-in slide-in-from-bottom-4 duration-500 z-10">
-           <h1 className="text-[31px] font-black text-slate-800 uppercase tracking-[0.2em] drop-shadow-sm leading-none mb-1">
-             Einsatz Starten
-           </h1>
-           <div className="w-12 h-[3px] bg-[#E3000F] rounded-full opacity-80 mt-2"></div>
+        <div className="absolute -top-[74px] left-1/2 -translate-x-1/2 flex flex-col items-center justify-center text-center whitespace-nowrap animate-in fade-in slide-in-from-bottom-4 duration-500 z-10">
+          <h1 className="text-[29px] font-black text-slate-800 uppercase tracking-[0.16em] drop-shadow-sm leading-none">
+            Einsatz Starten
+          </h1>
+          <div className="w-14 h-[3px] bg-[#E3000F] rounded-full opacity-90 mt-2.5"></div>
         </div>
       )}
 
-      <div 
+      <div
         style={{ width: circleSize, height: circleSize }}
         className={`rounded-full border-4 flex items-center justify-center relative overflow-hidden shrink-0 transition-all duration-500 mx-auto z-20 ${state.appPhase === CPR_CONFIG.PHASES.RUNNING && isEscalated ? 'shadow-[0_0_50px_rgba(227,0,15,0.4)] border-red-200 bg-red-50' : 'shadow-[0_15px_40px_rgba(0,0,0,0.08)] border-slate-100 bg-white'}`}
       >
@@ -105,5 +104,3 @@ export default function CenterDisplay() {
     </div>
   );
 }
-
-

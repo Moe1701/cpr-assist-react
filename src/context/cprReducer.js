@@ -6,51 +6,55 @@ export const initialState = {
   previousAppPhase: null,
   isPediatric: false,
   patientWeight: null,
-  cprMode: 'continuous', 
-  
-  bpm: 110,         
-  isMuted: false,   
-  shockCount: 0, 
-  lastJoule: null,  
-  
-  startTime: null,         
-  isPatientModalOpen: false, 
-  isHitsModalOpen: false, 
+  cprMode: 'continuous',
+
+  bpm: 110,
+  isMuted: false,
+  shockCount: 0,
+  lastJoule: null,
+
+  startTime: null,
+  isGridVisible: false,
+  isPatientModalOpen: false,
+  isAirwayModalOpen: false,
+  isHitsModalOpen: false,
   isLogModalOpen: false,
-  isOutcomeModalOpen: false, 
-  abbruchReason: null,       
-  
-  missionSeconds: 0, 
-  cprSeconds: 0, 
-  cycleSeconds: 0, 
+  isOutcomeModalOpen: false,
+  isSessionExpired: false,
+  abbruchReason: null,
+
+  missionSeconds: 0,
+  cprSeconds: 0,
+  cycleSeconds: 0,
   roscSeconds: 0,
-  
+
   isCompressing: false,
-  pauseSeconds: 0, 
+  pauseSeconds: 0,
   isVentilationPhase: false,
   compressionCount: 0,
-  
+
   airwayEstablished: false,
-  airwayType: null,         
-  airwaySize: null,         
-  airwayDepth: null,        
-  zugang: null, 
-  
+  airwayType: null,
+  airwaySize: null,
+  airwayDepth: null,
+  zugang: null,
+
   adrSeconds: 0,
   adrCount: 0,
-  amioCount: 0, 
-  
-  compressingSeconds: 0, 
-  arrestSeconds: 0,      
+  amioCount: 0,
+
+  compressingSeconds: 0,
+  arrestSeconds: 0,
   currentCcfPercent: 100,
-  events: [],      
-  
-  hitsStatus: {}, 
+  events: [],
+  reminders: [],
+
+  hitsStatus: {},
   roscChecklist: {},
   anamneseData: {
     alter: '', gewicht: '',
     beobachtet: null, laienrea: null, brustschmerz: null, therapie: null,
-    sampler: { s: "", a: "", m: "", p: "", l: "", e: "", r: "" }
+    sampler: { s: '', a: '', m: '', p: '', l: '', e: '', r: '' }
   }
 };
 
@@ -60,7 +64,7 @@ export function cprReducer(state, action) {
       const overlays = [CPR_CONFIG.PHASES.AIRWAY_MENU, CPR_CONFIG.PHASES.AIRWAY_DOC, CPR_CONFIG.PHASES.ZUGANG, CPR_CONFIG.PHASES.MEDS_MENU];
       const isGoingToOverlay = overlays.includes(action.payload);
       const isComingFromOverlay = overlays.includes(state.appPhase);
-      
+
       let prevPhase = state.previousAppPhase;
       if (isGoingToOverlay && !isComingFromOverlay) {
         prevPhase = state.appPhase;
@@ -69,32 +73,41 @@ export function cprReducer(state, action) {
     }
     case 'SET_BPM': return { ...state, bpm: action.payload };
     case 'TOGGLE_MUTE': return { ...state, isMuted: !state.isMuted };
-    case 'RECORD_SHOCK': return { ...state, shockCount: state.shockCount + 1, lastJoule: action.payload }; 
-    case 'SET_PEDIATRIC_DATA': return { 
-        ...state, 
-        isPediatric: action.payload.isPediatric, patientWeight: action.payload.patientWeight,
-        cprMode: state.startTime ? state.cprMode : 'continuous',
-        startTime: state.startTime || new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }),
-        anamneseData: { ...state.anamneseData, gewicht: action.payload.patientWeight || '' }
-      };
+    case 'RECORD_SHOCK': return { ...state, shockCount: state.shockCount + 1, lastJoule: action.payload };
+    case 'SET_PEDIATRIC_DATA': return {
+      ...state,
+      isPediatric: action.payload.isPediatric,
+      patientWeight: action.payload.patientWeight,
+      cprMode: state.startTime ? state.cprMode : 'continuous',
+      startTime: state.startTime || new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }),
+      anamneseData: { ...state.anamneseData, gewicht: action.payload.patientWeight || '' }
+    };
     case 'SET_CPR_MODE': return { ...state, cprMode: action.payload };
     case 'TOGGLE_PATIENT_MODAL': return { ...state, isPatientModalOpen: action.payload };
-    case 'TOGGLE_HITS_MODAL': return { ...state, isHitsModalOpen: action.payload }; 
+    case 'TOGGLE_AIRWAY_MODAL': return { ...state, isAirwayModalOpen: action.payload };
+    case 'TOGGLE_HITS_MODAL': return { ...state, isHitsModalOpen: action.payload };
     case 'TOGGLE_LOG_MODAL': return { ...state, isLogModalOpen: action.payload };
     case 'TOGGLE_OUTCOME_MODAL': return { ...state, isOutcomeModalOpen: action.payload };
+    case 'SET_SESSION_EXPIRED':
+      return {
+        ...state,
+        isSessionExpired: action.payload,
+        isCompressing: action.payload ? false : state.isCompressing
+      };
     case 'SET_ABBRUCH_REASON': return { ...state, abbruchReason: action.payload };
+    case 'TOGGLE_GRID': return { ...state, isGridVisible: !state.isGridVisible };
     case 'LOG_EVENT': return { ...state, events: [...state.events, action.payload] };
-    
+
     case 'UNDO_LAST_EVENT': {
       if (state.events.length === 0) return state;
       const lastEvent = state.events[state.events.length - 1];
       const newEvents = state.events.slice(0, -1);
-      
+
       let newAdr = state.adrCount;
       let newAmio = state.amioCount;
       let newShock = state.shockCount;
       let newAdrSecs = state.adrSeconds;
-      
+
       const txt = lastEvent.fullEntry.toLowerCase();
       if (txt.includes('adrenalin')) {
         newAdr = Math.max(0, newAdr - 1);
@@ -116,22 +129,22 @@ export function cprReducer(state, action) {
       return { ...state, events: newEvents, amioCount: Math.max(0, state.amioCount - 1) };
     }
 
-    case 'CLEANUP_RE_ARREST': 
-      return { 
-        ...state, 
-        roscSeconds: 0, 
+    case 'CLEANUP_RE_ARREST':
+      return {
+        ...state,
+        roscSeconds: 0,
         cycleSeconds: 0,
-        roscChecklist: {}, 
-        isCompressing: false, 
-        appPhase: CPR_CONFIG.PHASES.RUNNING 
+        roscChecklist: {},
+        isCompressing: false,
+        appPhase: CPR_CONFIG.PHASES.RUNNING
       };
     case 'TOGGLE_COMPRESSION': return { ...state, isCompressing: action.payload, pauseSeconds: action.payload ? 0 : state.pauseSeconds };
     case 'SET_COMPRESSION_COUNT': return { ...state, compressionCount: action.payload };
     case 'SET_VENTILATION_PHASE': return { ...state, isVentilationPhase: action.payload };
-    case 'SET_AIRWAY': 
+    case 'SET_AIRWAY':
       if (typeof action.payload === 'boolean') return { ...state, airwayEstablished: action.payload };
       return { ...state, airwayEstablished: action.payload.established, airwayType: action.payload.type || null, airwaySize: action.payload.size || null, airwayDepth: action.payload.depth || null };
-    case 'SET_AIRWAY_TYPE': return { ...state, airwayType: action.payload }; 
+    case 'SET_AIRWAY_TYPE': return { ...state, airwayType: action.payload };
     case 'SET_ZUGANG': return { ...state, zugang: action.payload };
     case 'GIVE_ADRENALIN': return { ...state, adrCount: state.adrCount + 1, adrSeconds: 1 };
     case 'GIVE_AMIODARON': return { ...state, amioCount: state.amioCount + 1 };
@@ -142,26 +155,24 @@ export function cprReducer(state, action) {
       return { ...state, anamneseData: action.payload, patientWeight: nextWeight };
     }
     case 'TOGGLE_ROSC_ITEM': return { ...state, roscChecklist: { ...state.roscChecklist, [action.payload]: !state.roscChecklist[action.payload] } };
-    case 'TICK_ROSC': return { ...state, roscSeconds: state.roscSeconds + (action.payload || 1) };
+    case 'TICK_ROSC': return { ...state, roscSeconds: state.roscSeconds + 1 };
     case 'RESET_ROSC_TIMER': return { ...state, roscSeconds: 0 };
     case 'TICK_ADR': {
-      const step = action.payload || 1;
       if (state.adrSeconds > 0) {
-        const nextAdr = state.adrSeconds + step;
+        const nextAdr = state.adrSeconds + 1;
         if (nextAdr >= 240) return { ...state, adrSeconds: 0 };
         return { ...state, adrSeconds: nextAdr };
       }
       return state;
     }
-    case 'TICK_MISSION': return { ...state, missionSeconds: state.missionSeconds + (action.payload || 1) };
-    case 'TICK_CYCLE': return { ...state, cycleSeconds: state.cycleSeconds + (action.payload || 1) };
+    case 'TICK_MISSION': return { ...state, missionSeconds: state.missionSeconds + 1 };
+    case 'TICK_CYCLE': return { ...state, cycleSeconds: state.cycleSeconds + 1 };
     case 'RESET_CYCLE': return { ...state, cycleSeconds: 0 };
     case 'TICK_CCF': {
-      const step = action.payload.delta || 1;
-      const newArrest = state.arrestSeconds + step;
-      const newComp = action.payload.isCompressing ? state.compressingSeconds + step : state.compressingSeconds;
-      const newCpr = action.payload.isCompressing ? state.cprSeconds + step : state.cprSeconds;
-      const newPause = (!action.payload.isCompressing && !action.payload.isVentilationPhase) ? state.pauseSeconds + step : state.pauseSeconds;
+      const newArrest = state.arrestSeconds + 1;
+      const newComp = action.payload.isCompressing ? state.compressingSeconds + 1 : state.compressingSeconds;
+      const newCpr = action.payload.isCompressing ? state.cprSeconds + 1 : state.cprSeconds;
+      const newPause = (!action.payload.isCompressing && !action.payload.isVentilationPhase) ? state.pauseSeconds + 1 : state.pauseSeconds;
       return {
         ...state,
         arrestSeconds: newArrest,
@@ -171,18 +182,7 @@ export function cprReducer(state, action) {
         currentCcfPercent: Math.min(100, Math.round((newComp / newArrest) * 100))
       };
     }
-    case 'LOAD_DEMO_STATE':
-      return {
-        ...initialState,
-        ...action.payload,
-        isPatientModalOpen: false,
-        isHitsModalOpen: false,
-        isLogModalOpen: false,
-        isOutcomeModalOpen: false
-      };
-    case 'PATCH_DEV_STATE':
-      return { ...state, ...action.payload };
-    case 'RESET_ALL': return initialState;
+    case 'RESET_ALL': return { ...initialState };
     default: return state;
   }
 }

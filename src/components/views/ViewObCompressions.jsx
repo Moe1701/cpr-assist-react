@@ -22,17 +22,17 @@ export default function ViewObCompressions() {
     if (state.isPediatric) {
       dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.OB_INITIAL_BREATHS });
     } else {
-      dispatch({ type: 'RESET_APP' });
+      dispatch({ type: 'RESET_ALL' });
     }
   };
 
   return (
-    <div className="absolute inset-0 w-full h-full bg-white flex flex-col items-center justify-center px-8 py-7 text-center">
+    <div className="absolute inset-0 w-full h-full bg-white flex flex-col items-center justify-center px-8 pt-10 pb-6 text-center">
       <button
         type="button"
         onClick={handleBack}
         title="Zurück"
-        className="absolute top-[14%] left-[14%] w-9 h-9 bg-slate-50 border border-slate-200 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center active:scale-90 transition-all z-20 cursor-pointer shadow-xs"
+        className="absolute top-[8%] left-[19%] w-9 h-9 bg-slate-50 border border-slate-200 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center active:scale-90 transition-all z-20 cursor-pointer shadow-xs"
       >
         <i className="fa-solid fa-arrow-left text-xs pointer-events-none"></i>
       </button>
@@ -51,7 +51,7 @@ export default function ViewObCompressions() {
       <button
         type="button"
         onClick={handleConfirmCompressions}
-        className="w-full max-w-[265px] h-[60px] bg-[#E3000F] text-white rounded-full font-black uppercase tracking-[0.12em] text-[14px] shadow-[0_10px_24px_rgba(227,0,15,0.28)] active:scale-95 transition-all flex items-center justify-center gap-3 cursor-pointer hover:bg-red-700"
+        className="w-full max-w-[270px] h-[60px] bg-[#E3000F] text-white rounded-full font-black uppercase tracking-[0.12em] text-[14px] shadow-[0_10px_24px_rgba(227,0,15,0.28)] active:scale-95 transition-all flex items-center justify-center gap-3 cursor-pointer hover:bg-red-700"
       >
         <i className="fa-solid fa-play text-sm pointer-events-none"></i>
         <span className="pointer-events-none">Kompression starten</span>

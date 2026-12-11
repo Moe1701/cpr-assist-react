@@ -35,12 +35,12 @@ export default function ViewAirwayMenu() {
   };
 
   return (
-    <div className="absolute inset-0 w-full h-full bg-white flex flex-col items-center justify-center px-7 py-6 animate-in zoom-in-95 duration-200">
+    <div className="absolute inset-0 w-full h-full bg-white flex flex-col items-center justify-center px-7 pt-12 pb-6 animate-in zoom-in-95 duration-200">
       <button
         type="button"
         onClick={() => dispatch({ type: 'SET_PHASE', payload: returnPhase })}
         title="Schließen"
-        className="absolute top-[14%] right-[14%] w-9 h-9 bg-slate-50 border border-slate-200 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center active:scale-90 transition-all z-20 cursor-pointer shadow-xs"
+        className="absolute top-[8%] right-[19%] w-9 h-9 bg-slate-50 border border-slate-200 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center active:scale-90 transition-all z-20 cursor-pointer shadow-xs"
       >
         <i className="fa-solid fa-xmark text-sm pointer-events-none"></i>
       </button>
@@ -138,3 +138,4 @@ export default function ViewAirwayMenu() {
     </div>
   );
 }
+
