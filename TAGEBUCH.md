@@ -59,3 +59,16 @@
 - **Kollisionsfreie `×`/`←`-Buttons & Reset-Fix:** Buttons in den oberen Kreisbogen (`top-[8%] left/right-[19%]`) verschoben, `RESET_APP` auf `RESET_ALL` korrigiert.
 - **Android Bottom-Dock:** `min-h-0` auf `<main>` + Orbit-Container und `pb-[max(2.5rem,env(safe-area-inset-bottom))]` gegen Abschneiden über der System-Navigationsleiste.
 - **4-Stunden-Grenze & Auto-Archiv (`CprContext.jsx`, `cprReducer.js`, `useMasterLoop.js`, `SessionTimeoutModal.jsx`):** Automatisches Einfrieren ab 4 Std. Einsatzzeit oder Inaktivität mit Abfrage zum PDF-Export oder sofortigen Löschen; stiller DSGVO-Reset nach 24 Std.
+
+---
+
+## 2026-12-11 – Tagesabschluss: Medical-Grade UI, Orbit 250/74/170, Android-UX & 4h-Auto-Archiv
+- **Farb- & Designsystem („Medical Grade White“):** Weiß/Slate als Basis, Signalrot `#E3000F` für kritische Aktionen/Alarme, Smaragdgrün für aktiv/stabil, Cyan für Atemweg/Beatmung, Indigo für Pädiatrie. Gelbe Zwischen-Warnstufen entfernt (`ViewJoule`, `BottomStatusDock`, `CprButton`, `AirwayButton`); Gelb nur noch im `CPR Modus`-Schalter oben.
+- **Start-, Flow- & EKG-Screens:** Flow-Kreise dynamisch auf `min(90vw, 385px)` (`CenterDisplay.jsx`, `ViewObPatient.jsx`); einzeiliges `Einsatz Starten`; doppelter Start-Button auf `Kompression gestartet?` entfernt; schwarzer Button auf `1. Rhythmuscheck` durch `#E3000F` + eigenes P-QRS-T EKG-SVG ersetzt.
+- **Atemweg-Stufenschema (`ViewAirwayMenu.jsx`, `ViewAirwayDoc.jsx`):** Fachlich gegliedert in Stufe 1 `Beutel-Maske` (Hero-Pill, `Initial · 30:2/15:2`), Stufe 2 SGA (`i-gel`, `LMA`, `LT`) und Stufe 3 `ET-Tubus` – volle Einzeldokumentation inkl. Größen-/Tiefen-Menü erhalten.
+- **Dashboard-Orbit & Android-Safe-Area (`DashboardShell.jsx`, `App.jsx`):** Zentrum `250px`, 6 Satelliten `74px` (inkl. zweizeiligem `AMIO / 300 mg`), Radius `170px`. Kollisionsfreie `×`/`←`-Buttons im oberen Kreisbogen (`top-[8%] left/right-[19%]`), `RESET_ALL`-Fix, `min-h-0` + `env(safe-area-inset-bottom)` gegen abgeschnittenes Bottom-Dock.
+- **Android Zurück-Schutz & 4h-Auto-Archiv:** `popstate`-Handler schließt Modale/Overlays schrittweise und schützt laufende Reanimationen vor versehentlichem Beenden. `CprContext.jsx`, `useMasterLoop.js` und `SessionTimeoutModal.jsx` frieren Einsätze nach 4 Std. Laufzeit/Inaktivität automatisch ein (Export/Debriefing oder Löschen & Neu starten; stiller DSGVO-Reset nach 24 Std.).
+- **Offen / Nächste Schritte:**
+  - Live-Check der aktuellen Vercel-Version auf großem Android-Display (Orbit 250/74/170, `×`/`←`-Position, Bottom-Dock, Android-Zurück).
+  - Restliche Kreis-Overlays (`ViewZugang.jsx`, `ViewMedsMenu.jsx`) optisch an `top-[8%]` `×`/`←` und Medical-Grade-White anpassen.
+  - Optional: Leere Medikamenten-Kategorien in `src/config/medsConfig.js` (*Katecholamine*, *Narkotika/Sedativa*) befüllen.
