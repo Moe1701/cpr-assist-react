@@ -20,7 +20,7 @@ export default function ViewObInitialBreaths() {
         type="button"
         onClick={() => dispatch({ type: 'RESET_ALL' })}
         title="Zurück zur Patientenwahl"
-        className="absolute top-[8%] left-[19%] w-9 h-9 bg-slate-50 border border-slate-200 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center active:scale-90 transition-all z-20 cursor-pointer shadow-xs"
+        className="absolute top-4 left-1/2 -translate-x-1/2 w-9 h-9 bg-slate-50 border border-slate-200 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center active:scale-90 transition-all z-20 cursor-pointer shadow-xs"
       >
         <i className="fa-solid fa-arrow-left text-xs pointer-events-none"></i>
       </button>
@@ -28,10 +28,7 @@ export default function ViewObInitialBreaths() {
       <span className="text-[11px] font-black text-indigo-500 uppercase tracking-[0.2em] mb-1">
         Pädiatrie
       </span>
-      <h2 className="text-[21px] font-black text-slate-800 uppercase tracking-[0.12em] leading-snug mb-1.5">
-        5 Initiale<br />Beatmungen
-      </h2>
-      <p className="text-[11px] font-semibold text-slate-400 mb-6">
+      <p className="text-[12px] font-semibold text-slate-400 mb-6">
         Vor Beginn der Kompression dokumentieren
       </p>
 

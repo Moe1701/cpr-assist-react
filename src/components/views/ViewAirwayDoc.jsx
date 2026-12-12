@@ -38,21 +38,14 @@ export default function ViewAirwayDoc() {
         type="button"
         onClick={() => dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.AIRWAY_MENU })}
         title="Zurück zur Atemwegswahl"
-        className="absolute top-[8%] left-[19%] w-9 h-9 bg-slate-50 border border-slate-200 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center active:scale-90 transition-all z-20 cursor-pointer shadow-xs"
+        className="absolute top-3.5 left-1/2 -translate-x-1/2 w-9 h-9 bg-slate-50 border border-slate-200 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center active:scale-90 transition-all z-20 cursor-pointer shadow-xs"
       >
         <i className="fa-solid fa-arrow-left text-xs pointer-events-none"></i>
       </button>
 
-      <span className="text-[10px] font-black text-cyan-600 uppercase tracking-[0.2em] mb-0.5">
-        Atemwegs-Doku
-      </span>
-      <h2 className="text-[20px] font-black text-slate-800 uppercase tracking-[0.12em] text-center mb-1">
-        {state.airwayType || 'Invasiv'}
-      </h2>
-
       <div className="flex items-center gap-1.5 text-slate-400 mb-4">
         <i className="fa-solid fa-circle-info text-[10px]"></i>
-        <span className="text-[9.5px] font-bold uppercase tracking-wider">etCO2 &amp; Cuffdruck prüfen</span>
+        <span className="text-[10px] font-bold uppercase tracking-wider">etCO2 &amp; Cuffdruck prüfen</span>
       </div>
 
       <div className="w-full max-w-[245px] flex flex-col gap-2.5 mb-5">
@@ -97,4 +90,3 @@ export default function ViewAirwayDoc() {
     </div>
   );
 }
-

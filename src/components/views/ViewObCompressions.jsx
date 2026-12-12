@@ -32,26 +32,23 @@ export default function ViewObCompressions() {
         type="button"
         onClick={handleBack}
         title="Zurück"
-        className="absolute top-[8%] left-[19%] w-9 h-9 bg-slate-50 border border-slate-200 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center active:scale-90 transition-all z-20 cursor-pointer shadow-xs"
+        className="absolute top-4 left-1/2 -translate-x-1/2 w-9 h-9 bg-slate-50 border border-slate-200 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center active:scale-90 transition-all z-20 cursor-pointer shadow-xs"
       >
         <i className="fa-solid fa-arrow-left text-xs pointer-events-none"></i>
       </button>
 
-      <div className="w-14 h-14 rounded-2xl bg-red-50 border border-red-100 text-[#E3000F] flex items-center justify-center mb-3.5 shadow-xs">
-        <i className="fa-solid fa-heart-pulse text-2xl"></i>
+      <div className="w-16 h-16 rounded-2xl bg-red-50 border border-red-100 text-[#E3000F] flex items-center justify-center mb-4 shadow-xs">
+        <i className="fa-solid fa-heart-pulse text-3xl"></i>
       </div>
 
-      <h2 className="text-[21px] font-black text-slate-800 uppercase tracking-[0.12em] leading-snug mb-1.5">
-        Kompression<br />gestartet?
-      </h2>
-      <p className="text-[12px] font-semibold text-slate-400 mb-6">
+      <p className="text-[13px] font-semibold text-slate-500 mb-6">
         Startet Metronom &amp; CCF-Messung
       </p>
 
       <button
         type="button"
         onClick={handleConfirmCompressions}
-        className="w-full max-w-[270px] h-[60px] bg-[#E3000F] text-white rounded-full font-black uppercase tracking-[0.12em] text-[14px] shadow-[0_10px_24px_rgba(227,0,15,0.28)] active:scale-95 transition-all flex items-center justify-center gap-3 cursor-pointer hover:bg-red-700"
+        className="w-full max-w-[270px] h-[62px] bg-[#E3000F] text-white rounded-full font-black uppercase tracking-[0.12em] text-[14px] shadow-[0_10px_24px_rgba(227,0,15,0.28)] active:scale-95 transition-all flex items-center justify-center gap-3 cursor-pointer hover:bg-red-700"
       >
         <i className="fa-solid fa-play text-sm pointer-events-none"></i>
         <span className="pointer-events-none">Kompression starten</span>

@@ -32,51 +32,42 @@ export default function ViewDecision() {
   };
 
   return (
-    <div className="absolute inset-0 w-full h-full bg-white flex flex-col items-center justify-center px-7 pt-14 pb-6">
+    <div className="absolute inset-0 w-full h-full bg-white flex flex-col items-center justify-center px-7 pt-12 pb-6">
       <button
         type="button"
         onClick={handleClose}
         title="Schließen"
-        className="absolute top-3.5 left-1/2 -translate-x-1/2 w-9 h-9 bg-slate-50 border border-slate-200 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center active:scale-90 transition-all z-20 cursor-pointer shadow-xs"
+        className="absolute top-4 left-1/2 -translate-x-1/2 w-9 h-9 bg-slate-50 border border-slate-200 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center active:scale-90 transition-all z-20 cursor-pointer shadow-xs"
       >
         <i className="fa-solid fa-xmark text-sm pointer-events-none"></i>
       </button>
 
-      <div className="text-center mb-3.5">
-        <span className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] block mb-0.5">
-          Rhythmusanalyse
-        </span>
-        <h2 className="text-[19px] font-black text-slate-800 uppercase tracking-[0.12em]">
-          Rhythmus ist:
-        </h2>
-      </div>
-
-      <div className="w-full max-w-[260px] flex flex-col gap-2.5">
+      <div className="w-full max-w-[265px] flex flex-col gap-3.5">
         <button
           type="button"
           onClick={handleShockable}
-          className="w-full bg-red-50/70 border-2 border-[#E3000F] text-[#E3000F] rounded-2xl px-4 py-3 shadow-xs active:scale-95 transition-all flex items-center gap-3 cursor-pointer hover:bg-red-50"
+          className="w-full bg-red-50/70 border-2 border-[#E3000F] text-[#E3000F] rounded-2xl px-4 py-3.5 shadow-xs active:scale-95 transition-all flex items-center gap-3.5 cursor-pointer hover:bg-red-50"
         >
-          <div className="w-9 h-9 rounded-full bg-[#E3000F] text-white flex items-center justify-center shrink-0 pointer-events-none">
-            <i className="fa-solid fa-bolt text-sm"></i>
+          <div className="w-10 h-10 rounded-full bg-[#E3000F] text-white flex items-center justify-center shrink-0 pointer-events-none">
+            <i className="fa-solid fa-bolt text-base"></i>
           </div>
           <div className="flex flex-col items-start leading-tight pointer-events-none">
-            <span className="text-[14px] font-black uppercase tracking-wider">Schockbar</span>
-            <span className="text-[10.5px] font-bold text-red-500/80">VF / pulslose VT</span>
+            <span className="text-[15px] font-black uppercase tracking-wider">Schockbar</span>
+            <span className="text-[11px] font-bold text-red-500/80">VF / pulslose VT</span>
           </div>
         </button>
 
         <button
           type="button"
           onClick={handleNonShockable}
-          className="w-full bg-white border-2 border-emerald-500 text-slate-800 rounded-2xl px-4 py-3 shadow-xs active:scale-95 transition-all flex items-center gap-3 cursor-pointer hover:bg-emerald-50/40"
+          className="w-full bg-white border-2 border-emerald-500 text-slate-800 rounded-2xl px-4 py-3.5 shadow-xs active:scale-95 transition-all flex items-center gap-3.5 cursor-pointer hover:bg-emerald-50/40"
         >
-          <div className="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 pointer-events-none">
+          <div className="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 pointer-events-none">
             <EcgFlatIcon className="w-5 h-4 text-white" />
           </div>
           <div className="flex flex-col items-start leading-tight pointer-events-none">
-            <span className="text-[14px] font-black uppercase tracking-wider">Nicht schockbar</span>
-            <span className="text-[10.5px] font-bold text-slate-400">Asystolie / PEA</span>
+            <span className="text-[15px] font-black uppercase tracking-wider">Nicht schockbar</span>
+            <span className="text-[11px] font-bold text-slate-400">Asystolie / PEA</span>
           </div>
         </button>
       </div>

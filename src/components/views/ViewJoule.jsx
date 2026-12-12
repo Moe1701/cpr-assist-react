@@ -31,19 +31,10 @@ export default function ViewJoule() {
         type="button"
         onClick={() => dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.DECISION })}
         title="Zurück zur Rhythmuswahl"
-        className="absolute top-[8%] left-[19%] w-9 h-9 bg-slate-50 border border-slate-200 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center active:scale-90 transition-all z-20 cursor-pointer shadow-xs"
+        className="absolute top-4 left-1/2 -translate-x-1/2 w-9 h-9 bg-slate-50 border border-slate-200 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center active:scale-90 transition-all z-20 cursor-pointer shadow-xs"
       >
         <i className="fa-solid fa-arrow-left text-xs pointer-events-none"></i>
       </button>
-
-      <div className="text-center mb-5">
-        <span className="text-[11px] font-black text-[#E3000F] uppercase tracking-[0.2em] block mb-0.5">
-          Defibrillation
-        </span>
-        <h2 className="text-[20px] font-black text-slate-800 uppercase tracking-[0.12em]">
-          Energie wählen
-        </h2>
-      </div>
 
       <div className="w-full max-w-[270px] flex flex-col items-center gap-3">
         {state.isPediatric ? (

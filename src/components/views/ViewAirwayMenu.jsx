@@ -35,19 +35,15 @@ export default function ViewAirwayMenu() {
   };
 
   return (
-    <div className="absolute inset-0 w-full h-full bg-white flex flex-col items-center justify-center px-7 pt-12 pb-6 animate-in zoom-in-95 duration-200">
+    <div className="absolute inset-0 w-full h-full bg-white flex flex-col items-center justify-center px-7 pt-12 pb-5 animate-in zoom-in-95 duration-200">
       <button
         type="button"
         onClick={() => dispatch({ type: 'SET_PHASE', payload: returnPhase })}
         title="Schließen"
-        className="absolute top-[8%] right-[19%] w-9 h-9 bg-slate-50 border border-slate-200 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center active:scale-90 transition-all z-20 cursor-pointer shadow-xs"
+        className="absolute top-3.5 left-1/2 -translate-x-1/2 w-9 h-9 bg-slate-50 border border-slate-200 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center active:scale-90 transition-all z-20 cursor-pointer shadow-xs"
       >
         <i className="fa-solid fa-xmark text-sm pointer-events-none"></i>
       </button>
-
-      <h2 className="text-[18px] font-black text-slate-800 uppercase tracking-[0.14em] text-center mb-2.5">
-        Atemweg sichern
-      </h2>
 
       {state.isPediatric && (
         activeZone ? (
@@ -70,7 +66,6 @@ export default function ViewAirwayMenu() {
       )}
 
       <div className="w-full max-w-[270px] flex flex-col gap-2.5">
-        {/* Stufe 1: Beutel-Maske prominent als Hero */}
         <button
           type="button"
           onClick={handleBvm}
@@ -85,7 +80,6 @@ export default function ViewAirwayMenu() {
           </div>
         </button>
 
-        {/* Stufe 2: Supraglottische Atemwege (SGA) sauber gruppiert */}
         <div>
           <span className="text-[9px] font-black text-slate-400 uppercase tracking-[0.18em] block text-center mb-1.5">
             Supraglottisch (SGA)
@@ -111,7 +105,6 @@ export default function ViewAirwayMenu() {
           </div>
         </div>
 
-        {/* Stufe 3: Endotracheale Intubation separat */}
         <button
           type="button"
           onClick={() => handleInvasive('ET-Tubus')}
@@ -138,4 +131,3 @@ export default function ViewAirwayMenu() {
     </div>
   );
 }
-

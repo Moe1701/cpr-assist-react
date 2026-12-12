@@ -12,6 +12,23 @@ import ViewCprResume from './views/ViewCprResume.jsx';
 import ViewZugang from './views/ViewZugang.jsx';
 import ViewMedsMenu from './views/ViewMedsMenu.jsx';
 
+const getPhaseTitle = (state) => {
+  switch (state.appPhase) {
+    case CPR_CONFIG.PHASES.ONBOARDING: return 'Einsatz Starten';
+    case CPR_CONFIG.PHASES.OB_INITIAL_BREATHS: return '5 Initiale Beatmungen';
+    case CPR_CONFIG.PHASES.OB_COMPRESSIONS: return 'Kompression gestartet?';
+    case CPR_CONFIG.PHASES.OB_ANALYZE: return '1. Rhythmuscheck';
+    case CPR_CONFIG.PHASES.DECISION: return 'Rhythmusanalyse';
+    case CPR_CONFIG.PHASES.JOULE: return 'Defibrillation';
+    case CPR_CONFIG.PHASES.WAITING_CPR_RESUME: return 'CPR fortsetzen';
+    case CPR_CONFIG.PHASES.AIRWAY_MENU: return 'Atemweg sichern';
+    case CPR_CONFIG.PHASES.AIRWAY_DOC: return state.airwayType || 'Atemwegs-Doku';
+    case CPR_CONFIG.PHASES.ZUGANG: return 'Zugang legen';
+    case CPR_CONFIG.PHASES.MEDS_MENU: return 'Medikamente';
+    default: return null;
+  }
+};
+
 export default function CenterDisplay() {
   const {
     state, formatCprTime, handleManualAnalyze,
@@ -21,6 +38,7 @@ export default function CenterDisplay() {
 
   const isSmallCircle = state.appPhase === CPR_CONFIG.PHASES.RUNNING;
   const circleSize = isSmallCircle ? '250px' : 'min(90vw, 385px)';
+  const phaseTitle = getPhaseTitle(state);
 
   const renderPhase = () => {
     switch (state.appPhase) {
@@ -86,12 +104,12 @@ export default function CenterDisplay() {
 
   return (
     <div className="relative flex flex-col items-center justify-center transition-all duration-500">
-      {state.appPhase === CPR_CONFIG.PHASES.ONBOARDING && (
-        <div className="absolute -top-[74px] left-1/2 -translate-x-1/2 flex flex-col items-center justify-center text-center whitespace-nowrap animate-in fade-in slide-in-from-bottom-4 duration-500 z-10">
-          <h1 className="text-[29px] font-black text-slate-800 uppercase tracking-[0.16em] drop-shadow-sm leading-none">
-            Einsatz Starten
+      {phaseTitle && (
+        <div className="absolute -top-[58px] left-1/2 -translate-x-1/2 flex flex-col items-center justify-center text-center whitespace-nowrap animate-in fade-in slide-in-from-bottom-2 duration-300 z-10 pointer-events-none">
+          <h1 className="text-[22px] min-[390px]:text-[25px] font-black text-slate-800 uppercase tracking-[0.14em] drop-shadow-xs leading-none">
+            {phaseTitle}
           </h1>
-          <div className="w-14 h-[3px] bg-[#E3000F] rounded-full opacity-90 mt-2.5"></div>
+          <div className="w-12 h-[3px] bg-[#E3000F] rounded-full opacity-90 mt-2"></div>
         </div>
       )}
 

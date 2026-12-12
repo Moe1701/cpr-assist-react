@@ -20,22 +20,19 @@ export default function ViewObAnalyze() {
 
   return (
     <div className="absolute inset-0 w-full h-full bg-white flex flex-col items-center justify-center px-8 py-7 text-center">
-      <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 px-3.5 py-1 rounded-full mb-4">
+      <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-1.5 rounded-full mb-4">
         <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
         <span className="text-[11px] font-black uppercase tracking-widest">CPR läuft</span>
       </div>
 
-      <h2 className="text-[21px] font-black text-slate-800 uppercase tracking-[0.12em] leading-snug mb-2">
-        1. Rhythmuscheck
-      </h2>
-      <p className="text-[12px] font-semibold text-slate-400 leading-snug max-w-[245px] mb-6">
+      <p className="text-[13px] font-semibold text-slate-500 leading-snug max-w-[245px] mb-6">
         Drücken, sobald Defi bereit ist.<br />Pausiert Kompression zur Analyse.
       </p>
 
       <button
         type="button"
         onClick={handleAnalyseClick}
-        className="w-full max-w-[260px] h-[60px] bg-[#E3000F] text-white rounded-full font-black uppercase tracking-[0.12em] text-[14px] shadow-[0_10px_24px_rgba(227,0,15,0.28)] active:scale-95 transition-all flex items-center justify-center gap-3 cursor-pointer hover:bg-red-700"
+        className="w-full max-w-[265px] h-[62px] bg-[#E3000F] text-white rounded-full font-black uppercase tracking-[0.12em] text-[14px] shadow-[0_10px_24px_rgba(227,0,15,0.28)] active:scale-95 transition-all flex items-center justify-center gap-3 cursor-pointer hover:bg-red-700"
       >
         <EcgIcon className="w-7 h-5 text-white shrink-0 pointer-events-none" />
         <span className="pointer-events-none">Analyse starten</span>
