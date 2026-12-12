@@ -72,3 +72,9 @@
   - Live-Check der aktuellen Vercel-Version auf großem Android-Display (Orbit 250/74/170, `×`/`←`-Position, Bottom-Dock, Android-Zurück).
   - Restliche Kreis-Overlays (`ViewZugang.jsx`, `ViewMedsMenu.jsx`) optisch an `top-[8%]` `×`/`←` und Medical-Grade-White anpassen.
   - Optional: Leere Medikamenten-Kategorien in `src/config/medsConfig.js` (*Katecholamine*, *Narkotika/Sedativa*) befüllen.
+
+---
+
+## 2026-12-12 – Flow-Kreis-Skalierung & ViewDecision-Kollisionsfix
+- **Orbit-Scaling (DashboardShell.jsx):** scale-[0.90] auf Displays < 380px nur noch im laufenden Orbit (isRunning) aktiv, damit die großen Flow-Kreise im Onboarding und in der Rhythmusanalyse volle Breite behalten.
+- **Rhythmusanalyse (ViewDecision.jsx):** ×-Button kollisionsfrei auf 12 Uhr (	op-3.5 left-1/2 -translate-x-1/2) gesetzt und Button-Abstände gestrafft, sodass NICHT SCHOCKBAR nicht mehr am unteren Kreisbogen anschneidet.

@@ -201,7 +201,7 @@ export default function DashboardShell() {
         </div>
       </div>
 
-      <div className="flex-1 min-h-0 relative w-full flex items-center justify-center z-30 overflow-visible scale-[0.90] min-[380px]:scale-100 transition-transform">
+      <div className={`flex-1 min-h-0 relative w-full flex items-center justify-center z-30 overflow-visible transition-transform ${isRunning ? "scale-[0.90] min-[380px]:scale-100" : "scale-100"}`}>
         <OrbitPosition x={0} y={0} zIndex={10}>
           <CenterDisplay />
         </OrbitPosition>
@@ -281,3 +281,4 @@ export default function DashboardShell() {
     </div>
   );
 }
+
