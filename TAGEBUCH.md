@@ -89,3 +89,9 @@
 
 ## 2026-12-14 – Typo- & Abstands-Feinschliff der Phasen-Überschriften
 - **CenterDisplay (CenterDisplay.jsx):** Überschriften über dem Flow-Kreis auf 18px/20px (	racking-[0.11em]) reduziert und vertikal mittig zwischen oberen Stat-Karten und Kreis (mt-5 + -top-[48px]) ausgerichtet, damit auch lange Titel wie „KOMPRESSION GESTARTET?“ sauber Luft zu den Rändern haben.
+
+---
+
+## 2026-12-14 – Kompakterer Flow-Kreis (330 px) & Onboarding-Direktstart
+- **Flow-Kreis-Proportion (CenterDisplay.jsx):** Durchmesser der Onboarding-/Overlay-Kreise von min(90vw, 385px) auf min(82vw, 330px) reduziert für einen ruhigeren Übergang ins 250px-Dashboard.
+- **Onboarding überspringen (CenterDisplay.jsx):** Neue Pill unter dem Kreis erlaubt auf dem Startscreen einen 1-Klick-Direktstart (Direktstart (Erw. · CPR läuft)) inkl. synchronem Audio-Unlock und in allen Onboarding-Zwischenschritten ein direktes Überspringen ins laufende Dashboard.

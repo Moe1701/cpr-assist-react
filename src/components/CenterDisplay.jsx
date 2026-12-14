@@ -1,5 +1,6 @@
 // --- Datei: src/components/CenterDisplay.jsx ---
-import React from 'react';
+import React, { useContext } from 'react';
+import { CprContext } from '../context/CprContext.jsx';
 import { CPR_CONFIG } from '../config/cprConfig.js';
 import { useCenterEngine } from '../hooks/useCenterEngine.js';
 
@@ -30,6 +31,7 @@ const getPhaseTitle = (state) => {
 };
 
 export default function CenterDisplay() {
+  const { dispatch, logEvent } = useContext(CprContext);
   const {
     state, formatCprTime, handleManualAnalyze,
     remaining, ringColor, warningText, textColor, isPulsing, isEscalated,
@@ -37,8 +39,35 @@ export default function CenterDisplay() {
   } = useCenterEngine();
 
   const isSmallCircle = state.appPhase === CPR_CONFIG.PHASES.RUNNING;
-  const circleSize = isSmallCircle ? '250px' : 'min(90vw, 385px)';
+  const circleSize = isSmallCircle ? '250px' : 'min(82vw, 330px)';
   const phaseTitle = getPhaseTitle(state);
+
+  const isOnboardingStep = [
+    CPR_CONFIG.PHASES.ONBOARDING,
+    CPR_CONFIG.PHASES.OB_INITIAL_BREATHS,
+    CPR_CONFIG.PHASES.OB_COMPRESSIONS,
+    CPR_CONFIG.PHASES.OB_ANALYZE
+  ].includes(state.appPhase);
+
+  const handleQuickSkip = () => {
+    if (!window.CPR_AudioCtx) {
+      window.CPR_AudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (window.CPR_AudioCtx.state === 'suspended') {
+      window.CPR_AudioCtx.resume();
+    }
+
+    if (state.appPhase === CPR_CONFIG.PHASES.ONBOARDING) {
+      dispatch({ type: 'SET_PEDIATRIC_DATA', payload: { isPediatric: false, patientWeight: null } });
+      logEvent(CPR_CONFIG.EVENTS.PHASE_CHANGE, 'Direktstart: Erwachsener | CPR läuft');
+    } else {
+      logEvent(CPR_CONFIG.EVENTS.PHASE_CHANGE, 'Onboarding übersprungen – Direkt ins Dashboard');
+    }
+
+    dispatch({ type: 'RESET_CYCLE' });
+    dispatch({ type: 'TOGGLE_COMPRESSION', payload: true });
+    dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.RUNNING });
+  };
 
   const renderPhase = () => {
     switch (state.appPhase) {
@@ -103,7 +132,7 @@ export default function CenterDisplay() {
   };
 
   return (
-    <div className={`relative flex flex-col items-center justify-center transition-all duration-500 ${phaseTitle ? "mt-5" : ""}`}>
+    <div className={`relative flex flex-col items-center justify-center transition-all duration-500 ${phaseTitle ? 'mt-3' : ''}`}>
       {phaseTitle && (
         <div className="absolute -top-[48px] left-1/2 -translate-x-1/2 flex flex-col items-center justify-center text-center whitespace-nowrap animate-in fade-in slide-in-from-bottom-2 duration-300 z-10 pointer-events-none">
           <h1 className="text-[18px] min-[390px]:text-[20px] font-black text-slate-800 uppercase tracking-[0.11em] drop-shadow-xs leading-none">
@@ -119,7 +148,21 @@ export default function CenterDisplay() {
       >
         {renderPhase()}
       </div>
+
+      {isOnboardingStep && (
+        <button
+          type="button"
+          onClick={handleQuickSkip}
+          className="absolute -bottom-[54px] left-1/2 -translate-x-1/2 whitespace-nowrap bg-white/90 border border-slate-200 hover:border-slate-300 text-slate-500 hover:text-slate-700 px-4 py-2 rounded-full text-[10.5px] font-black uppercase tracking-widest shadow-xs active:scale-95 transition-all flex items-center gap-2 cursor-pointer z-20"
+        >
+          <i className={`fa-solid ${state.appPhase === CPR_CONFIG.PHASES.ONBOARDING ? 'fa-bolt text-[#E3000F]' : 'fa-forward-fast text-slate-400'} text-[10px] pointer-events-none`}></i>
+          <span className="pointer-events-none">
+            {state.appPhase === CPR_CONFIG.PHASES.ONBOARDING
+              ? 'Direktstart (Erw. · CPR läuft)'
+              : 'Onboarding überspringen'}
+          </span>
+        </button>
+      )}
     </div>
   );
 }
-
