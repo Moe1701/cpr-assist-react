@@ -103,13 +103,13 @@ export default function CenterDisplay() {
   };
 
   return (
-    <div className="relative flex flex-col items-center justify-center transition-all duration-500">
+    <div className={`relative flex flex-col items-center justify-center transition-all duration-500 ${phaseTitle ? "mt-5" : ""}`}>
       {phaseTitle && (
-        <div className="absolute -top-[58px] left-1/2 -translate-x-1/2 flex flex-col items-center justify-center text-center whitespace-nowrap animate-in fade-in slide-in-from-bottom-2 duration-300 z-10 pointer-events-none">
-          <h1 className="text-[22px] min-[390px]:text-[25px] font-black text-slate-800 uppercase tracking-[0.14em] drop-shadow-xs leading-none">
+        <div className="absolute -top-[48px] left-1/2 -translate-x-1/2 flex flex-col items-center justify-center text-center whitespace-nowrap animate-in fade-in slide-in-from-bottom-2 duration-300 z-10 pointer-events-none">
+          <h1 className="text-[18px] min-[390px]:text-[20px] font-black text-slate-800 uppercase tracking-[0.11em] drop-shadow-xs leading-none">
             {phaseTitle}
           </h1>
-          <div className="w-12 h-[3px] bg-[#E3000F] rounded-full opacity-90 mt-2"></div>
+          <div className="w-10 h-[3px] bg-[#E3000F] rounded-full opacity-90 mt-2"></div>
         </div>
       )}
 
@@ -122,3 +122,4 @@ export default function CenterDisplay() {
     </div>
   );
 }
+

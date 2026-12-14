@@ -84,3 +84,8 @@
 ## 2026-12-12 – Überschriften einheitlich über den Kreis gezogen
 - **Zentrale Phasen-Überschrift (CenterDisplay.jsx):** Alle Nicht-RUNNING-Phasen zeigen ihren Titel mit rotem Akzentstrich jetzt einheitlich über dem Kreis (-top-[58px]).
 - **Kreis-Views entschlackt (ViewObInitialBreaths, ViewObCompressions, ViewObAnalyze, ViewDecision, ViewJoule, ViewCprResume, ViewAirwayMenu, ViewAirwayDoc, ViewZugang, ViewMedsMenu):** Redundante <h2>-Überschriften im Kreis entfernt und ×/←-Buttons kollisionsfrei auf 12 Uhr vereinheitlicht.
+
+---
+
+## 2026-12-14 – Typo- & Abstands-Feinschliff der Phasen-Überschriften
+- **CenterDisplay (CenterDisplay.jsx):** Überschriften über dem Flow-Kreis auf 18px/20px (	racking-[0.11em]) reduziert und vertikal mittig zwischen oberen Stat-Karten und Kreis (mt-5 + -top-[48px]) ausgerichtet, damit auch lange Titel wie „KOMPRESSION GESTARTET?“ sauber Luft zu den Rändern haben.
