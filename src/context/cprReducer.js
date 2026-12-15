@@ -14,9 +14,7 @@ export const initialState = {
   lastJoule: null,
 
   startTime: null,
-  isGridVisible: false,
   isPatientModalOpen: false,
-  isAirwayModalOpen: false,
   isHitsModalOpen: false,
   isLogModalOpen: false,
   isOutcomeModalOpen: false,
@@ -47,7 +45,6 @@ export const initialState = {
   arrestSeconds: 0,
   currentCcfPercent: 100,
   events: [],
-  reminders: [],
 
   hitsStatus: {},
   roscChecklist: {},
@@ -58,19 +55,44 @@ export const initialState = {
   }
 };
 
+const STOP_PHASES = [
+  CPR_CONFIG.PHASES.ROSC,
+  CPR_CONFIG.PHASES.TERMINATION,
+  CPR_CONFIG.PHASES.DEBRIEFING
+];
+
 export function cprReducer(state, action) {
   switch (action.type) {
     case 'SET_PHASE': {
-      const overlays = [CPR_CONFIG.PHASES.AIRWAY_MENU, CPR_CONFIG.PHASES.AIRWAY_DOC, CPR_CONFIG.PHASES.ZUGANG, CPR_CONFIG.PHASES.MEDS_MENU];
+      const overlays = [
+        CPR_CONFIG.PHASES.AIRWAY_MENU,
+        CPR_CONFIG.PHASES.AIRWAY_DOC,
+        CPR_CONFIG.PHASES.ZUGANG,
+        CPR_CONFIG.PHASES.MEDS_MENU
+      ];
       const isGoingToOverlay = overlays.includes(action.payload);
       const isComingFromOverlay = overlays.includes(state.appPhase);
+      const prevPhase = (isGoingToOverlay && !isComingFromOverlay) ? state.appPhase : state.previousAppPhase;
+      const shouldStop = STOP_PHASES.includes(action.payload);
 
-      let prevPhase = state.previousAppPhase;
-      if (isGoingToOverlay && !isComingFromOverlay) {
-        prevPhase = state.appPhase;
-      }
-      return { ...state, appPhase: action.payload, previousAppPhase: prevPhase };
+      return {
+        ...state,
+        appPhase: action.payload,
+        previousAppPhase: prevPhase,
+        ...(shouldStop ? { isCompressing: false, isVentilationPhase: false, compressionCount: 0, adrSeconds: 0 } : {})
+      };
     }
+    case 'LOAD_DEMO_STATE':
+      return {
+        ...initialState,
+        ...action.payload,
+        anamneseData: action.payload?.anamneseData || initialState.anamneseData,
+        hitsStatus: action.payload?.hitsStatus || {},
+        roscChecklist: action.payload?.roscChecklist || {},
+        events: Array.isArray(action.payload?.events) ? action.payload.events : []
+      };
+    case 'PATCH_DEV_STATE':
+      return { ...state, ...action.payload };
     case 'SET_BPM': return { ...state, bpm: action.payload };
     case 'TOGGLE_MUTE': return { ...state, isMuted: !state.isMuted };
     case 'RECORD_SHOCK': return { ...state, shockCount: state.shockCount + 1, lastJoule: action.payload };
@@ -84,7 +106,6 @@ export function cprReducer(state, action) {
     };
     case 'SET_CPR_MODE': return { ...state, cprMode: action.payload };
     case 'TOGGLE_PATIENT_MODAL': return { ...state, isPatientModalOpen: action.payload };
-    case 'TOGGLE_AIRWAY_MODAL': return { ...state, isAirwayModalOpen: action.payload };
     case 'TOGGLE_HITS_MODAL': return { ...state, isHitsModalOpen: action.payload };
     case 'TOGGLE_LOG_MODAL': return { ...state, isLogModalOpen: action.payload };
     case 'TOGGLE_OUTCOME_MODAL': return { ...state, isOutcomeModalOpen: action.payload };
@@ -92,10 +113,10 @@ export function cprReducer(state, action) {
       return {
         ...state,
         isSessionExpired: action.payload,
-        isCompressing: action.payload ? false : state.isCompressing
+        isCompressing: action.payload ? false : state.isCompressing,
+        isVentilationPhase: action.payload ? false : state.isVentilationPhase
       };
     case 'SET_ABBRUCH_REASON': return { ...state, abbruchReason: action.payload };
-    case 'TOGGLE_GRID': return { ...state, isGridVisible: !state.isGridVisible };
     case 'LOG_EVENT': return { ...state, events: [...state.events, action.payload] };
 
     case 'UNDO_LAST_EVENT': {
@@ -136,6 +157,7 @@ export function cprReducer(state, action) {
         cycleSeconds: 0,
         roscChecklist: {},
         isCompressing: false,
+        isVentilationPhase: false,
         appPhase: CPR_CONFIG.PHASES.RUNNING
       };
     case 'TOGGLE_COMPRESSION': return { ...state, isCompressing: action.payload, pauseSeconds: action.payload ? 0 : state.pauseSeconds };
@@ -147,6 +169,7 @@ export function cprReducer(state, action) {
     case 'SET_AIRWAY_TYPE': return { ...state, airwayType: action.payload };
     case 'SET_ZUGANG': return { ...state, zugang: action.payload };
     case 'GIVE_ADRENALIN': return { ...state, adrCount: state.adrCount + 1, adrSeconds: 1 };
+    case 'RESET_ADR_TIMER': return { ...state, adrSeconds: 0 };
     case 'GIVE_AMIODARON': return { ...state, amioCount: state.amioCount + 1 };
     case 'TOGGLE_HITS_ITEM': return { ...state, hitsStatus: { ...state.hitsStatus, [action.payload.id]: action.payload.value } };
     case 'SAVE_ANAMNESE': {
@@ -155,24 +178,25 @@ export function cprReducer(state, action) {
       return { ...state, anamneseData: action.payload, patientWeight: nextWeight };
     }
     case 'TOGGLE_ROSC_ITEM': return { ...state, roscChecklist: { ...state.roscChecklist, [action.payload]: !state.roscChecklist[action.payload] } };
-    case 'TICK_ROSC': return { ...state, roscSeconds: state.roscSeconds + 1 };
+    case 'TICK_ROSC': return { ...state, roscSeconds: state.roscSeconds + (action.payload ?? 1) };
     case 'RESET_ROSC_TIMER': return { ...state, roscSeconds: 0 };
     case 'TICK_ADR': {
       if (state.adrSeconds > 0) {
-        const nextAdr = state.adrSeconds + 1;
+        const nextAdr = state.adrSeconds + (action.payload ?? 1);
         if (nextAdr >= 240) return { ...state, adrSeconds: 0 };
         return { ...state, adrSeconds: nextAdr };
       }
       return state;
     }
-    case 'TICK_MISSION': return { ...state, missionSeconds: state.missionSeconds + 1 };
-    case 'TICK_CYCLE': return { ...state, cycleSeconds: state.cycleSeconds + 1 };
+    case 'TICK_MISSION': return { ...state, missionSeconds: state.missionSeconds + (action.payload ?? 1) };
+    case 'TICK_CYCLE': return { ...state, cycleSeconds: state.cycleSeconds + (action.payload ?? 1) };
     case 'RESET_CYCLE': return { ...state, cycleSeconds: 0 };
     case 'TICK_CCF': {
-      const newArrest = state.arrestSeconds + 1;
-      const newComp = action.payload.isCompressing ? state.compressingSeconds + 1 : state.compressingSeconds;
-      const newCpr = action.payload.isCompressing ? state.cprSeconds + 1 : state.cprSeconds;
-      const newPause = (!action.payload.isCompressing && !action.payload.isVentilationPhase) ? state.pauseSeconds + 1 : state.pauseSeconds;
+      const step = action.payload.seconds ?? 1;
+      const newArrest = state.arrestSeconds + step;
+      const newComp = action.payload.isCompressing ? state.compressingSeconds + step : state.compressingSeconds;
+      const newCpr = action.payload.isCompressing ? state.cprSeconds + step : state.cprSeconds;
+      const newPause = (!action.payload.isCompressing && !action.payload.isVentilationPhase) ? state.pauseSeconds + step : state.pauseSeconds;
       return {
         ...state,
         arrestSeconds: newArrest,

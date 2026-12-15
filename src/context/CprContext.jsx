@@ -42,20 +42,19 @@ const loadState = () => {
     return {
       ...initialState,
       ...parsed,
-      isGridVisible: false,
       isPatientModalOpen: false,
-      isAirwayModalOpen: false,
       isHitsModalOpen: false,
       isLogModalOpen: false,
       isOutcomeModalOpen: false,
       isCompressing: shouldFreeze ? false : Boolean(parsed.isCompressing),
+      isVentilationPhase: false,
       isSessionExpired: shouldFreeze,
       anamneseData: parsed.anamneseData || initialState.anamneseData,
       hitsStatus: parsed.hitsStatus || {},
       roscChecklist: parsed.roscChecklist || {},
       events: Array.isArray(parsed.events) ? parsed.events : []
     };
-  } catch (e) {
+  } catch (_) {
     return initialState;
   }
 };

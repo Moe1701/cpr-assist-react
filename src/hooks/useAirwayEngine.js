@@ -2,37 +2,7 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { CprContext } from '../context/CprContext.jsx';
 import { CPR_CONFIG } from '../config/cprConfig.js';
-
-const playBreathSound = (isMuted) => {
-  if (isMuted || !window.CPR_AudioCtx) return;
-  try {
-    const ctx = window.CPR_AudioCtx;
-    if (ctx.state === 'suspended') ctx.resume();
-    const bufferSize = ctx.sampleRate * 1.0;
-    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
-
-    const source = ctx.createBufferSource();
-    source.buffer = buffer;
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.value = 800;
-
-    const gain = ctx.createGain();
-    gain.gain.setValueAtTime(0, ctx.currentTime);
-    gain.gain.linearRampToValueAtTime(0.4, ctx.currentTime + 0.1);
-    gain.gain.setValueAtTime(0.4, ctx.currentTime + 0.8);
-    gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.0);
-
-    source.connect(filter);
-    filter.connect(gain);
-    gain.connect(ctx.destination);
-    source.start();
-  } catch (e) {
-    console.warn("Audio Context failed:", e);
-  }
-};
+import { playBreathSound } from '../utils/audioEngine.js';
 
 export function useAirwayEngine() {
   const { state, dispatch } = useContext(CprContext);
@@ -65,39 +35,37 @@ export function useAirwayEngine() {
     CPR_CONFIG.PHASES.OB_COMPRESSIONS
   ].includes(state.appPhase);
 
-  let btnClass = "border-slate-200 shadow-sm";
-  let iconClass = "text-slate-400";
-  let textClass = "text-slate-500";
-  let icon = "fa-lungs";
-  let labelTop = "ATEMWEG";
+  let btnClass = 'border-slate-200 shadow-sm';
+  let iconClass = 'text-slate-400';
+  let textClass = 'text-slate-500';
+  let icon = 'fa-lungs';
+  let labelTop = 'ATEMWEG';
   let labelBottom = null;
   let isPill = false;
   let staticBadge = null;
 
   if (state.airwayEstablished) {
-    iconClass = "text-cyan-600";
-    textClass = "text-slate-600";
-    if (state.airwayType === 'Beutel-Maske') { labelTop = "BEUTEL-MASKE"; icon = "fa-mask-ventilator"; }
-    else if (state.airwayType === 'ET-Tubus') { labelTop = "TUBUS"; }
-    else if (state.airwayType === 'Larynxmaske') { labelTop = "LAMA"; }
-    else if (state.airwayType === 'Larynxtubus') { labelTop = "LTS"; }
-    else { labelTop = state.airwayType ? state.airwayType.toUpperCase() : "ATEMWEG"; }
+    iconClass = 'text-cyan-600';
+    textClass = 'text-slate-600';
+    if (state.airwayType === 'Beutel-Maske') { labelTop = 'BEUTEL-MASKE'; icon = 'fa-mask-ventilator'; }
+    else if (state.airwayType === 'ET-Tubus') { labelTop = 'TUBUS'; }
+    else if (state.airwayType === 'Larynxmaske') { labelTop = 'LAMA'; }
+    else if (state.airwayType === 'Larynxtubus') { labelTop = 'LTS'; }
+    else { labelTop = state.airwayType ? state.airwayType.toUpperCase() : 'ATEMWEG'; }
   } else if (hasStartedCpr) {
     isPill = true;
-    if (state.missionSeconds >= 60) {
-      btnClass = "border-red-500 shadow-[0_0_25px_rgba(227,0,15,0.35)] animate-pulse";
-      iconClass = "text-[#E3000F]"; textClass = "text-[#E3000F]";
-      labelTop = "BEATMUNG"; labelBottom = "ETABLIEREN!";
-      staticBadge = { text: "!", bg: "bg-[#E3000F]" };
-    } else {
-      btnClass = "border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.25)] animate-pulse";
-      iconClass = "text-amber-500"; textClass = "text-amber-600";
-      labelTop = "BEATMUNG"; labelBottom = "STARTEN";
-      staticBadge = { text: "!", bg: "bg-amber-500" };
-    }
+    const isCritical = state.missionSeconds >= 60;
+    btnClass = isCritical
+      ? 'border-[#E3000F] shadow-[0_0_25px_rgba(227,0,15,0.35)] animate-pulse'
+      : 'border-[#E3000F] shadow-[0_0_16px_rgba(227,0,15,0.2)] animate-pulse';
+    iconClass = 'text-[#E3000F]';
+    textClass = 'text-[#E3000F]';
+    labelTop = 'BEATMUNG';
+    labelBottom = isCritical ? 'ETABLIEREN!' : 'STARTEN';
+    staticBadge = { text: '!', bg: 'bg-[#E3000F]' };
   }
 
-  // 1. KONT-MODUS (60-FPS Glow-Loop ohne React-DOM-Konflikt)
+  // 1. KONT-MODUS (60-FPS Glow-Loop)
   useEffect(() => {
     const resetGlow = () => {
       if (glowRef.current) {

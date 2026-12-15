@@ -31,6 +31,19 @@ export const CPR_CONFIG = {
   }
 };
 
+export const HITS_ITEMS = [
+  { id: 'hypoxie', label: 'Hypoxie', type: 'H' },
+  { id: 'hypovolaemie', label: 'Hypovolämie', type: 'H' },
+  { id: 'hypo_hyperkali', label: 'Hypo- / Hyperkaliämie', type: 'H' },
+  { id: 'hypothermie', label: 'Hypothermie', type: 'H' },
+  { id: 'herzbeutel', label: 'Herzbeuteltamponade', type: 'T' },
+  { id: 'toxine', label: 'Toxine (Intoxikation)', type: 'T' },
+  { id: 'thrombose', label: 'Thrombose (LE / MI)', type: 'T' },
+  { id: 'tension', label: 'Tension (Spannungspneu)', type: 'T' }
+];
+
+export const HITS_LABELS = Object.fromEntries(HITS_ITEMS.map((item) => [item.id, item.label]));
+
 export const CHECKLISTS = {
   ROSC_DATA: [
     { cat: 'A', title: 'Airway', items: [{ label: 'Atemweg & Cuffdruck (20-30 cmH2O)' }, { label: 'Magensonde (Dekompressions)' }] },

@@ -8,6 +8,7 @@ export default function ViewMedsMenu() {
   const { state, dispatch, logEvent } = useContext(CprContext);
   const [activeCategoryId, setActiveCategoryId] = useState(null);
   const returnPhase = state.previousAppPhase || CPR_CONFIG.PHASES.RUNNING;
+  const missingWeight = state.isPediatric && !state.patientWeight;
 
   const handleBack = () => {
     if (activeCategoryId) {
@@ -20,13 +21,12 @@ export default function ViewMedsMenu() {
   const activeCategory = MED_DATABASE.find(c => c.categoryId === activeCategoryId);
 
   const handleMedClick = (med) => {
-    let doseToGive = '';
-    if (state.isPediatric) {
-      doseToGive = state.patientWeight ? med.getPedDose(state) : '?? (Gewicht fehlt)';
-    } else {
-      doseToGive = med.getAdultDose(state);
+    if (missingWeight) {
+      dispatch({ type: 'TOGGLE_PATIENT_MODAL', payload: true });
+      return;
     }
 
+    const doseToGive = state.isPediatric ? med.getPedDose(state) : med.getAdultDose(state);
     logEvent(CPR_CONFIG.EVENTS.DRUG, `${med.label} ${doseToGive} gegeben`);
     if (med.actionType) {
       dispatch({ type: med.actionType });
@@ -51,14 +51,14 @@ export default function ViewMedsMenu() {
         </span>
       )}
 
-      <div className="w-full max-w-[250px] flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-2.5 pb-2">
+      <div className="w-full max-w-[235px] flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-2 pb-2">
         {!activeCategoryId ? (
           MED_DATABASE.map(cat => (
             <button
               key={cat.categoryId}
               type="button"
               onClick={() => setActiveCategoryId(cat.categoryId)}
-              className="w-full py-3.5 px-4 rounded-2xl font-bold uppercase tracking-wider text-[10.5px] bg-white border-2 border-slate-200 hover:border-indigo-400 text-slate-700 shadow-2xs flex items-center justify-between active:scale-95 transition-all hover:bg-indigo-50/40 cursor-pointer"
+              className="w-full py-3 px-3.5 rounded-2xl font-bold uppercase tracking-wider text-[10px] bg-white border-2 border-slate-200 hover:border-indigo-400 text-slate-700 shadow-2xs flex items-center justify-between active:scale-95 transition-all hover:bg-indigo-50/40 cursor-pointer"
             >
               <span className="text-left pointer-events-none leading-tight">{cat.categoryName}</span>
               <div className="flex items-center gap-2 pointer-events-none">
@@ -70,22 +70,19 @@ export default function ViewMedsMenu() {
         ) : (
           activeCategory.meds.length > 0 ? (
             activeCategory.meds.map(med => {
-              let displayDose = '';
-              if (state.isPediatric) {
-                displayDose = state.patientWeight ? med.getPedDose(state) : 'Fehlt!';
-              } else {
-                displayDose = med.getAdultDose(state);
-              }
+              const displayDose = missingWeight
+                ? 'Gewicht nachtragen!'
+                : (state.isPediatric ? med.getPedDose(state) : med.getAdultDose(state));
 
               return (
                 <button
                   key={med.id}
                   type="button"
                   onClick={() => handleMedClick(med)}
-                  className="w-full py-3 px-3 rounded-2xl bg-white border border-slate-200 shadow-2xs flex flex-col items-center justify-center gap-1 active:scale-95 transition-all hover:bg-slate-50 cursor-pointer"
+                  className="w-full py-2.5 px-3 rounded-2xl bg-white border border-slate-200 shadow-2xs flex flex-col items-center justify-center gap-1 active:scale-95 transition-all hover:bg-slate-50 cursor-pointer"
                 >
                   <span className="text-[11px] font-black text-slate-700 uppercase tracking-wider pointer-events-none">{med.label}</span>
-                  <span className={`text-[10px] font-bold tracking-wider px-2.5 py-0.5 rounded-md pointer-events-none ${displayDose === 'Fehlt!' ? 'bg-red-50 text-[#E3000F]' : 'bg-emerald-50 text-emerald-700'}`}>
+                  <span className={`text-[10px] font-bold tracking-wider px-2.5 py-0.5 rounded-md pointer-events-none ${missingWeight ? 'bg-red-50 text-[#E3000F]' : 'bg-emerald-50 text-emerald-700'}`}>
                     {displayDose}
                   </span>
                 </button>

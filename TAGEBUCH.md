@@ -77,7 +77,7 @@
 
 ## 2026-12-12 – Flow-Kreis-Skalierung & ViewDecision-Kollisionsfix
 - **Orbit-Scaling (DashboardShell.jsx):** scale-[0.90] auf Displays < 380px nur noch im laufenden Orbit (isRunning) aktiv, damit die großen Flow-Kreise im Onboarding und in der Rhythmusanalyse volle Breite behalten.
-- **Rhythmusanalyse (ViewDecision.jsx):** ×-Button kollisionsfrei auf 12 Uhr (	op-3.5 left-1/2 -translate-x-1/2) gesetzt und Button-Abstände gestrafft, sodass NICHT SCHOCKBAR nicht mehr am unteren Kreisbogen anschneidet.
+- **Rhythmusanalyse (ViewDecision.jsx):** ×-Button kollisionsfrei auf 12 Uhr (top-3.5 left-1/2 -translate-x-1/2) gesetzt und Button-Abstände gestrafft, sodass NICHT SCHOCKBAR nicht mehr am unteren Kreisbogen anschneidet.
 
 ---
 
@@ -88,10 +88,18 @@
 ---
 
 ## 2026-12-14 – Typo- & Abstands-Feinschliff der Phasen-Überschriften
-- **CenterDisplay (CenterDisplay.jsx):** Überschriften über dem Flow-Kreis auf 18px/20px (	racking-[0.11em]) reduziert und vertikal mittig zwischen oberen Stat-Karten und Kreis (mt-5 + -top-[48px]) ausgerichtet, damit auch lange Titel wie „KOMPRESSION GESTARTET?“ sauber Luft zu den Rändern haben.
+- **CenterDisplay (CenterDisplay.jsx):** Überschriften über dem Flow-Kreis auf 18px/20px (tracking-[0.11em]) reduziert und vertikal mittig zwischen oberen Stat-Karten und Kreis (mt-5 + -top-[48px]) ausgerichtet, damit auch lange Titel wie „KOMPRESSION GESTARTET?“ sauber Luft zu den Rändern haben.
 
 ---
 
 ## 2026-12-14 – Kompakterer Flow-Kreis (330 px) & Onboarding-Direktstart
 - **Flow-Kreis-Proportion (CenterDisplay.jsx):** Durchmesser der Onboarding-/Overlay-Kreise von min(90vw, 385px) auf min(82vw, 330px) reduziert für einen ruhigeren Übergang ins 250px-Dashboard.
 - **Onboarding überspringen (CenterDisplay.jsx):** Neue Pill unter dem Kreis erlaubt auf dem Startscreen einen 1-Klick-Direktstart (Direktstart (Erw. · CPR läuft)) inkl. synchronem Audio-Unlock und in allen Onboarding-Zwischenschritten ein direktes Überspringen ins laufende Dashboard.
+
+
+---
+
+## 2026-12-15 – Großer Code-Audit: Safety-Fixes, Standby-Drift, Demo-Modus & Modularisierung (< 200 Zeilen)
+- **Kritische Bugfixes & Safety:** `LOAD_DEMO_STATE`/`PATCH_DEV_STATE` im Reducer ergänzt (Demo-Modus & Live-Trigger wieder aktiv); Delta-Sekunden im Master-Loop gegen Android-Standby-Drift eingebaut; Beatmungs-Timeouts und Adrenalin-Timer stoppen jetzt zuverlässig bei ROSC/Abbruch/Debriefing; `<main>`-Stacking-Context (`z-20`) entfernt, damit Modale/Overlays über dem Header liegen; Tipp auf `?? µg`/`?? mg` in `AdrenalinButton`, `AmiodaronButton` und `ViewMedsMenu` öffnet direkt das Gewichts-Modal statt eine unberechnete Gabe zu loggen.
+- **KPI- & PDF-Fixes (`pdfDataParser.js`, `pdfRenderers.js`, `pdfCanvasTimeline.js`, `TabStatistik.jsx`):** Direktstart/Onboarding-Skip als `1. Kompression` erkannt; Analyse-Abbruch schließt Pausen korrekt statt sie zu öffnen; offene Pausen schließen bei ROSC/Abbruch; HITS erscheinen mit lesbaren Klarnamen im PDF; keine Doppel-Zeichnung mehr an 4-Minuten-Grenzen.
+- **Architektur & Hygiene:** `useAndroidBackGuard.js` aus `DashboardShell.jsx` und `src/utils/audioEngine.js` aus den Hooks ausgelagert (alle Dateien unter 200 Zeilen); `HITS_ITEMS`/`HITS_LABELS` zentral in `cprConfig.js` vereinheitlicht; `AirwayButton`-Amber-Replace-Hack, tote Reducer-Keys und doppelte `PatientSelection`-Cases entfernt; `ViewObPatient` & `ViewAirwayMenu` für 360-px-Displays abgesichert.

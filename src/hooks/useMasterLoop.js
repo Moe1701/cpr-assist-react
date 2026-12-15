@@ -2,6 +2,7 @@
 import { useEffect, useContext, useRef, useCallback } from 'react';
 import { CprContext } from '../context/CprContext.jsx';
 import { CPR_CONFIG } from '../config/cprConfig.js';
+import { unlockAudioContext, playMetronomeTick, playVentSound } from '../utils/audioEngine.js';
 
 const MAX_MISSION_SECONDS = 4 * 60 * 60;
 
@@ -19,10 +20,7 @@ export function useMasterLoop() {
   }, []);
 
   const toggleCpr = useCallback(() => {
-    if (!window.CPR_AudioCtx) {
-      window.CPR_AudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (window.CPR_AudioCtx.state === 'suspended') window.CPR_AudioCtx.resume();
+    unlockAudioContext();
 
     if (stateRef.current.isVentilationPhase) {
       clearVentTimers();
@@ -39,59 +37,16 @@ export function useMasterLoop() {
     logEvent(isComp ? CPR_CONFIG.EVENTS.RESUME : CPR_CONFIG.EVENTS.PAUSE, isComp ? 'Kompression FORTGESETZT' : 'Kompression PAUSE');
   }, [dispatch, logEvent, clearVentTimers]);
 
-  const setAirway = useCallback((airwayType) => {
-    dispatch({ type: 'SET_AIRWAY', payload: !!airwayType });
-    dispatch({ type: 'SET_AIRWAY_TYPE', payload: airwayType });
-    logEvent(CPR_CONFIG.EVENTS.AIRWAY, airwayType ? `Atemweg gesichert: ${airwayType}` : 'Atemweg entfernt');
-
-    if (airwayType === 'Beutel-Maske') {
-      const mode = stateRef.current.isPediatric ? '15:2' : '30:2';
-      dispatch({ type: 'SET_CPR_MODE', payload: mode });
-      logEvent(CPR_CONFIG.EVENTS.PHASE_CHANGE, `Modus: ${mode} (Beutel-Maske)`);
-    } else if (airwayType === 'Invasiv') {
-      dispatch({ type: 'SET_CPR_MODE', payload: 'continuous' });
-      logEvent(CPR_CONFIG.EVENTS.PHASE_CHANGE, 'Modus: KONT (Invasiv)');
-    }
-  }, [dispatch, logEvent]);
-
-  const playVentSound = useCallback(() => {
-    if (stateRef.current.isMuted || !window.CPR_AudioCtx) return;
-
-    const ctx = window.CPR_AudioCtx;
-    const bufferSize = ctx.sampleRate * 1.0;
-    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
-
-    const source = ctx.createBufferSource();
-    source.buffer = buffer;
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.frequency.value = 400;
-    filter.Q.value = 0.8;
-
-    const gain = ctx.createGain();
-    gain.gain.setValueAtTime(0, ctx.currentTime);
-    gain.gain.linearRampToValueAtTime(0.6, ctx.currentTime + 0.1);
-    gain.gain.setValueAtTime(0.6, ctx.currentTime + 0.7);
-    gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.0);
-
-    source.connect(filter);
-    filter.connect(gain);
-    gain.connect(ctx.destination);
-    source.start();
-    source.stop(ctx.currentTime + 1.0);
-  }, []);
-
   const triggerVentilationPhase = useCallback(() => {
     clearVentTimers();
     dispatch({ type: 'SET_VENTILATION_PHASE', payload: true });
     dispatch({ type: 'TOGGLE_COMPRESSION', payload: false });
     dispatch({ type: 'SET_COMPRESSION_COUNT', payload: 0 });
 
-    playVentSound();
+    playVentSound(stateRef.current.isMuted);
     const t1 = setTimeout(() => {
-      playVentSound();
+      if (!stateRef.current.isVentilationPhase) return;
+      playVentSound(stateRef.current.isMuted);
       const t2 = setTimeout(() => {
         dispatch({ type: 'SET_VENTILATION_PHASE', payload: false });
         const activePhases = [
@@ -109,8 +64,22 @@ export function useMasterLoop() {
       ventTimersRef.current.push(t2);
     }, 1500);
     ventTimersRef.current.push(t1);
-  }, [dispatch, playVentSound, clearVentTimers]);
+  }, [dispatch, clearVentTimers]);
 
+  // Sofortiges Bereinigen laufender Beatmungs-Timeouts bei Phasenwechsel / ROSC / Abbruch
+  useEffect(() => {
+    const stopPhases = [
+      CPR_CONFIG.PHASES.ONBOARDING,
+      CPR_CONFIG.PHASES.ROSC,
+      CPR_CONFIG.PHASES.TERMINATION,
+      CPR_CONFIG.PHASES.DEBRIEFING
+    ];
+    if (stopPhases.includes(state.appPhase) || state.isSessionExpired || !state.isVentilationPhase) {
+      clearVentTimers();
+    }
+  }, [state.appPhase, state.isSessionExpired, state.isVentilationPhase, clearVentTimers]);
+
+  // Screen Wake Lock
   useEffect(() => {
     let wakeLock = null;
     const isActive = ![CPR_CONFIG.PHASES.ONBOARDING, CPR_CONFIG.PHASES.DEBRIEFING].includes(state.appPhase) && !state.isSessionExpired;
@@ -129,7 +98,7 @@ export function useMasterLoop() {
 
   useEffect(() => () => clearVentTimers(), [clearVentTimers]);
 
-  // MASTER-TIMER
+  // MASTER-TIMER mit Delta-Sekunden gegen Standby-Drift
   useEffect(() => {
     let lastTick = Date.now();
     const masterTimer = setInterval(() => {
@@ -139,20 +108,24 @@ export function useMasterLoop() {
       }
 
       const now = Date.now();
-      if (now - lastTick >= 1000) {
-        lastTick = now;
+      const elapsedSec = Math.floor((now - lastTick) / 1000);
+      if (elapsedSec >= 1) {
+        lastTick += elapsedSec * 1000;
         const phase = stateRef.current.appPhase;
         const isEnded = [CPR_CONFIG.PHASES.TERMINATION, CPR_CONFIG.PHASES.DEBRIEFING].includes(phase);
+        const isPostOrEnded = isEnded || phase === CPR_CONFIG.PHASES.ROSC;
 
-        if (!isEnded && stateRef.current.missionSeconds >= MAX_MISSION_SECONDS) {
+        if (!isEnded && stateRef.current.missionSeconds + elapsedSec >= MAX_MISSION_SECONDS) {
+          const toCap = Math.max(0, MAX_MISSION_SECONDS - stateRef.current.missionSeconds);
+          if (toCap > 0) dispatch({ type: 'TICK_MISSION', payload: toCap });
           dispatch({ type: 'SET_SESSION_EXPIRED', payload: true });
           logEvent(CPR_CONFIG.EVENTS.INFO, 'Einsatz nach 4 Std. automatisch gesichert & pausiert');
           return;
         }
 
-        if (!isEnded) dispatch({ type: 'TICK_MISSION' });
-        if (stateRef.current.adrSeconds > 0) dispatch({ type: 'TICK_ADR' });
-        if (phase === CPR_CONFIG.PHASES.ROSC) dispatch({ type: 'TICK_ROSC' });
+        if (!isEnded) dispatch({ type: 'TICK_MISSION', payload: elapsedSec });
+        if (!isPostOrEnded && stateRef.current.adrSeconds > 0) dispatch({ type: 'TICK_ADR', payload: elapsedSec });
+        if (phase === CPR_CONFIG.PHASES.ROSC) dispatch({ type: 'TICK_ROSC', payload: elapsedSec });
 
         const isResuscitating = ![
           CPR_CONFIG.PHASES.ONBOARDING,
@@ -167,46 +140,31 @@ export function useMasterLoop() {
           dispatch({
             type: 'TICK_CCF',
             payload: {
+              seconds: elapsedSec,
               isCompressing: stateRef.current.isCompressing,
               isVentilationPhase: stateRef.current.isVentilationPhase
             }
           });
         }
 
-        if (phase === CPR_CONFIG.PHASES.RUNNING) dispatch({ type: 'TICK_CYCLE' });
+        if (phase === CPR_CONFIG.PHASES.RUNNING) dispatch({ type: 'TICK_CYCLE', payload: elapsedSec });
       }
-    }, 100);
+    }, 200);
     return () => clearInterval(masterTimer);
   }, [dispatch, logEvent]);
 
   // METRONOM SCHEDULER
   useEffect(() => {
     if (!state.isCompressing || state.isSessionExpired) return;
+    const ctx = unlockAudioContext();
+    if (!ctx) return;
 
-    if (!window.CPR_AudioCtx) {
-      window.CPR_AudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (window.CPR_AudioCtx.state === 'suspended') window.CPR_AudioCtx.resume();
-
-    const ctx = window.CPR_AudioCtx;
     let nextNoteTime = ctx.currentTime + 0.05;
     let timerID;
 
     const scheduler = () => {
       while (nextNoteTime < ctx.currentTime + 0.1) {
-        if (!stateRef.current.isMuted) {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(800, nextNoteTime);
-          gain.gain.setValueAtTime(0, nextNoteTime);
-          gain.gain.linearRampToValueAtTime(1.0, nextNoteTime + 0.01);
-          gain.gain.exponentialRampToValueAtTime(0.001, nextNoteTime + 0.05);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(nextNoteTime);
-          osc.stop(nextNoteTime + 0.05);
-        }
+        if (!stateRef.current.isMuted) playMetronomeTick(ctx, nextNoteTime);
 
         const timeUntilNote = Math.max(0, (nextNoteTime - ctx.currentTime) * 1000);
         const noteId = setTimeout(() => {
@@ -226,8 +184,7 @@ export function useMasterLoop() {
         }, timeUntilNote);
         noteTimersRef.current.push(noteId);
 
-        const secondsPerBeat = 60.0 / (stateRef.current.bpm || 110);
-        nextNoteTime += secondsPerBeat;
+        nextNoteTime += 60.0 / (stateRef.current.bpm || 110);
       }
       timerID = setTimeout(scheduler, 25);
     };
@@ -240,5 +197,5 @@ export function useMasterLoop() {
     };
   }, [state.isCompressing, state.isSessionExpired, triggerVentilationPhase, dispatch]);
 
-  return { toggleCpr, setAirway };
+  return { toggleCpr };
 }

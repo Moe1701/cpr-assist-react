@@ -6,7 +6,7 @@ export default function TabStatistik() {
   const { state } = useContext(CprContext);
 
   const format = (seconds) => {
-    if (isNaN(seconds) || seconds === null) return "--:--";
+    if (isNaN(seconds) || seconds === null) return '--:--';
     const m = Math.floor(seconds / 60).toString().padStart(2, '0');
     const s = (seconds % 60).toString().padStart(2, '0');
     return `${m}:${s}`;
@@ -16,17 +16,27 @@ export default function TabStatistik() {
     const data = state.events || [];
     let firstCPR = null, firstShock = null, firstAdr = null, firstAccess = null;
     let firstAirway = null, timeToRosc = null;
-    let adrTimes = [], amioTimes = [];
-    
+    const adrTimes = [];
+    const amioTimes = [];
+
     data.forEach(d => {
       const t = d.fullEntry.toLowerCase();
       const sec = d.missionTime;
 
-      if (firstCPR === null && (t.includes('reanimation offiziell gestartet') || t.includes('kompression fortgesetzt') || t.includes('reanimation gestartet'))) firstCPR = sec;
+      if (
+        firstCPR === null &&
+        (t.includes('reanimation offiziell gestartet') ||
+          t.includes('kompression fortgesetzt') ||
+          t.includes('reanimation gestartet') ||
+          t.includes('direktstart') ||
+          t.includes('onboarding übersprungen'))
+      ) {
+        firstCPR = sec;
+      }
       if (firstShock === null && t.includes('schock abgegeben')) firstShock = sec;
       if (firstAdr === null && t.includes('adrenalin')) firstAdr = sec;
       if (firstAccess === null && t.includes('zugang')) firstAccess = sec;
-      
+
       if (timeToRosc === null && t.includes('rosc')) timeToRosc = sec;
       if (firstAirway === null && t.includes('atemweg')) firstAirway = { time: sec, type: d.detail || 'Erfasst' };
 
@@ -34,17 +44,20 @@ export default function TabStatistik() {
       if (t.includes('amiodaron') || t.includes('amio')) amioTimes.push(sec);
     });
 
-    let adrInt = []; for (let i = 1; i < adrTimes.length; i++) adrInt.push(adrTimes[i] - adrTimes[i-1]);
+    const adrInt = [];
+    for (let i = 1; i < adrTimes.length; i++) adrInt.push(adrTimes[i] - adrTimes[i - 1]);
     const avgAdr = adrInt.length > 0 ? Math.round(adrInt.reduce((a, b) => a + b, 0) / adrInt.length) : null;
 
-    let amioInt = []; for (let i = 1; i < amioTimes.length; i++) amioInt.push(amioTimes[i] - amioTimes[i-1]);
+    const amioInt = [];
+    for (let i = 1; i < amioTimes.length; i++) amioInt.push(amioTimes[i] - amioTimes[i - 1]);
     const avgAmio = amioInt.length > 0 ? Math.round(amioInt.reduce((a, b) => a + b, 0) / amioInt.length) : null;
 
     return { firstCPR, firstShock, firstAdr, firstAccess, firstAirway, timeToRosc, avgAdr, avgAmio };
   }, [state.events]);
 
   const totalHandsOff = Math.max(0, state.arrestSeconds - state.compressingSeconds);
-  const ccfColor = state.currentCcfPercent >= 80 ? 'text-emerald-500' : 'text-[#E3000F]';
+  const ccfVal = state.currentCcfPercent ?? 100;
+  const ccfColor = ccfVal >= 80 ? 'text-emerald-500' : 'text-[#E3000F]';
 
   const Row = ({ label, val, icon, colorClass = 'text-slate-400' }) => (
     <div className="flex items-center justify-between bg-white p-3 rounded-xl border border-slate-100 shadow-sm">
@@ -59,22 +72,22 @@ export default function TabStatistik() {
   return (
     <div className="p-4 flex flex-col gap-4 pb-12 animate-in fade-in slide-in-from-bottom-2 duration-300">
       <div className="bg-white rounded-2xl p-4 border border-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
-          <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 text-center border-b border-slate-50 pb-2">CPR Performance</h3>
-          <div className="flex items-center justify-between">
-              <div className="flex flex-col">
-                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wide">CCF (CPR-Anteil)</span>
-                  <span className={`text-4xl font-black tracking-tighter ${ccfColor}`}>{state.currentCcfPercent ?? 100}%</span>
-              </div>
-              <div className="w-px h-10 bg-slate-100 mx-2"></div>
-              <div className="flex flex-col text-right">
-                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wide">Hands-Off Gesamt</span>
-                  <span className="text-xl font-black text-slate-700 tracking-tight">{format(totalHandsOff)} <span className="text-xs text-slate-400">Min</span></span>
-              </div>
+        <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 text-center border-b border-slate-50 pb-2">CPR Performance</h3>
+        <div className="flex items-center justify-between">
+          <div className="flex flex-col">
+            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wide">CCF (CPR-Anteil)</span>
+            <span className={`text-4xl font-black tracking-tighter ${ccfColor}`}>{ccfVal}%</span>
           </div>
+          <div className="w-px h-10 bg-slate-100 mx-2"></div>
+          <div className="flex flex-col text-right">
+            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wide">Hands-Off Gesamt</span>
+            <span className="text-xl font-black text-slate-700 tracking-tight">{format(totalHandsOff)} <span className="text-xs text-slate-400">Min</span></span>
+          </div>
+        </div>
       </div>
 
       <div>
-        <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest pl-1 mb-2">Therapie & Intervalle</h3>
+        <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest pl-1 mb-2">Therapie &amp; Intervalle</h3>
         <div className="flex flex-col gap-1.5">
           <Row label="Defibrillationen" val={`${state.shockCount}x`} icon="fa-bolt" colorClass="text-amber-500" />
           <Row label="Ø Adrenalin-Intervall" val={stats.avgAdr !== null ? format(stats.avgAdr) : '--:--'} icon="fa-syringe" colorClass="text-[#E3000F]" />

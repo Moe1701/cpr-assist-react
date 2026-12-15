@@ -1,5 +1,5 @@
 // --- Datei: src/components/dashboard/DashboardShell.jsx ---
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useContext } from 'react';
 import { CprContext } from '../../context/CprContext.jsx';
 import { CPR_CONFIG } from '../../config/cprConfig.js';
 
@@ -21,6 +21,7 @@ import AmiodaronButton from './AmiodaronButton.jsx';
 import BottomStatusDock from './BottomStatusDock.jsx';
 import { usePatientLogic } from '../../hooks/usePatientLogic.js';
 import { useMasterLoop } from '../../hooks/useMasterLoop.js';
+import { useAndroidBackGuard } from '../../hooks/useAndroidBackGuard.js';
 
 const SatelliteBtn = ({ icon, label, colorClass = 'bg-white text-slate-500 border-slate-200', onClick }) => (
   <button
@@ -48,114 +49,7 @@ export default function DashboardShell() {
   const { state, dispatch, logEvent } = useContext(CprContext);
   const { toggleCprMode } = usePatientLogic();
   const { toggleCpr } = useMasterLoop();
-  const [backGuardToast, setBackGuardToast] = useState(false);
-
-  const stateRef = useRef(state);
-  stateRef.current = state;
-  const guardActiveRef = useRef(false);
-  const toastTimerRef = useRef(null);
-
-  const hasOpenModal =
-    state.isPatientModalOpen ||
-    state.isHitsModalOpen ||
-    state.isLogModalOpen ||
-    state.isOutcomeModalOpen;
-
-  const shouldGuardBack = state.appPhase !== CPR_CONFIG.PHASES.ONBOARDING || hasOpenModal;
-
-  useEffect(() => {
-    if (shouldGuardBack && !guardActiveRef.current) {
-      window.history.pushState({ cprGuard: true }, '');
-      guardActiveRef.current = true;
-    } else if (!shouldGuardBack) {
-      guardActiveRef.current = false;
-    }
-  }, [shouldGuardBack]);
-
-  useEffect(() => {
-    const handlePopState = () => {
-      const s = stateRef.current;
-      const keepGuard = () => {
-        window.history.pushState({ cprGuard: true }, '');
-        guardActiveRef.current = true;
-      };
-
-      if (s.isPatientModalOpen) {
-        dispatch({ type: 'TOGGLE_PATIENT_MODAL', payload: false });
-        keepGuard();
-        return;
-      }
-      if (s.isHitsModalOpen) {
-        dispatch({ type: 'TOGGLE_HITS_MODAL', payload: false });
-        keepGuard();
-        return;
-      }
-      if (s.isLogModalOpen) {
-        dispatch({ type: 'TOGGLE_LOG_MODAL', payload: false });
-        keepGuard();
-        return;
-      }
-      if (s.isOutcomeModalOpen) {
-        dispatch({ type: 'TOGGLE_OUTCOME_MODAL', payload: false });
-        keepGuard();
-        return;
-      }
-
-      if (s.appPhase === CPR_CONFIG.PHASES.AIRWAY_DOC) {
-        dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.AIRWAY_MENU });
-        keepGuard();
-        return;
-      }
-      if (s.appPhase === CPR_CONFIG.PHASES.JOULE) {
-        dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.DECISION });
-        keepGuard();
-        return;
-      }
-      if ([CPR_CONFIG.PHASES.AIRWAY_MENU, CPR_CONFIG.PHASES.ZUGANG, CPR_CONFIG.PHASES.MEDS_MENU].includes(s.appPhase)) {
-        dispatch({ type: 'SET_PHASE', payload: s.previousAppPhase || CPR_CONFIG.PHASES.RUNNING });
-        keepGuard();
-        return;
-      }
-      if (s.appPhase === CPR_CONFIG.PHASES.DECISION) {
-        logEvent(CPR_CONFIG.EVENTS.RESUME, 'Analyse per Zurück abgebrochen – Kompression fortgesetzt');
-        dispatch({ type: 'TOGGLE_COMPRESSION', payload: true });
-        const target = s.previousAppPhase === CPR_CONFIG.PHASES.OB_ANALYZE
-          ? CPR_CONFIG.PHASES.OB_ANALYZE
-          : CPR_CONFIG.PHASES.RUNNING;
-        dispatch({ type: 'SET_PHASE', payload: target });
-        keepGuard();
-        return;
-      }
-      if (s.appPhase === CPR_CONFIG.PHASES.OB_COMPRESSIONS) {
-        if (s.isPediatric) {
-          dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.OB_INITIAL_BREATHS });
-          keepGuard();
-        } else {
-          dispatch({ type: 'RESET_ALL' });
-          guardActiveRef.current = false;
-        }
-        return;
-      }
-      if (s.appPhase === CPR_CONFIG.PHASES.OB_INITIAL_BREATHS) {
-        dispatch({ type: 'RESET_ALL' });
-        guardActiveRef.current = false;
-        return;
-      }
-
-      if (s.appPhase !== CPR_CONFIG.PHASES.ONBOARDING) {
-        keepGuard();
-        setBackGuardToast(true);
-        if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
-        toastTimerRef.current = setTimeout(() => setBackGuardToast(false), 2600);
-      }
-    };
-
-    window.addEventListener('popstate', handlePopState);
-    return () => {
-      window.removeEventListener('popstate', handlePopState);
-      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
-    };
-  }, [dispatch, logEvent]);
+  const { backGuardToast } = useAndroidBackGuard(state, dispatch, logEvent);
 
   const formatTime = (seconds) => {
     if (isNaN(seconds) || seconds === null) return '00:00';
@@ -171,6 +65,7 @@ export default function DashboardShell() {
   const showTopStats = !isSetup;
   const showSatellites = isRunning;
   const showBottomButtons = !isPreCompression;
+  const ccfVal = state.currentCcfPercent ?? 100;
 
   return (
     <div className="absolute inset-0 w-full h-full flex flex-col bg-slate-50 animate-in fade-in duration-500 overflow-hidden">
@@ -196,12 +91,12 @@ export default function DashboardShell() {
 
           <div className="flex flex-col items-end justify-center h-full pl-3 border-l border-slate-100">
             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">CCF Ratio</span>
-            <div className={`text-[26px] font-black leading-none tracking-tighter mt-0.5 ${state.currentCcfPercent < 80 ? 'text-[#E3000F]' : 'text-emerald-500'}`}>{state.currentCcfPercent ?? 100}<span className="text-sm ml-0.5">%</span></div>
+            <div className={`text-[26px] font-black leading-none tracking-tighter mt-0.5 ${ccfVal < 80 ? 'text-[#E3000F]' : 'text-emerald-500'}`}>{ccfVal}<span className="text-sm ml-0.5">%</span></div>
           </div>
         </div>
       </div>
 
-      <div className={`flex-1 min-h-0 relative w-full flex items-center justify-center z-30 overflow-visible transition-transform ${isRunning ? "scale-[0.90] min-[380px]:scale-100" : "scale-100"}`}>
+      <div className={`flex-1 min-h-0 relative w-full flex items-center justify-center z-30 overflow-visible transition-transform ${isRunning ? 'scale-[0.90] min-[380px]:scale-100' : 'scale-100'}`}>
         <OrbitPosition x={0} y={0} zIndex={10}>
           <CenterDisplay />
         </OrbitPosition>
@@ -281,4 +176,3 @@ export default function DashboardShell() {
     </div>
   );
 }
-

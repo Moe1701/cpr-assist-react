@@ -38,30 +38,33 @@ export default function AmiodaronButton() {
     );
   }
 
+  const missingWeight = state.isPediatric && !state.patientWeight;
   const dose = state.isPediatric
-    ? (state.patientWeight ? `${Math.round(state.patientWeight * 5)} mg` : '?? mg (Gewicht!)')
+    ? (state.patientWeight ? `${Math.round(state.patientWeight * 5)} mg` : '?? mg')
     : (state.amioCount === 0 ? '300 mg' : '150 mg');
 
   const handleClick = () => {
+    if (missingWeight) {
+      dispatch({ type: 'TOGGLE_PATIENT_MODAL', payload: true });
+      return;
+    }
     logEvent(CPR_CONFIG.EVENTS.DRUG, `Amiodaron ${dose} gegeben`);
     dispatch({ type: 'GIVE_AMIODARON' });
   };
-
-  const hasWeightWarning = dose.includes('??');
 
   return (
     <div className="relative pointer-events-auto w-[74px] h-[74px]">
       <button
         type="button"
         onClick={handleClick}
-        className={`w-full h-full rounded-full shadow-sm border-[3px] flex flex-col items-center justify-center gap-0.5 active:scale-95 transition-all cursor-pointer hover:bg-slate-50 ${hasWeightWarning ? 'bg-red-50 border-red-400 text-[#E3000F]' : 'bg-white border-purple-400 text-purple-700'}`}
+        className={`w-full h-full rounded-full shadow-sm border-[3px] flex flex-col items-center justify-center gap-0.5 active:scale-95 transition-all cursor-pointer hover:bg-slate-50 ${missingWeight ? 'bg-red-50 border-[#E3000F] text-[#E3000F]' : 'bg-white border-purple-400 text-purple-700'}`}
       >
         <i className="fa-solid fa-syringe text-[20px] mb-0.5 pointer-events-none"></i>
         <span className="text-[8px] font-black uppercase tracking-widest leading-none opacity-80 pointer-events-none">
           Amio
         </span>
         <span className="text-[9.5px] font-black tracking-tight leading-none pointer-events-none">
-          {hasWeightWarning ? '?? mg' : dose}
+          {dose}
         </span>
       </button>
 

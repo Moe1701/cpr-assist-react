@@ -1,6 +1,5 @@
 // --- Datei: src/components/CenterDisplay.jsx ---
-import React, { useContext } from 'react';
-import { CprContext } from '../context/CprContext.jsx';
+import React from 'react';
 import { CPR_CONFIG } from '../config/cprConfig.js';
 import { useCenterEngine } from '../hooks/useCenterEngine.js';
 
@@ -31,43 +30,19 @@ const getPhaseTitle = (state) => {
 };
 
 export default function CenterDisplay() {
-  const { dispatch, logEvent } = useContext(CprContext);
   const {
-    state, formatCprTime, handleManualAnalyze,
+    state, circleSize, formatCprTime, handleManualAnalyze, handleQuickSkip,
     remaining, ringColor, warningText, textColor, isPulsing, isEscalated,
     radius, strokeDasharray, strokeWidth, displayJoule
   } = useCenterEngine();
 
-  const isSmallCircle = state.appPhase === CPR_CONFIG.PHASES.RUNNING;
-  const circleSize = isSmallCircle ? '250px' : 'min(82vw, 330px)';
   const phaseTitle = getPhaseTitle(state);
-
   const isOnboardingStep = [
     CPR_CONFIG.PHASES.ONBOARDING,
     CPR_CONFIG.PHASES.OB_INITIAL_BREATHS,
     CPR_CONFIG.PHASES.OB_COMPRESSIONS,
     CPR_CONFIG.PHASES.OB_ANALYZE
   ].includes(state.appPhase);
-
-  const handleQuickSkip = () => {
-    if (!window.CPR_AudioCtx) {
-      window.CPR_AudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (window.CPR_AudioCtx.state === 'suspended') {
-      window.CPR_AudioCtx.resume();
-    }
-
-    if (state.appPhase === CPR_CONFIG.PHASES.ONBOARDING) {
-      dispatch({ type: 'SET_PEDIATRIC_DATA', payload: { isPediatric: false, patientWeight: null } });
-      logEvent(CPR_CONFIG.EVENTS.PHASE_CHANGE, 'Direktstart: Erwachsener | CPR läuft');
-    } else {
-      logEvent(CPR_CONFIG.EVENTS.PHASE_CHANGE, 'Onboarding übersprungen – Direkt ins Dashboard');
-    }
-
-    dispatch({ type: 'RESET_CYCLE' });
-    dispatch({ type: 'TOGGLE_COMPRESSION', payload: true });
-    dispatch({ type: 'SET_PHASE', payload: CPR_CONFIG.PHASES.RUNNING });
-  };
 
   const renderPhase = () => {
     switch (state.appPhase) {

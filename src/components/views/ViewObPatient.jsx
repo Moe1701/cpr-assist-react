@@ -8,27 +8,27 @@ export default function ViewObPatient() {
   const { setAdult } = usePatientLogic();
 
   return (
-    <div className="absolute inset-0 w-full h-full bg-white flex flex-col items-center justify-center px-8 py-7 animate-in fade-in duration-300">
-      <h2 className="text-[20px] font-black text-slate-700 uppercase tracking-[0.2em] mb-7 text-center">
+    <div className="absolute inset-0 w-full h-full bg-white flex flex-col items-center justify-center px-6 py-6 animate-in fade-in duration-300">
+      <h2 className="text-[17px] min-[390px]:text-[19px] font-black text-slate-700 uppercase tracking-[0.18em] mb-5 text-center">
         Patient wählen
       </h2>
 
-      <div className="w-full max-w-[275px] flex flex-col gap-4">
+      <div className="w-full max-w-[238px] flex flex-col gap-3">
         <button
           type="button"
           onClick={setAdult}
-          className="w-full h-[64px] bg-white text-slate-700 rounded-full font-black uppercase tracking-[0.18em] text-[16px] shadow-[0_8px_24px_rgba(0,0,0,0.05)] border border-slate-200 active:scale-95 transition-all flex items-center justify-center gap-4 hover:bg-slate-50 cursor-pointer"
+          className="w-full h-[56px] bg-white text-slate-700 rounded-full font-black uppercase tracking-[0.15em] text-[15px] shadow-[0_8px_24px_rgba(0,0,0,0.05)] border border-slate-200 active:scale-95 transition-all flex items-center justify-center gap-3.5 hover:bg-slate-50 cursor-pointer"
         >
-          <i className="fa-solid fa-person text-3xl text-slate-400 pointer-events-none"></i>
+          <i className="fa-solid fa-person text-2xl text-slate-400 pointer-events-none"></i>
           <span className="pointer-events-none">Erwachsener</span>
         </button>
 
         <button
           type="button"
           onClick={() => dispatch({ type: 'TOGGLE_PATIENT_MODAL', payload: true })}
-          className="w-full h-[64px] bg-indigo-50/80 text-indigo-700 rounded-full font-black uppercase tracking-[0.18em] text-[16px] shadow-[0_8px_24px_rgba(79,70,229,0.06)] border border-indigo-200 active:scale-95 transition-all flex items-center justify-center gap-4 hover:bg-indigo-100/70 cursor-pointer"
+          className="w-full h-[56px] bg-indigo-50/80 text-indigo-700 rounded-full font-black uppercase tracking-[0.15em] text-[15px] shadow-[0_8px_24px_rgba(79,70,229,0.06)] border border-indigo-200 active:scale-95 transition-all flex items-center justify-center gap-3.5 hover:bg-indigo-100/70 cursor-pointer"
         >
-          <i className="fa-solid fa-child text-3xl text-indigo-400 pointer-events-none"></i>
+          <i className="fa-solid fa-child text-2xl text-indigo-400 pointer-events-none"></i>
           <span className="pointer-events-none">Kind</span>
         </button>
       </div>
