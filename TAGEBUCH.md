@@ -103,3 +103,10 @@
 - **Kritische Bugfixes & Safety:** `LOAD_DEMO_STATE`/`PATCH_DEV_STATE` im Reducer ergänzt (Demo-Modus & Live-Trigger wieder aktiv); Delta-Sekunden im Master-Loop gegen Android-Standby-Drift eingebaut; Beatmungs-Timeouts und Adrenalin-Timer stoppen jetzt zuverlässig bei ROSC/Abbruch/Debriefing; `<main>`-Stacking-Context (`z-20`) entfernt, damit Modale/Overlays über dem Header liegen; Tipp auf `?? µg`/`?? mg` in `AdrenalinButton`, `AmiodaronButton` und `ViewMedsMenu` öffnet direkt das Gewichts-Modal statt eine unberechnete Gabe zu loggen.
 - **KPI- & PDF-Fixes (`pdfDataParser.js`, `pdfRenderers.js`, `pdfCanvasTimeline.js`, `TabStatistik.jsx`):** Direktstart/Onboarding-Skip als `1. Kompression` erkannt; Analyse-Abbruch schließt Pausen korrekt statt sie zu öffnen; offene Pausen schließen bei ROSC/Abbruch; HITS erscheinen mit lesbaren Klarnamen im PDF; keine Doppel-Zeichnung mehr an 4-Minuten-Grenzen.
 - **Architektur & Hygiene:** `useAndroidBackGuard.js` aus `DashboardShell.jsx` und `src/utils/audioEngine.js` aus den Hooks ausgelagert (alle Dateien unter 200 Zeilen); `HITS_ITEMS`/`HITS_LABELS` zentral in `cprConfig.js` vereinheitlicht; `AirwayButton`-Amber-Replace-Hack, tote Reducer-Keys und doppelte `PatientSelection`-Cases entfernt; `ViewObPatient` & `ViewAirwayMenu` für 360-px-Displays abgesichert.
+
+---
+
+## 2026-12-17 – Vollständige Testpyramide (Vitest + fast-check + Playwright + Audit-Protokoll)
+- **Unit & Fuzzing (`tests/unit/safety.test.js`):** Property-Based Fuzzing mit `fast-check` auf Broselow-Interpolation, Pädiatrie-Dosen, CCF-Invarianten (`0–100 %`), Safety-Stopp bei ROSC/Abbruch und `pdfDataParser`.
+- **E2E, Geometrie, WebAudio-Spion & PDF-Inhalt (`tests/e2e/cpr-full-audit.spec.js`):** Prüft komplette Erwachsenen-/Kinder-Flows, 360-px-Geometrie, echten WebAudio-Takt & Stille nach ROSC, Text-Extraktion aus dem erzeugten PDF (`pdfjs-dist`), Corrupt-Storage-Reload, Offline-Flugmodus und 40-Klick-Chaos-Test.
+- **1-Klick-Audit (`npm run test:audit`):** Führt Build + Unit + E2E aus und erzeugt automatisch `TEST_PROTOKOLL.md` sowie den Playwright-HTML-Report.
